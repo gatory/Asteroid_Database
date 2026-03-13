@@ -78,6 +78,281 @@
     <!-- A placeholder to display the count result. -->
     <div id="countResultMsg"></div> <br>
 
+    <br><hr><br> <!-- ========================================================================= -->
+
+    <!-- Show 'LaunchPad'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Launch Pad</h2>
+    <table id="launchPadTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Location</th>
+                <th>Agency</th>
+                <th>Name</th>
+                <th>Construction Date</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'OrganizationFunding'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Organization Funding</h2>
+    <table id="organizationFundingTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Country</th>
+                <th>Budget</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'Organization'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Organization</h2>
+    <table id="organizationTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Name</th>
+                <th>Country</th>
+                <th>Successful Launches</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'OrbitalSpace'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Orbital Space</h2>
+    <table id="orbitalSpaceTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>ID</th>
+                <th>Name</th>
+                <th>Altitude</th>
+                <th>Area</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'DebrisFieldRelativeSize'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Debris Field Relative Size</h2>
+    <table id="debrisFieldRelativeSizeTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Radius</th>
+                <th>Density</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'DebrisField'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Debris Field</h2>
+    <table id="debrisFieldTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Name</th>
+                <th>Radius</th>
+                <th>Discovery Date</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'Scientist'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Scientist</h2>
+    <table id="scientistTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Education</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'GroundSensors'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Ground Sensors</h2>
+    <table id="groundSensorsTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Location</th>
+                <th>Type</th>
+                <th>Range</th>
+                <th>Firmware Version</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'RocketTeam'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Rocket Team</h2>
+    <table id="rocketTeamTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Name</th>
+                <th>Team Size</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'Rocket'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Rocket</h2>
+    <table id="rocketTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>ID</th>
+                <th>Weight</th>
+                <th>Name</th>
+                <th>Launch Date</th>
+                <th>Launch Pad Location</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'ActiveSatellite'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Active Satellite</h2>
+    <table id="activeSatelliteTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>ID</th>
+                <th>Composition</th>
+                <th>Satellite Size</th>
+                <th>Weight</th>
+                <th>Fuel Level</th>
+                <th>Operational Status</th>
+                <th>Purpose</th>
+                <th>Cost</th>
+                <th>Rocket ID</th>
+                <th>Organization Name</th>
+                <th>Orbital Space ID</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'Debris'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Debris</h2>
+    <table id="debrisTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>ID</th>
+                <th>Composition</th>
+                <th>Debris Size</th>
+                <th>Weight</th>
+                <th>Danger Level</th>
+                <th>Last Seen</th>
+                <th>Age</th>
+                <th>Origin</th>
+                <th>Rocket ID</th>
+                <th>Debris Field Name</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'MaintenanceRecord'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Maintenance Record</h2>
+    <table id="maintenanceRecordTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Technician Name</th>
+                <th>Repair Type</th>
+                <th>Repair Date</th>
+                <th>Active Satellite ID</th>
+                <th>Record Number</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'Analyze'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Analyze</h2>
+    <table id="analyzeTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Scientist ID</th>
+                <th>Ground Sensors Location</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'MonitorActiveSatellite'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show Monitor Active Satellite</h2>
+    <table id="monitorActiveSatelliteTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Ground Sensors Location</th>
+                <th>Active Satellite ID</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <!-- Show 'MonitorDebris'. 
+    Data will be fetched and inserted here dynamically using JavaScript. -->
+    <h2>Show MonitorDebris</h2>
+    <table id="monitorDebrisTable" border="1">
+        <thead>
+            <tr>
+                <!--Table head, need to be adjusted accordingly to align with your own.-->
+                <th>Ground Sensors Location</th>
+                <th>Debris ID</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
     <!-- ===================================================================================== -->
     <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
     <script src="scripts.js"></script>
