@@ -36,24 +36,50 @@ async function checkDbConnection() {
     });
 }
 
-// Fetches data from the demotable and displays it.
-async function fetchAndDisplayUsers() {
-    const tableElement = document.getElementById('demotable');
+// // Fetches data from the demotable and displays it.
+// async function fetchAndDisplayUsers() {
+//     const tableElement = document.getElementById('demotable');
+//     const tableBody = tableElement.querySelector('tbody');
+
+//     const response = await fetch('/demotable', {
+//         method: 'GET'
+//     });
+
+//     const responseData = await response.json();
+//     const demotableContent = responseData.data;
+
+//     // Always clear old, already fetched data before new fetching process.
+//     if (tableBody) {
+//         tableBody.innerHTML = '';
+//     }
+
+//     demotableContent.forEach(user => {
+//         const row = tableBody.insertRow();
+//         user.forEach((field, index) => {
+//             const cell = row.insertCell(index);
+//             cell.textContent = field;
+//         });
+//     });
+// }
+
+// Fetches data from the table with tableID and displays it.
+async function fetchAndDisplay(tableID, endpoint) {
+    const tableElement = document.getElementById(tableID);
     const tableBody = tableElement.querySelector('tbody');
 
-    const response = await fetch('/demotable', {
+    const response = await fetch(endpoint, {
         method: 'GET'
     });
 
-    const responseData = await response.json();
-    const demotableContent = responseData.data;
+    const data = await response.json();
+    const tableContent = data.data;
 
     // Always clear old, already fetched data before new fetching process.
     if (tableBody) {
         tableBody.innerHTML = '';
     }
 
-    demotableContent.forEach(user => {
+    tableContent.forEach(user => {
         const row = tableBody.insertRow();
         user.forEach((field, index) => {
             const cell = row.insertCell(index);
@@ -170,5 +196,22 @@ window.onload = function() {
 // General function to refresh the displayed table data. 
 // You can invoke this after any table-modifying operation to keep consistency.
 function fetchTableData() {
-    fetchAndDisplayUsers();
+    fetchAndDisplay("demoTable", "/demotable");
+
+    fetchAndDisplay("launchPadTable", "/launch-pad-table");
+    fetchAndDisplay("organizationFundingTable", "/organization-funding-table");
+    fetchAndDisplay("organizationTable", "/organization-table");
+    fetchAndDisplay("orbitalSpaceTable", "/orbital-space-table");
+    fetchAndDisplay("debrisFieldRelativeSizeTable", "/debris-field-relative-size-table");
+    fetchAndDisplay("debrisFieldTable", "/debris-field-table");
+    fetchAndDisplay("scientistTable", "/scientist-table");
+    fetchAndDisplay("groundSensorsTable", "/ground-sensors-table");
+    fetchAndDisplay("rocketTeamTable", "/rocket-team-table");
+    fetchAndDisplay("rocketTable", "/rocket-table");
+    fetchAndDisplay("activeSatelliteTable", "/active-satellite-table");
+    fetchAndDisplay("debrisTable", "/debris-table");
+    fetchAndDisplay("maintenanceRecordTable", "/maintenance-record-table")
+    fetchAndDisplay("analyzeTable", "/analyze-table")
+    fetchAndDisplay("monitorActiveSatelliteTable", "/monitor-active-satellite-table")
+    fetchAndDisplay("monitorDebrisTable", "/monitor-debris-table")
 }
