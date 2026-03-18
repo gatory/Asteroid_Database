@@ -252,7 +252,7 @@ async function initiateDemotable() {
 async function insertLaunchPadTable(location, agency, name, date) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `INSERT INTO LaunchPad (location, agency, name, constructionDate) VALUES (:location, :agency, :name, TO_DATE(:date, 'YYYY-MM-DD'))`,
+            `INSERT INTO LaunchPad (location, agency, name, constructionDate) VALUES (:location, :agency, :name, TO_DATE(:constructionDate, 'YYYY-MM-DD'))`,
             [location, agency, name, date],
             { autoCommit: true }
         );
