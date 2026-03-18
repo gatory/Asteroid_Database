@@ -104,6 +104,16 @@ router.post("/initiate-demotable", async (req, res) => {
     }
 });
 
+router.post("/insert-launch-pad-table", async (req, res) => {
+    const { location, agency, name, date } = req.body;
+    const insertResult = await appService.insertLaunchPadTable(location, agency, name, date);
+    if (insertResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 router.post("/insert-demotable", async (req, res) => {
     const { id, name } = req.body;
     const insertResult = await appService.insertDemotable(id, name);

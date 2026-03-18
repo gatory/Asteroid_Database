@@ -104,6 +104,39 @@ async function resetDemotable() {
     }
 }
 
+// Inserts new LaunchPad into the LaunchPadTable.
+async function insertLaunchPadTable(event) {
+    event.preventDefault();
+
+    const locationValue = document.getElementById('insertLaunchPadLocation').value;
+    const agencyValue = document.getElementById('insertLaunchPadAgency').value;
+    const nameValue = document.getElementById('insertLaunchPadName').value;
+    const dateValue = document.getElementById('insertLaunchPadDate').value;
+
+    const response = await fetch('/insert-launch-pad-table', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            location: locationValue,
+            agency: agencyValue,
+            name: nameValue,
+            date: dateValue
+        })
+    });
+
+    const responseData = await response.json();
+    const messageElement = document.getElementById('insertLaunchPadTableMsg');
+
+    if (responseData.success) {
+        messageElement.textContent = "New Launch Pad inserted successfully!";
+        fetchTableData();
+    } else {
+        messageElement.textContent = "Error inserting Launch Pad!";
+    }
+}
+
 // Inserts new records into the demotable.
 async function insertDemotable(event) {
     event.preventDefault();
@@ -191,6 +224,8 @@ window.onload = function() {
     document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
     document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
     document.getElementById("countDemotable").addEventListener("click", countDemotable);
+
+    document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 };
 
 // General function to refresh the displayed table data. 

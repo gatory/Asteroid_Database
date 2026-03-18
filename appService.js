@@ -249,6 +249,20 @@ async function initiateDemotable() {
     });
 }
 
+async function insertLaunchPadTable(location, agency, name, date) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `INSERT INTO LaunchPad (location, agency, name, constructionDate) VALUES (:location, :agency, :name, TO_DATE(:date, 'YYYY-MM-DD'))`,
+            [location, agency, name, date],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
 async function insertDemotable(id, name) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
@@ -307,7 +321,8 @@ module.exports = {
     fetchMonitorActiveSatelliteFromDb,
     fetchMonitorDebrisFromDb,
 
-    initiateDemotable, 
+    initiateDemotable,
+    insertLaunchPadTable, 
     insertDemotable, 
     updateNameDemotable, 
     countDemotable
