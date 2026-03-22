@@ -24,18 +24,7 @@
 
     <br><hr><br> <!-- ========================================================================= -->
 
-    <h2> Insert Values into Launch Pad Table </h2>
-    <form id="insertLaunchPadTable">
-        Location: <input type="text" id="insertLaunchPadLocation" placeholder="Enter Location" required> <br><br>
-        Agency: <input type="text" id="insertLaunchPadAgency" placeholder="Enter Agency" required> <br><br>
-        Name: <input type="text" id="insertLaunchPadName" placeholder="Enter Name" required> <br><br>
-        Construction Date: <input type="text" id="insertLaunchPadDate" placeholder="Enter Construction Date (YYY-MM-DD)" required> <br><br>
-
-        <button type="submit"> insert </button> <br>
-    </form>
-    <div id="insertLaunchPadTableMsg"></div>
-
-    <!-- Show 'LaunchPad'. 
+  <!-- Show 'LaunchPad'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <h2>Show Launch Pad</h2>
     <table id="launchPadTable" border="1">
@@ -51,6 +40,17 @@
         <tbody>
         </tbody>
     </table>
+
+    <h2> Insert Values into Launch Pad Table </h2>
+    <form id="insertLaunchPadTable">
+        Location: <input type="text" id="insertLaunchPadLocation" placeholder="Enter Location" required> <br><br>
+        Agency: <input type="text" id="insertLaunchPadAgency" placeholder="Enter Agency" required> <br><br>
+        Name: <input type="text" id="insertLaunchPadName" placeholder="Enter Name" required> <br><br>
+        Construction Date: <input type="text" id="insertLaunchPadDate" placeholder="Enter Construction Date (YYY-MM-DD)" required> <br><br>
+
+        <button type="submit"> insert </button> <br>
+    </form>
+    <div id="insertLaunchPadTableMsg"></div>
 
     <!-- Show 'OrganizationFunding'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
@@ -197,6 +197,19 @@
         <tbody>
         </tbody>
     </table>
+
+    <h2>Update A Rocket</h2>
+    <form id="updateRocketTable">
+        Rocket ID: <input type="text", id="updateRocketID", placeholder="Enter the ID of the rocket to update", required> <br><br>
+        New Name: <input type="text", id="updateRocketName", placeholder="New Name", maxlength="20"> <br><br>
+        New Weight: <input type="number", id="updateRocketWeight", placeholder="New Weight"> <br><br>
+        New Crew Size: <input type="number", id="updateRocketCrewSize", placeholder="New Crew Size"> <br><br>
+        New Launch Pad Location: <input type="text", id="updateRocketLuanchPadLoaction", placeholder="New Luanch Pad Location", maxlength="20"> <br><br>
+        New Launch Date: <input type="date", id="updateRocketLaunchDate", placeholder="New Launch Date", maxlength="20"><br><br>
+        <button type="submit"> update </button> <br>
+    </form>
+
+    <div id="updateRocketResultMsg"></div>
 
     <!-- Show 'ActiveSatellite'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->

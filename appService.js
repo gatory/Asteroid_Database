@@ -234,6 +234,40 @@ async function insertLaunchPadTable(location, agency, name, date) {
     });
 }
 
+/**
+ * 
+ */
+async function updateRocket(rocketID, newValues) {
+    const attributes = { 
+        name: "newName", 
+        weight: "newWeight",
+        crewSize: "newCrewSize", 
+        launchPadLocation: "newLaunchPadLocation", 
+        launchDate: "newLaunchDate"
+    }
+  
+    const update = 'UPDATE Rocket set '
+
+    let values = []
+
+    for (const [key, value] of attributes) {
+        if (newValues[value]) {
+            update += `${key}:=${value} `;
+            values.push(newValues[value]);
+        }   
+    }
+
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            update + `where id=:rocketId`, values.push(rocketID)
+        );
+
+        return result.rows
+    }).catch(() => {
+        return false;
+    })
+}
+
 module.exports = {
     testOracleConnection,
     // fetchDemotableFromDb,
@@ -260,4 +294,6 @@ module.exports = {
     // insertDemotable, 
     // updateNameDemotable, 
     // countDemotable
+
+    updateRocket
 };

@@ -12,6 +12,7 @@
  * 
  */
 
+const { fetchRocketFromDb } = require("../appService");
 
 // This function checks the database connection and updates its status on the frontend.
 async function checkDbConnection() {
@@ -95,6 +96,43 @@ async function insertLaunchPadTable(event) {
     }
 }
 
+async function updateRocket(event) {
+    event.preventDefault;
+
+    const rocketID = getElementById("updateRocketID").value;
+    const newName = getElementById("updateRocketName").value;
+    const newWeight = getElementById("updateRocketWeight").value;
+    const newCrewSize = getElementById("updateRocketCrewSize").value;
+    const newLaunchPadLocation = getElementById("updateRocketLaunchPadLocation").value;
+    const newLaunchDate = getElementByIdId("updateRocketLaunchDate").value;
+    
+    const response = await fetch('/update-rocket-table', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            id: rocketID,
+            newName: newName,
+            newWeight: newWeight,
+            newCrewSize: newCrewSize,
+            newLaunchPadLocation: newLaunchPadLocation,
+            newLaunchDate: newLaunchDate,
+        })
+    });
+
+    const data = await response.json();
+    const messageElement = document.getElementById('updateNameResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = "Name updated successfully!";
+        fetchRocketFromDb();
+    } else {
+        messageElement.textContent = "Error updating name!";
+    }
+
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -107,6 +145,7 @@ window.onload = function() {
     // document.getElementById("countDemotable").addEventListener("click", countDemotable);
 
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
+    document.getElementById("updateRocketTable").addEventListener("submit", updateRocket);
 };
 
 // General function to refresh the displayed table data. 
