@@ -248,8 +248,6 @@ async function updateRocket(rocketID, attributeName, newValue) {
 
 module.exports = {
     testOracleConnection,
-    // fetchDemotableFromDb,
-
     fetchLaunchPadFromDb,
     fetchOrganizationFundingFromDb,
     fetchOrganizationFromDb,
@@ -267,11 +265,8 @@ module.exports = {
     fetchMonitorActiveSatelliteFromDb,
     fetchMonitorDebrisFromDb,
 
-    // initiateDemotable,
+
     insertLaunchPadTable, 
-    // insertDemotable, 
-    // updateNameDemotable, 
-    // countDemotable
 
     updateRocket
 };

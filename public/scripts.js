@@ -133,12 +133,6 @@ async function fetchAndDisplayRocketTable() {
 
 function setChangeListener (cell, listener) {
     cell.addEventListener("blur", listener);
-    // cell.addEventListener("keyup", listener);
-    // cell.addEventListener("paste", listener);
-    // cell.addEventListener("copy", listener);
-    // cell.addEventListener("cut", listener);
-    // cell.addEventListener("delete", listener);
-    // cell.addEventListener("mouseup", listener);
 }
 
 async function updateRocket(event, id, attributeName, newValue) {
@@ -173,19 +167,12 @@ async function updateRocket(event, id, attributeName, newValue) {
 window.onload = function() {
     checkDbConnection();
     fetchTableData();
-    // document.getElementById("resetDemotable").addEventListener("click", resetDemotable);
-    // document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
-    // document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
-    // document.getElementById("countDemotable").addEventListener("click", countDemotable);
-
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 };
 
 // General function to refresh the displayed table data. 
 // You can invoke this after any table-modifying operation to keep consistency.
 function fetchTableData() {
-    // fetchAndDisplay("demoTable", "/demotable");
-
     fetchAndDisplay("launchPadTable", "/launch-pad-table");
     fetchAndDisplay("organizationFundingTable", "/organization-funding-table");
     fetchAndDisplay("organizationTable", "/organization-table");
