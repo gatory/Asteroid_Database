@@ -135,17 +135,16 @@ router.post("/insert-launch-pad-table", async (req, res) => {
 });
 
 router.post("/update-rocket-table", async (req, res) => {
-    const { id, attibuteName, newValue } = req.body
-
-    const updateResult = await appService.updateRocket(id, attibuteName, newValue);
+    const { id, attributeName, newValue } = req.body
+    const updateResult = await appService.updateRocket(id, attributeName, newValue);
     
         if (updateResult) {
             res.status(200).json({ success: true});
             return;
+        } else {
+            res.status(500).json({ success: false })
+            return;
         }
-
-        res.status(500).json({ success: false })
-
 })
 
 module.exports = router;

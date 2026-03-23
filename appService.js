@@ -234,16 +234,13 @@ async function insertLaunchPadTable(location, agency, name, date) {
     });
 }
 
-/**
- * 
- */
 async function updateRocket(rocketID, attributeName, newValue) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            update + `'UPDATE Rocket set ${attributeName}=:newValue 'where id=:rocketId`, [rocketID, newValue]
+           `UPDATE Rocket SET ${attributeName}=:newValue where ID=:rocketID`, [newValue, rocketID], { autoCommit: true }
         );
 
-        return result.rows
+        return result.rowsAffected && result.rowsAffected > 0;
     }).catch(() => {
         return false;
     })

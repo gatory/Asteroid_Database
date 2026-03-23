@@ -94,41 +94,77 @@ async function insertLaunchPadTable(event) {
     }
 }
 
-async function updateRocket(event) {
-    event.preventDefault;
+async function fetchAndDisplayRocketTable() {
+    const tableElement = document.getElementById('rocketTable');
+    const tableBody = tableElement.querySelector('tbody');
 
-    const rocketID = getElementById("updateRocketID").value;
-    const newName = getElementById("updateRocketName").value;
-    const newWeight = getElementById("updateRocketWeight").value;
-    const newCrewSize = getElementById("updateRocketCrewSize").value;
-    const newLaunchPadLocation = getElementById("updateRocketLaunchPadLocation").value;
-    const newLaunchDate = getElementByIdId("updateRocketLaunchDate").value;
-    
+    const response = await fetch('/rocket-table', {
+        method: 'GET'
+    });
+
+    const data = await response.json();
+    const tableContent = data.data;
+
+    // Always clear old, already fetched data before new fetching process.
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    const attributes = ["", "weight", "name", "launchDate", "launchPadLocation"]
+
+    tableContent.forEach(user => {
+        const row = tableBody.insertRow();
+        let rocketID;
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+
+            if(index == 0) {
+                rocketID = field
+            } else if (index >= 0) {
+                cell.contentEditable = true;
+                 setChangeListener(cell, async function(event) {
+                    await updateRocket(event, rocketID, attributes[index], cell.textContent);
+                });
+            }
+        });
+    });
+}
+
+function setChangeListener (cell, listener) {
+    cell.addEventListener("blur", listener);
+    // cell.addEventListener("keyup", listener);
+    // cell.addEventListener("paste", listener);
+    // cell.addEventListener("copy", listener);
+    // cell.addEventListener("cut", listener);
+    // cell.addEventListener("delete", listener);
+    // cell.addEventListener("mouseup", listener);
+}
+
+async function updateRocket(event, id, attributeName, newValue) {
+    event.preventDefault;
+   
     const response = await fetch('/update-rocket-table', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            id: rocketID,
-            newName: newName,
-            newWeight: newWeight,
-            newCrewSize: newCrewSize,
-            newLaunchPadLocation: newLaunchPadLocation,
-            newLaunchDate: newLaunchDate,
+            id: id,
+            attributeName: attributeName,
+            newValue: newValue,
         })
     });
 
     const data = await response.json();
-    const messageElement = document.getElementById('updateNameResultMsg');
+    const messageElement = document.getElementById('updateRocketResultMsg');
 
     if (data.success) {
-        messageElement.textContent = "Name updated successfully!";
-        fetchRocketFromDb();
+        messageElement.textContent = `${attributeName} updated successfully!`;
+        fetchTableData();
     } else {
-        messageElement.textContent = "Error updating name!";
+        messageElement.textContent = `Error updating ${attributeName}!`;
     }
-
 }
 
 // ---------------------------------------------------------------
@@ -143,7 +179,6 @@ window.onload = function() {
     // document.getElementById("countDemotable").addEventListener("click", countDemotable);
 
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
-    document.getElementById("updateRocketTable").addEventListener("submit", updateRocket);
 };
 
 // General function to refresh the displayed table data. 
@@ -159,9 +194,8 @@ function fetchTableData() {
     fetchAndDisplay("debrisFieldTable", "/debris-field-table");
     fetchAndDisplay("scientistTable", "/scientist-table");
     fetchAndDisplay("groundSensorsTable", "/ground-sensors-table");
-    // fetchAndDisplay("rocketTeamTable", "/rocket-team-table");
-    fetchAndDisplay
-    fetchAndDisplay("rocketTable", "/rocket-table");
+    fetchAndDisplay("rocketTeamTable", "/rocket-team-table");
+    fetchAndDisplayRocketTable();
     fetchAndDisplay("activeSatelliteTable", "/active-satellite-table");
     fetchAndDisplay("debrisTable", "/debris-table");
     fetchAndDisplay("maintenanceRecordTable", "/maintenance-record-table")
