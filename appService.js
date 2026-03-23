@@ -237,29 +237,10 @@ async function insertLaunchPadTable(location, agency, name, date) {
 /**
  * 
  */
-async function updateRocket(rocketID, newValues) {
-    const attributes = { 
-        name: "newName", 
-        weight: "newWeight",
-        crewSize: "newCrewSize", 
-        launchPadLocation: "newLaunchPadLocation", 
-        launchDate: "newLaunchDate"
-    }
-  
-    const update = 'UPDATE Rocket set '
-
-    let values = []
-
-    for (const [key, value] of attributes) {
-        if (newValues[value]) {
-            update += `${key}:=${value} `;
-            values.push(newValues[value]);
-        }   
-    }
-
+async function updateRocket(rocketID, attributeName, newValue) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            update + `where id=:rocketId`, values.push(rocketID)
+            update + `'UPDATE Rocket set ${attributeName}=:newValue 'where id=:rocketId`, [rocketID, newValue]
         );
 
         return result.rows

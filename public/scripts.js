@@ -12,8 +12,6 @@
  * 
  */
 
-const { fetchRocketFromDb } = require("../appService");
-
 // This function checks the database connection and updates its status on the frontend.
 async function checkDbConnection() {
     const statusElem = document.getElementById('dbStatus');
@@ -161,7 +159,8 @@ function fetchTableData() {
     fetchAndDisplay("debrisFieldTable", "/debris-field-table");
     fetchAndDisplay("scientistTable", "/scientist-table");
     fetchAndDisplay("groundSensorsTable", "/ground-sensors-table");
-    fetchAndDisplay("rocketTeamTable", "/rocket-team-table");
+    // fetchAndDisplay("rocketTeamTable", "/rocket-team-table");
+    fetchAndDisplay
     fetchAndDisplay("rocketTable", "/rocket-table");
     fetchAndDisplay("activeSatelliteTable", "/active-satellite-table");
     fetchAndDisplay("debrisTable", "/debris-table");
