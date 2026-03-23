@@ -6,7 +6,7 @@ const router = express.Router();
 // ----------------------------------------------------------
 // API endpoints
 // Modify or extend these routes based on your project's needs.
-router.get('/check-db-connection', async (req, res) => {
+router.get('/check-db-connection', async (_req, res) => {
     const isConnect = await appService.testOracleConnection();
     if (isConnect) {
         res.send('connected');
@@ -15,92 +15,110 @@ router.get('/check-db-connection', async (req, res) => {
     }
 });
 
-router.get("/launch-pad-table", async (req, res) => {
+router.get("/launch-pad-table", async (_req, res) => {
     const tableContent = await appService.fetchLaunchPadFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/organization-funding-table", async (req, res) => {
+router.get("/organization-funding-table", async (_req, res) => {
     const tableContent = await appService.fetchOrganizationFundingFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/organization-table", async (req, res) => {
+router.get("/organization-table", async (_req, res) => {
     const tableContent = await appService.fetchOrganizationFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/orbital-space-table", async (req, res) => {
+router.get("/orbital-space-table", async (_req, res) => {
     const tableContent = await appService.fetchOrbitalSpaceFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/debris-field-relative-size-table", async (req, res) => {
+router.get("/debris-field-relative-size-table", async (_req, res) => {
     const tableContent = await appService.fetchDebrisFieldRelativeSizeFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/debris-field-table", async (req, res) => {
+router.get("/debris-field-table", async (_req, res) => {
     const tableContent = await appService.fetchDebrisFieldFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/scientist-table", async (req, res) => {
+router.get("/scientist-table", async (_req, res) => {
     const tableContent = await appService.fetchScientistFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/ground-sensors-table", async (req, res) => {
+router.get("/ground-sensors-table", async (_req, res) => {
     const tableContent = await appService.fetchGroundSensorsFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/rocket-team-table", async (req, res) => {
+router.get("/rocket-team-table", async (_req, res) => {
     const tableContent = await appService.fetchRocketTeamFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/rocket-table", async (req, res) => {
+router.get("/rocket-table", async (_req, res) => {
     const tableContent = await appService.fetchRocketFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/active-satellite-table", async (req, res) => {
+router.get("/active-satellite-table", async (_req, res) => {
     const tableContent = await appService.fetchActiveSatelliteFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/debris-table", async (req, res) => {
+router.get("/debris-table", async (_req, res) => {
     const tableContent = await appService.fetchDebrisFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/maintenance-record-table", async (req, res) => {
+router.get("/maintenance-record-table", async (_req, res) => {
     const tableContent = await appService.fetchMaintenanceRecordFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/analyze-table", async (req, res) => {
+router.get("/analyze-table", async (_req, res) => {
     const tableContent = await appService.fetchAnalyzeFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/monitor-active-satellite-table", async (req, res) => {
+router.get("/monitor-active-satellite-table", async (_req, res) => {
     const tableContent = await appService.fetchMonitorActiveSatelliteFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.get("/monitor-debris-table", async (req, res) => {
+router.get("/monitor-debris-table", async (_req, res) => {
     const tableContent = await appService.fetchMonitorDebrisFromDb();
     res.json({data: tableContent});
+    return;
 });
 
-router.post("/initiate-demotable", async (req, res) => {
+router.post("/initiate-demotable", async (_req, res) => {
     const initiateResult = await appService.initiateDemotable();
     if (initiateResult) {
         res.json({ success: true });
+        return;
     } else {
         res.status(500).json({ success: false });
+        return;
     }
 });
 
@@ -109,45 +127,24 @@ router.post("/insert-launch-pad-table", async (req, res) => {
     const insertResult = await appService.insertLaunchPadTable(location, agency, name, date);
     if (insertResult) {
         res.json({ success: true });
+        return;
     } else {
         res.status(500).json({ success: false });
+        return;
     }
 });
 
-router.post("/insert-demotable", async (req, res) => {
-    const { id, name } = req.body;
-    const insertResult = await appService.insertDemotable(id, name);
-    if (insertResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
-    }
-});
-
-router.post("/update-name-demotable", async (req, res) => {
-    const { oldName, newName } = req.body;
-    const updateResult = await appService.updateNameDemotable(oldName, newName);
-    if (updateResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
-    }
-});
-
-router.get('/count-demotable', async (req, res) => {
-    const tableCount = await appService.countDemotable();
-    if (tableCount >= 0) {
-        res.json({ 
-            success: true,  
-            count: tableCount
-        });
-    } else {
-        res.status(500).json({ 
-            success: false, 
-            count: tableCount
-        });
-    }
-});
-
+router.post("/update-rocket-table", async (req, res) => {
+    const { id, attributeName, newValue } = req.body
+    const updateResult = await appService.updateRocket(id, attributeName, newValue);
+    
+        if (updateResult) {
+            res.status(200).json({ success: true});
+            return;
+        } else {
+            res.status(500).json({ success: false })
+            return;
+        }
+})
 
 module.exports = router;
