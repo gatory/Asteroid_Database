@@ -91,12 +91,19 @@ async function initiateDemotables() {
             try {
                 await connection.execute(statement);
             } catch (err) {
-                console.error(`Error executing statement: ${statement}\n`, err); // Stop execution if any statement fails
+                // For DROP statements, we can ignore the "table or view does not exist" error (ORA-00942)
+                if (statement.toUpperCase().trim().startsWith('DROP TABLE') && err.errorNum === 942) {
+                    continue; // This is expected, so we continue to the next statement.
+                }
+                console.error(`Error executing statement: ${statement}\n`, err);
+                return false;
             }
         }
+        await connection.commit(); // Commit the transaction to make sure all INSERTs are saved.
         console.log('Demotables initiated successfully!');
         return true;
-    }).catch(() => {
+    }).catch((err) => {
+        console.error("Error in initiateDemotables:", err);
         return false;
     });
 }

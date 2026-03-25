@@ -64,18 +64,25 @@ async function fetchAndDisplay(tableID, endpoint) {
 // This function resets or initializes the demotable.
 async function resetDemotables(event) {
     event.preventDefault();
+    const messageElement = document.getElementById('resetResultMsg');
+    messageElement.textContent = "Resetting database... please wait.";
 
-    const response = await fetch("/initiate-demotables", {
-        method: 'POST'
-    });
-    const responseData = await response.json();
+    try {
+        const response = await fetch("/initiate-demotables", {
+            method: 'POST'
+        });
+        const responseData = await response.json();
 
-    if (responseData.success) {
-        const messageElement = document.getElementById('resetResultMsg');
-        messageElement.textContent = "Demotables initiated successfully!";
-        fetchTableData();
-    } else {
-        alert("Error initiating tables!");
+        if (responseData.success) {
+            messageElement.textContent = "Demotables initiated successfully!";
+            // Refresh the tables to show the newly inserted data
+            fetchTableData();
+        } else {
+            messageElement.textContent = "Error initiating tables! Check server logs for details.";
+        }
+    } catch (error) {
+        console.error('Error during table reset:', error);
+        messageElement.textContent = 'An error occurred during reset. Check the browser console for details.';
     }
 }
 
