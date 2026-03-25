@@ -76,6 +76,21 @@ async function testOracleConnection() {
     });
 }
 
+// re-run the original sql script
+async function initiateDemotables() {
+    return await withOracleDB(async (connection) => {
+        try {
+            await connection.execute(`start combined.sql;`);
+        } catch(err) {
+            console.log('Failed to create tables...');
+        }
+        
+        return true;
+    }).catch(() => {
+        return false;
+    });
+}
+
 async function fetchLaunchPadFromDb() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute('SELECT * FROM LaunchPad');
