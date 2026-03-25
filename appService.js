@@ -81,7 +81,7 @@ async function initiateDemotables() {
     const fs = require('fs');
     const path = require('path');
 
-    const filePath = path.join(__dirname, 'sql', 'combined.sql');
+    const filePath = path.join(__dirname, 'combined.sql');
     const sqlScript = fs.readFileSync(filePath, 'utf-8');
 
     const statements = sqlScript.split(';').map(stmt => stmt.trim()).filter(stmt => stmt.length > 0);
