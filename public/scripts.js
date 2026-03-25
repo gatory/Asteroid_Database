@@ -161,6 +161,32 @@ async function updateRocket(event, id, attributeName, newValue) {
     }
 }
 
+async function deleteDebris(event) {
+    event.preventDefault();
+
+    const debrisID = document.getElementById('deleteDebrisId').value;
+    
+    const response = await fetch('/delete-debris-table', {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            id: debrisID
+        })
+    });
+    
+    const data = await response.json();
+    const messageElement = document.getElementById('deleteDebrisResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = `Debris ${debrisID} deleted successfully!`;
+        fetchTableData();
+    } else {
+        messageElement.textContent = `Error deleting Debris ${debrisID}!`;
+    }
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -168,6 +194,7 @@ window.onload = function() {
     checkDbConnection();
     fetchTableData();
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
+    document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
 };
 
 // General function to refresh the displayed table data. 
