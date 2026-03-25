@@ -246,6 +246,18 @@ async function updateRocket(rocketID, attributeName, newValue) {
     })
 }
 
+async function deleteDebris(debrisID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+           `DELETE FROM Debris WHERE ID=:debrisID`, [debrisID], { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    })
+}
+
 module.exports = {
     testOracleConnection,
     fetchLaunchPadFromDb,
@@ -265,8 +277,9 @@ module.exports = {
     fetchMonitorActiveSatelliteFromDb,
     fetchMonitorDebrisFromDb,
 
-
     insertLaunchPadTable, 
 
-    updateRocket
+    updateRocket,
+
+    deleteDebris
 };
