@@ -89,7 +89,7 @@ async function initiateDemotables() {
             const statements = sqlScript.split(';').map(stmt => stmt.trim()).filter(stmt => stmt.length > 0);
             
             for (const stmt of statements) {
-                console.log(stmt);
+                console.log(stmt, '\n'); // Log each statement for debugging purposes.
                 await connection.execute(stmt);
             }
             console.log('Tables initiated successfully!');
