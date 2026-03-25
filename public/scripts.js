@@ -183,7 +183,7 @@ async function updateRocket(event, id, attributeName, newValue) {
 window.onload = function() {
     checkDbConnection();
     fetchTableData();
-    document.getElementById("resetDemotables").addEventListener("click", resetDemotables);
+    document.getElementById("resetButton").addEventListener("click", resetDemotables);
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 };
 
