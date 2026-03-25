@@ -145,6 +145,19 @@ router.post("/update-rocket-table", async (req, res) => {
             res.status(500).json({ success: false })
             return;
         }
-})
+});
+
+router.delete("/delete-debris-table", async (req, res) => {
+    const { id } = req.body;
+    const deleteResult = await appService.deleteDebris(id);
+
+    if (deleteResult) {
+        res.status(200).json({ success: true });
+        return;
+    } else {
+        res.status(500).json({ success: false });
+        return;
+    }
+});
 
 module.exports = router;
