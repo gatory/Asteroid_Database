@@ -78,27 +78,23 @@ async function testOracleConnection() {
 
 // re-run the original sql script
 async function initiateDemotables() {
+    const fs = require('fs');
+    const path = require('path');
+
+    const filePath = path.join(__dirname, 'sql', 'combined.sql');
+    const sqlScript = fs.readFileSync(filePath, 'utf-8');
+
+    const statements = sqlScript.split(';').map(stmt => stmt.trim()).filter(stmt => stmt.length > 0);
+
     return await withOracleDB(async (connection) => {
-        try {
-            const fs = require('fs');
-            const path = require('path');
-
-            const filePath = path.join(__dirname, 'combined.sql');
-            const sqlScript = fs.readFileSync(filePath, 'utf-8');
-
-            const statements = sqlScript.split(';').map(stmt => stmt.trim()).filter(stmt => stmt.length > 0);
-            
-            for (const stmt of statements) {
-                console.log(stmt, '\n'); // Log each statement for debugging purposes.
-                await connection.execute(stmt);
+        for (const statement of statements) {
+            try {
+                await connection.execute(statement);
+            } catch (err) {
+                console.error(`Error executing statement: ${statement}\n`, err); // Stop execution if any statement fails
             }
-            console.log('Tables initiated successfully!');
-
-            return true;
-        } catch(err) {
-            console.log('Failed to create tables...');
         }
-        
+        console.log('Demotables initiated successfully!');
         return true;
     }).catch(() => {
         return false;

@@ -182,8 +182,8 @@ async function updateRocket(event, id, attributeName, newValue) {
 // Add or remove event listeners based on the desired functionalities.
 window.onload = function() {
     checkDbConnection();
-    document.getElementById("resetButton").addEventListener("click", resetDemotables);
     fetchTableData();
+    document.getElementById("resetButton").addEventListener("click", resetDemotables);
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 };
 
