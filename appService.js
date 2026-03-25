@@ -263,6 +263,7 @@ async function updateRocket(rocketID, attributeName, newValue) {
 
 module.exports = {
     testOracleConnection,
+    initiateDemotables,
     fetchLaunchPadFromDb,
     fetchOrganizationFundingFromDb,
     fetchOrganizationFromDb,

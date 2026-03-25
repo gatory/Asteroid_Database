@@ -61,6 +61,22 @@ async function fetchAndDisplay(tableID, endpoint) {
     });
 }
 
+// This function resets or initializes the demotable.
+async function resetDemotables() {
+    const response = await fetch("/initiate-demotables", {
+        method: 'POST'
+    });
+    const responseData = await response.json();
+
+    if (responseData.success) {
+        const messageElement = document.getElementById('resetResultMsg');
+        messageElement.textContent = "Demotables initiated successfully!";
+        fetchTableData();
+    } else {
+        alert("Error initiating tables!");
+    }
+}
+
 // Inserts new LaunchPad into the LaunchPadTable.
 async function insertLaunchPadTable(event) {
     event.preventDefault();
@@ -167,6 +183,7 @@ async function updateRocket(event, id, attributeName, newValue) {
 window.onload = function() {
     checkDbConnection();
     fetchTableData();
+    document.getElementById("resetDemotables").addEventListener("click", resetDemotables);
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 };
 
