@@ -61,6 +61,31 @@ async function fetchAndDisplay(tableID, endpoint) {
     });
 }
 
+// This function resets or initializes the demotable.
+async function resetDemotables(event) {
+    event.preventDefault();
+    const messageElement = document.getElementById('resetResultMsg');
+    messageElement.textContent = "Resetting database... please wait.";
+
+    try {
+        const response = await fetch("/initiate-demotables", {
+            method: 'POST'
+        });
+        const responseData = await response.json();
+
+        if (responseData.success) {
+            messageElement.textContent = "Demotables initiated successfully!";
+            // Refresh the tables to show the newly inserted data
+            fetchTableData();
+        } else {
+            messageElement.textContent = "Error initiating tables! Check server logs for details.";
+        }
+    } catch (error) {
+        console.error('Error during table reset:', error);
+        messageElement.textContent = 'An error occurred during reset. Check the browser console for details.';
+    }
+}
+
 // Inserts new LaunchPad into the LaunchPadTable.
 async function insertLaunchPadTable(event) {
     event.preventDefault();
@@ -193,6 +218,7 @@ async function deleteDebris(event) {
 window.onload = function() {
     checkDbConnection();
     fetchTableData();
+    document.getElementById("resetButton").addEventListener("click", resetDemotables);
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
 };

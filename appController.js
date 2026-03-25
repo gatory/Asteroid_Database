@@ -15,6 +15,15 @@ router.get('/check-db-connection', async (_req, res) => {
     }
 });
 
+router.post("/initiate-demotables", async (req, res) => {
+    const initiateResult = await appService.initiateDemotables();
+    if (initiateResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 router.get("/launch-pad-table", async (_req, res) => {
     const tableContent = await appService.fetchLaunchPadFromDb();
     res.json({data: tableContent});
