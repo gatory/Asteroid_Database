@@ -62,7 +62,9 @@ async function fetchAndDisplay(tableID, endpoint) {
 }
 
 // This function resets or initializes the demotable.
-async function resetDemotables() {
+async function resetDemotables(event) {
+    event.preventDefault();
+
     const response = await fetch("/initiate-demotables", {
         method: 'POST'
     });
