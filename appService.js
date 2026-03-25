@@ -80,7 +80,20 @@ async function testOracleConnection() {
 async function initiateDemotables() {
     return await withOracleDB(async (connection) => {
         try {
-            await connection.execute(`start combined.sql;`);
+            const fs = require('fs');
+            const path = require('path');
+
+            const filePath = path.join(__dirname, 'combined.sql');
+            const sqlScript = fs.readFileSync(filePath, 'utf-8');
+
+            const statements = sqlScript.split(';').map(stmt => stmt.trim()).filter(stmt => stmt.length > 0);
+            
+            for (const stmt of statements) {
+                await connection.execute(stmt);
+            }
+            console.log('Tables initiated successfully!');
+            
+            return true;
         } catch(err) {
             console.log('Failed to create tables...');
         }
