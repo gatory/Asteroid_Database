@@ -246,6 +246,46 @@ async function updateRocket(rocketID, attributeName, newValue) {
     })
 }
 
+async function updateRocketRow(rocketID, attributes) {
+    let update = 'UPDATE Rocket SET ';
+    let values = [];
+    let attrs = [];
+
+    for (const [key, value] of Object.entries(attributes)) {
+        if (value !== null) {
+            attrs.push(`${key}=:${key}`);
+            values.push(value);
+        }
+    }
+
+    update += attrs.join(", ");
+    update += ` where ID=:rocketID`
+
+    values.push(rocketID);
+
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            update, values, { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    })
+}
+
+async function selectFromActiveSatellite(clause) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            'SELECT * FROM ActiveSatellite WHERE '
+        )
+
+        return result
+    }).catch(() => {
+        return false;
+    })
+}
+
 module.exports = {
     testOracleConnection,
     fetchLaunchPadFromDb,
@@ -265,8 +305,10 @@ module.exports = {
     fetchMonitorActiveSatelliteFromDb,
     fetchMonitorDebrisFromDb,
 
-
     insertLaunchPadTable, 
 
-    updateRocket
+    updateRocket,
+    updateRocketRow,
+
+    selectFromActiveSatellite
 };
