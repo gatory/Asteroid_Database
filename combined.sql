@@ -264,6 +264,8 @@ INSERT INTO MonitorActiveSatellite VALUES ('Loc 5', 500);
 
 -- 16. MonitorDebris
 INSERT INTO MonitorDebris VALUES ('Loc 1', 1000);
+INSERT INTO MonitorDebris VALUES ('Loc 2', 1000);
+INSERT INTO MonitorDebris VALUES ('Loc 3', 1000);
 INSERT INTO MonitorDebris VALUES ('Loc 2', 2000);
 INSERT INTO MonitorDebris VALUES ('Loc 3', 3000);
 INSERT INTO MonitorDebris VALUES ('Loc 4', 4000);
