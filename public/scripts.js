@@ -249,7 +249,6 @@ function displayProjectedMaintenanceRecord(event, data) {
     const table = document.createElement('table');
 
     table.style.border = '1px solid black';
-    table.style.borderCollapse = 'collapse';
     
     const thead = document.createElement('thead');
     const tbody = document.createElement('tbody');
@@ -259,6 +258,7 @@ function displayProjectedMaintenanceRecord(event, data) {
     data[0].forEach(columnName => {
         const th = document.createElement('th');
         th.textContent = columnName;
+        th.style.border = '1px solid black';
         headerRow.appendChild(th);
     });
     thead.appendChild(headerRow);
@@ -269,6 +269,7 @@ function displayProjectedMaintenanceRecord(event, data) {
         data[i].forEach(cellData => {
             const td = document.createElement('td');
             td.textContent = cellData;
+            td.style.border = '1px solid black';
             row.appendChild(td);
         });
         tbody.appendChild(row);
