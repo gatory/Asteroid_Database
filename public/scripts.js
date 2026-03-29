@@ -212,6 +212,39 @@ async function deleteDebris(event) {
     }
 }
 
+async function fetchWellMonitoredDebris(event) {
+    event.preventDefault();
+
+    const response = await fetch('/get-well-monitored-debris', {
+        method: 'GET'
+    });
+
+    const data = await response.json();
+    const messageElement = document.getElementById('wellMonitoredDebrisResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = `Well-monitored debris fetched successfully!`;
+        displayWellMonitoredDebris(event, data.data);
+    } else {
+        messageElement.textContent = `Error fetching well-monitored debris!`;
+    }
+
+    return data.data;
+};
+
+function displayWellMonitoredDebris(event, debrisList) {
+    event.preventDefault();
+
+    const resultElement = document.getElementById('showAllWellMonitoredTable');
+    resultElement.innerHTML = '';
+
+    debrisList.forEach(debris => {
+        const listItem = document.createElement('li');
+        listItem.textContent = `ID: ${debris[0]}, Name: ${debris[1]}, Size: ${debris[2]}, Last Monitored: ${debris[3]}`;
+        resultElement.appendChild(listItem);
+    });
+};
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -221,6 +254,8 @@ window.onload = function() {
     document.getElementById("resetButton").addEventListener("click", resetDemotables);
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
+    
+    document.getElementById("showAllWellMonitoredDebrisButton").addEventListener("click", fetchWellMonitoredDebris);
 };
 
 // General function to refresh the displayed table data. 
