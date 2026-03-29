@@ -201,6 +201,56 @@ async function updateRocketRow(event) {
     }
 }
 
+function addOr(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.value;
+
+    if (text == null) {
+        predicate.value = "OR"
+    } else {
+        predicate.value = text + " OR"
+    }
+}
+
+function addAnd(event) {
+    event.preventDefault();
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.value;
+
+    if (text == null) {
+        predicate.value = "AND"
+    } else {
+        predicate.value = text + " AND"
+    }
+}
+
+async function selectFromActiveSatellite(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate").value;
+
+    if (predicate == null) {
+        return;
+    }
+
+    const res = await fetch('/select-from-active-satellite-table', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            predicate: predicate
+        })
+    });
+
+    const rows = await res.json();
+    console.log(rows);
+
+    // displpay data
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -209,6 +259,9 @@ window.onload = function() {
     fetchTableData();
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
     document.getElementById("updateRocketTable").addEventListener("submit", updateRocketRow);
+    document.getElementById("or-button").addEventListener("click", addOr);
+    document.getElementById("and-button").addEventListener("click", addAnd);
+    document.getElementById("selectFromActiveSatellite").addEventListener("submit", selectFromActiveSatellite);
 };
 
 // General function to refresh the displayed table data. 

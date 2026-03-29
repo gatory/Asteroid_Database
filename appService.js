@@ -274,13 +274,12 @@ async function updateRocketRow(rocketID, attributes) {
     })
 }
 
-async function selectFromActiveSatellite(clause) {
+async function selectFromActiveSatellite(predicate) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            'SELECT * FROM ActiveSatellite WHERE '
+            `SELECT * FROM ActiveSatellite WHERE ${predicate}`
         )
-
-        return result
+        return result.rows;
     }).catch(() => {
         return false;
     })
