@@ -265,37 +265,7 @@ function displayProjectedMaintenanceRecord(data) {
             td.textContent = cellData;
             row.appendChild(td);
         });
-<<<<<<< HEAD
         tbody.appendChild(row);
-=======
-
-        const data = await response.json();
-
-        if (data.success) {
-            messageElement.textContent = `Projection successful!`;
-            // Display the projected data in the table or any desired format.
-            const projectionTable = document.getElementById('maintenanceRecordTable');
-            const tableBody = projectionTable.querySelector('tbody');
-
-            // Clear old data before displaying new projection results.
-            if (tableBody) {
-                tableBody.innerHTML = '';
-                const projectedData = data.data;
-                projectedData.forEach(record => {
-                    const row = tableBody.insertRow();
-                    record.forEach((field, index) => {
-                        const cell = row.insertCell(index);
-                        cell.textContent = field;
-                    });
-                });
-            }
-        } else {
-            messageElement.textContent = `Error in projection! Invalid columns or database error.`;
-        }
-    } catch (error) {
-        console.error("Fetch error:", error);
-        messageElement.textContent = `Error in projection request!`;
->>>>>>> 10ffb9bb870d984d47c56cfd5823048d48758be8
     }
 
     table.appendChild(thead);
