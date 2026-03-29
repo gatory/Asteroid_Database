@@ -238,14 +238,17 @@ function displayWellMonitoredDebris(event, debrisList) {
 
     const resultElement = document.getElementById('showAllWellMonitoredTable');
     let table = document.createElement('table');
+    table.style.border = '1px solid black';
+
     let headerRow = table.insertRow();
-    headerRow.insertCell().textContent = "Ground Sensors Location";
     headerRow.insertCell().textContent = "Debris ID";
+    headerRow.insertCell().textContent = "Sensor Count";
 
     debrisList.forEach(debris => {
         let row = table.insertRow();
-        row.insertCell().textContent = debris.groundSensorLocation;
-        row.insertCell().textContent = debris.debrisID;
+        row.style.border = '1px solid black';
+        row.insertCell().textContent = debris[0];
+        row.insertCell().textContent = debris[1];
     });
 
     resultElement.innerHTML = '';
