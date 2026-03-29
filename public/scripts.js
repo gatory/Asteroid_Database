@@ -239,16 +239,28 @@ function displayWellMonitoredDebris(event, debrisList) {
     const resultElement = document.getElementById('showAllWellMonitoredTable');
     let table = document.createElement('table');
     table.style.border = '1px solid black';
+    table.style.borderCollapse = 'collapse';
 
     let headerRow = table.insertRow();
-    headerRow.insertCell().textContent = "Debris ID";
-    headerRow.insertCell().textContent = "Sensor Count";
+    let th1 = document.createElement('th');
+    th1.textContent = "Debris ID";
+    th1.style.border = '1px solid black';
+    headerRow.appendChild(th1);
+
+    let th2 = document.createElement('th');
+    th2.textContent = "Sensor Count";
+    th2.style.border = '1px solid black';
+    headerRow.appendChild(th2);
 
     debrisList.forEach(debris => {
         let row = table.insertRow();
-        row.style.border = '1px solid black';
-        row.insertCell().textContent = debris[0];
-        row.insertCell().textContent = debris[1];
+        let td1 = row.insertCell();
+        td1.textContent = debris[0];
+        td1.style.border = '1px solid black';
+        
+        let td2 = row.insertCell();
+        td2.textContent = debris[1];
+        td2.style.border = '1px solid black';
     });
 
     resultElement.innerHTML = '';
