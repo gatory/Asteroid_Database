@@ -234,7 +234,6 @@ async function fetchProjectedMaintenanceRecordFromDb(event) {
     if (data.success) {
         messageElement.textContent = `Projection successful!`;
         // Display the projected data in a new table or section on the webpage.
-        console.log(data.data);
         displayProjectedMaintenanceRecord(event, data.data);
     } else {
         messageElement.textContent = `Error projecting Maintenance Record!`;
@@ -243,11 +242,15 @@ async function fetchProjectedMaintenanceRecordFromDb(event) {
 
 function displayProjectedMaintenanceRecord(event, data) {
     event.preventDefault();
-    
+
     const resultSection = document.getElementById('projectionMaintenanceRecordResult');
     resultSection.innerHTML = '';
 
     const table = document.createElement('table');
+
+    table.style.border = '1px solid black';
+    table.style.borderCollapse = 'collapse';
+    
     const thead = document.createElement('thead');
     const tbody = document.createElement('tbody');
 
