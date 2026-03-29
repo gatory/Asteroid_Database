@@ -296,7 +296,7 @@ async function getWellMonitoredDebris() {
            `SELECT debrisID, COUNT(groundSensorsLocation) AS sensor_count
             FROM MonitorDebris
             GROUP BY debrisID
-            HAVING COUNT(groundSensorsLocation) >= 3;`
+            HAVING COUNT(groundSensorsLocation) >= 3`
         );
 
         return result.rows;
