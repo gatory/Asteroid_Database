@@ -169,7 +169,7 @@ router.delete("/delete-debris-table", async (req, res) => {
     }
 });
 
-router.get("/projection-maintenance-record-table", async (req, res) => {
+router.get("/projection-maintenance-record-table/:query", async (req, res) => {
     const { query } = req.params;
     const projectionResult = await appService.getProjectedMaintenanceRecord(query);
 
