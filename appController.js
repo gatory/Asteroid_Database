@@ -169,4 +169,15 @@ router.delete("/delete-debris-table", async (req, res) => {
     }
 });
 
+router.get("/get-well-monitored-debris", async (_req, res) => {
+    const debrisList = await appService.getWellMonitoredDebris();
+    if (debrisList) {
+        res.status(200).json({ success: true, data: debrisList });
+        return;
+    } else {
+        res.status(500).json({ success: false });
+        return;
+    }
+});
+
 module.exports = router;
