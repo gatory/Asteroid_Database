@@ -296,8 +296,9 @@ async function getProjectedMaintenanceRecord(query) {
             `SELECT ${query} FROM MaintenanceRecord`
         );
         return result.rows;
-    }).catch(() => {
-        return [];
+    }).catch((err) => {
+        console.error("Projection error:", err);
+        return null;
     });
 }
 

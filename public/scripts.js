@@ -215,35 +215,44 @@ async function deleteDebris(event) {
 async function fetchProjectedMaintenanceRecordFromDb(event) {
     event.preventDefault();
     const query = document.getElementById('projectionMaintenanceRecordQuery').value;
-
-    const response = await fetch(`/projection-maintenance-record-table/${query}`, {
-        method: 'GET'
-    });
-
-    const data = await response.json();
     const messageElement = document.getElementById('projectionMaintenanceRecordResultMsg');
 
-    if (data.success) {
-        messageElement.textContent = `Projection successful!`;
-        // Display the projected data in the table or any desired format.
-        const projectionTable = document.getElementById('projectionMaintenanceRecordTable');
-        const tableBody = projectionTable.querySelector('tbody');
+    if (!query) {
+        messageElement.textContent = "Please enter attributes to project.";
+        return;
+    }
 
-        // Clear old data before displaying new projection results.
-        if (tableBody) {
-            tableBody.innerHTML = '';
-        }
-
-        const projectedData = data.data;
-        projectedData.forEach(record => {
-            const row = tableBody.insertRow();
-            record.forEach((field, index) => {
-                const cell = row.insertCell(index);
-                cell.textContent = field;
-            });
+    try {
+        const response = await fetch(`/projection-maintenance-record-table/${encodeURIComponent(query)}`, {
+            method: 'GET'
         });
-    } else {
-        messageElement.textContent = `Error in projection!`;
+
+        const data = await response.json();
+
+        if (data.success) {
+            messageElement.textContent = `Projection successful!`;
+            // Display the projected data in the table or any desired format.
+            const projectionTable = document.getElementById('projectionMaintenanceRecordTable');
+            const tableBody = projectionTable.querySelector('tbody');
+
+            // Clear old data before displaying new projection results.
+            if (tableBody) {
+                tableBody.innerHTML = '';
+                const projectedData = data.data;
+                projectedData.forEach(record => {
+                    const row = tableBody.insertRow();
+                    record.forEach((field, index) => {
+                        const cell = row.insertCell(index);
+                        cell.textContent = field;
+                    });
+                });
+            }
+        } else {
+            messageElement.textContent = `Error in projection! Invalid columns or database error.`;
+        }
+    } catch (error) {
+        console.error("Fetch error:", error);
+        messageElement.textContent = `Error in projection request!`;
     }
 }
 
