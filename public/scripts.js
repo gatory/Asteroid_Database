@@ -224,6 +224,7 @@ async function fetchWellMonitoredDebris(event) {
 
     if (data.success) {
         messageElement.textContent = `Well-monitored debris fetched successfully!`;
+        console.log(data.data);
         displayWellMonitoredDebris(event, data.data);
     } else {
         messageElement.textContent = `Error fetching well-monitored debris!`;
@@ -236,13 +237,19 @@ function displayWellMonitoredDebris(event, debrisList) {
     event.preventDefault();
 
     const resultElement = document.getElementById('showAllWellMonitoredTable');
-    resultElement.innerHTML = '';
+    let table = document.createElement('table');
+    let headerRow = table.insertRow();
+    headerRow.insertCell().textContent = "Ground Sensors Location";
+    headerRow.insertCell().textContent = "Debris ID";
 
     debrisList.forEach(debris => {
-        const listItem = document.createElement('li');
-        listItem.textContent = `ID: ${debris[0]}, Name: ${debris[1]}, Size: ${debris[2]}, Last Monitored: ${debris[3]}`;
-        resultElement.appendChild(listItem);
+        let row = table.insertRow();
+        row.insertCell().textContent = debris.groundSensorLocation;
+        row.insertCell().textContent = debris.debrisID;
     });
+
+    resultElement.innerHTML = '';
+    resultElement.appendChild(table);
 };
 
 // ---------------------------------------------------------------
