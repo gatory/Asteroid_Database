@@ -295,7 +295,8 @@ async function getProjectedMaintenanceRecord(query) {
         const result = await connection.execute(
             `SELECT ${query} FROM MaintenanceRecord`
         );
-        return result.rows;
+        const headers = result.metaData.map(col => col.name);
+        return [headers, ...result.rows];
     }).catch((err) => {
         console.error("Projection error:", err);
         return null;
