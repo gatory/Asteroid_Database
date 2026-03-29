@@ -234,6 +234,7 @@ async function fetchProjectedMaintenanceRecordFromDb(event) {
     if (data.success) {
         messageElement.textContent = `Projection successful!`;
         // Display the projected data in a new table or section on the webpage.
+        console.log(data.data);
         displayProjectedMaintenanceRecord(data.data);
     } else {
         messageElement.textContent = `Error projecting Maintenance Record!`;
