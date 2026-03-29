@@ -76,6 +76,38 @@ async function testOracleConnection() {
     });
 }
 
+// re-run the original sql script
+async function initiateDemotables() {
+    const fs = require('fs');
+    const path = require('path');
+
+    const filePath = path.join(__dirname, 'combined.sql');
+    const sqlScript = fs.readFileSync(filePath, 'utf-8');
+
+    const statements = sqlScript.split(';').map(stmt => stmt.trim()).filter(stmt => stmt.length > 0);
+
+    return await withOracleDB(async (connection) => {
+        for (const statement of statements) {
+            try {
+                await connection.execute(statement);
+            } catch (err) {
+                // For DROP statements, we can ignore the "table or view does not exist" error (ORA-00942)
+                if (statement.toUpperCase().trim().startsWith('DROP TABLE') && err.errorNum === 942) {
+                    continue; // This is expected, so we continue to the next statement.
+                }
+                console.error(`Error executing statement: ${statement}\n`, err);
+                return false;
+            }
+        }
+        await connection.commit(); // Commit the transaction to make sure all INSERTs are saved.
+        console.log('Demotables initiated successfully!');
+        return true;
+    }).catch((err) => {
+        console.error("Error in initiateDemotables:", err);
+        return false;
+    });
+}
+
 async function fetchLaunchPadFromDb() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute('SELECT * FROM LaunchPad');
@@ -246,6 +278,7 @@ async function updateRocket(rocketID, attributeName, newValue) {
     })
 }
 
+
 async function updateRocketRow(rocketID, attributes) {
     let update = 'UPDATE Rocket SET ';
     let values = [];
@@ -266,6 +299,18 @@ async function updateRocketRow(rocketID, attributes) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
             update, values, { autoCommit: true }
+           );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    })
+}
+
+async function deleteDebris(debrisID) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+           `DELETE FROM Debris WHERE ID=:debrisID`, [debrisID], { autoCommit: true }
         );
 
         return result.rowsAffected && result.rowsAffected > 0;
@@ -273,6 +318,7 @@ async function updateRocketRow(rocketID, attributes) {
         return false;
     })
 }
+
 
 async function selectFromActiveSatellite(predicate) {
     return await withOracleDB(async (connection) => {
@@ -287,6 +333,7 @@ async function selectFromActiveSatellite(predicate) {
 
 module.exports = {
     testOracleConnection,
+    initiateDemotables,
     fetchLaunchPadFromDb,
     fetchOrganizationFundingFromDb,
     fetchOrganizationFromDb,
@@ -307,7 +354,11 @@ module.exports = {
     insertLaunchPadTable, 
 
     updateRocket,
+
     updateRocketRow,
 
-    selectFromActiveSatellite
+    selectFromActiveSatellite,
+
+    deleteDebris
+
 };

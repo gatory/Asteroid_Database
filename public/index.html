@@ -41,6 +41,10 @@
 
     <br><hr><br> <!-- ========================================================================= -->
 
+    <!-- Reset Database Button -->
+    <button id="resetButton">Reset Database</button>
+    <div id="resetResultMsg"></div>
+    
   <!-- Show 'LaunchPad'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <h2>Show Launch Pad</h2>
@@ -298,6 +302,12 @@
         <tbody>
         </tbody>
     </table>
+    <h2> Delete Debris by ID from Debris Table </h2>
+    <form id="deleteDebrisForm">
+        Debris ID: <input type="text" id="deleteDebrisId" placeholder="Enter Debris ID" required> <br><br>
+        <button type="submit"> Delete </button> <br>
+    </form>
+    <div id="deleteDebrisResultMsg"></div>
 
     <!-- Show 'MaintenanceRecord'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
