@@ -290,6 +290,17 @@ async function deleteDebris(debrisID) {
     })
 }
 
+async function getProjectedMaintenanceRecord(query) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT ${query} FROM MaintenanceRecord`
+        );
+        return result.rows;
+    }).catch(() => {
+        return [];
+    });
+}
+
 module.exports = {
     testOracleConnection,
     initiateDemotables,
@@ -314,5 +325,7 @@ module.exports = {
 
     updateRocket,
 
-    deleteDebris
+    deleteDebris,
+
+    getProjectedMaintenanceRecord
 };
