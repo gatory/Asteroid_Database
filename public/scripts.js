@@ -214,46 +214,63 @@ async function deleteDebris(event) {
 
 async function fetchProjectedMaintenanceRecordFromDb(event) {
     event.preventDefault();
-    const query = document.getElementById('projectionMaintenanceRecordQuery').value;
+
+    let query = document.getElementById('projectionAttributes').value;
+
+    
+    // Process each attribute: split by comma, remove all spaces, and lowercase the first letter
+    query = query.split(',').map(attr => {
+        let noSpace = attr.replace(/\s+/g, '');
+        return noSpace ? noSpace.charAt(0).toLowerCase() + noSpace.slice(1) : '';
+    }).filter(Boolean).join(', ');
+    
+    const response = await fetch(`/projection-maintenance-record?query=${encodeURIComponent(query)}`, {
+        method: 'GET'
+    });
+
+    const data = await response.json();
     const messageElement = document.getElementById('projectionMaintenanceRecordResultMsg');
 
-    if (!query) {
-        messageElement.textContent = "Please enter attributes to project.";
-        return;
+    if (data.success) {
+        messageElement.textContent = `Projection successful!`;
+        // Display the projected data in a new table or section on the webpage.
+        displayProjectedMaintenanceRecord(data.data);
+    } else {
+        messageElement.textContent = `Error projecting Maintenance Record!`;
     }
+}
 
-    try {
-        const response = await fetch(`/projection-maintenance-record-table/${encodeURIComponent(query)}`, {
-            method: 'GET'
+function displayProjectedMaintenanceRecord(data) {
+    const resultSection = document.getElementById('projectionMaintenanceRecordResult');
+    resultSection.innerHTML = '';
+
+    const table = document.createElement('table');
+    const thead = document.createElement('thead');
+    const tbody = document.createElement('tbody');
+
+    const headerRow = document.createElement('tr');
+    // Assuming the first row of data contains the column names for projection.
+    data[0].forEach(columnName => {
+        const th = document.createElement('th');
+        th.textContent = columnName;
+        headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+
+    // Populate the table body with the projected data.
+    for (let i = 1; i < data.length; i++) {
+        const row = document.createElement('tr');
+        data[i].forEach(cellData => {
+            const td = document.createElement('td');
+            td.textContent = cellData;
+            row.appendChild(td);
         });
-
-        const data = await response.json();
-
-        if (data.success) {
-            messageElement.textContent = `Projection successful!`;
-            // Display the projected data in the table or any desired format.
-            const projectionTable = document.getElementById('projectionMaintenanceRecordTable');
-            const tableBody = projectionTable.querySelector('tbody');
-
-            // Clear old data before displaying new projection results.
-            if (tableBody) {
-                tableBody.innerHTML = '';
-                const projectedData = data.data;
-                projectedData.forEach(record => {
-                    const row = tableBody.insertRow();
-                    record.forEach((field, index) => {
-                        const cell = row.insertCell(index);
-                        cell.textContent = field;
-                    });
-                });
-            }
-        } else {
-            messageElement.textContent = `Error in projection! Invalid columns or database error.`;
-        }
-    } catch (error) {
-        console.error("Fetch error:", error);
-        messageElement.textContent = `Error in projection request!`;
+        tbody.appendChild(row);
     }
+
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    resultSection.appendChild(table);
 }
 
 // ---------------------------------------------------------------
