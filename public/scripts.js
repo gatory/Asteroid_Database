@@ -214,7 +214,7 @@ async function deleteDebris(event) {
 
 async function fetchProjectedMaintenanceRecordFromDb(event) {
     event.preventDefault();
-    const query = document.getElementById('projectionMaintenanceRecordQuery').value;
+    const query = document.getElementById('projectionCriteria').value;
     const messageElement = document.getElementById('projectionMaintenanceRecordResultMsg');
 
     if (!query) {
@@ -232,7 +232,7 @@ async function fetchProjectedMaintenanceRecordFromDb(event) {
         if (data.success) {
             messageElement.textContent = `Projection successful!`;
             // Display the projected data in the table or any desired format.
-            const projectionTable = document.getElementById('projectionMaintenanceRecordTable');
+            const projectionTable = document.getElementById('maintenanceRecordTable');
             const tableBody = projectionTable.querySelector('tbody');
 
             // Clear old data before displaying new projection results.
