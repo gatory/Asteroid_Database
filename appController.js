@@ -147,13 +147,51 @@ router.post("/update-rocket-table", async (req, res) => {
     const { id, attributeName, newValue } = req.body
     const updateResult = await appService.updateRocket(id, attributeName, newValue);
     
-        if (updateResult) {
-            res.status(200).json({ success: true});
-            return;
-        } else {
-            res.status(500).json({ success: false })
-            return;
-        }
+
+    if (updateResult) {
+        res.status(200).json({ success: true});
+        return;
+    } else {
+        res.status(500).json({ success: false })
+        return;
+    }
+});
+
+router.post("/update-rocket-table-row", async (req, res) => {
+    const {rocketID, name, weight, launchDate, launchPadLocation } = req.body
+   
+    const updateResult = await appService.updateRocketRow(
+        rocketID, 
+        {
+            name: name, 
+            weight: weight, 
+            launchDate: launchDate,
+            launchPadLocation: launchPadLocation
+         }
+    );
+    
+    if (updateResult) {
+        res.status(200).json({ success: true });
+        return;
+    } else {
+        res.status(500).json({ success: false })
+        return;
+    }
+});
+
+
+router.post("/select-from-active-satellite-table", async (req, res) => {
+    const { predicate } = req.body
+
+    const selectionResult = await appService.selectFromActiveSatellite(predicate);
+
+    if (selectionResult) {
+        res.status(200).json({ success: true, data: selectionResult });
+        return;
+     } else {
+        res.status(500).json({ success: false })
+        return;
+     }
 });
 
 router.delete("/delete-debris-table", async (req, res) => {
@@ -169,6 +207,7 @@ router.delete("/delete-debris-table", async (req, res) => {
     }
 });
 
+
 router.get("/projection-maintenance-record", async (req, res) => {
     const { query } = req.query;
     const projectionResult = await appService.getProjectedMaintenanceRecord(query);
@@ -181,7 +220,5 @@ router.get("/projection-maintenance-record", async (req, res) => {
         return;
     }
 });
-
-// ----------------------------------------------------------
 
 module.exports = router;

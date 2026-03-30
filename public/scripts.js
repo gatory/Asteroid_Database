@@ -148,8 +148,9 @@ async function fetchAndDisplayRocketTable() {
                 rocketID = field
             } else if (index >= 0) {
                 cell.contentEditable = true;
+                const oldvalue = field;
                  setChangeListener(cell, async function(event) {
-                    await updateRocket(event, rocketID, attributes[index], cell.textContent);
+                    await updateRocket(event, rocketID, attributes[index], cell, oldvalue);
                 });
             }
         });
@@ -160,8 +161,12 @@ function setChangeListener (cell, listener) {
     cell.addEventListener("blur", listener);
 }
 
-async function updateRocket(event, id, attributeName, newValue) {
-    event.preventDefault;
+async function updateRocket(event, id, attributeName, cell, oldvalue) {
+    event.preventDefault();
+
+    if (cell.textContent === oldvalue) {
+        return;
+    }
    
     const response = await fetch('/update-rocket-table', {
         method: 'POST',
@@ -171,7 +176,7 @@ async function updateRocket(event, id, attributeName, newValue) {
         body: JSON.stringify({
             id: id,
             attributeName: attributeName,
-            newValue: newValue,
+            newValue: cell.textContent,
         })
     });
 
@@ -183,7 +188,152 @@ async function updateRocket(event, id, attributeName, newValue) {
         fetchTableData();
     } else {
         messageElement.textContent = `Error updating ${attributeName}!`;
+        cell.textContent = oldvalue;
     }
+}
+
+async function updateRocketRow(event) {
+    event.preventDefault();
+
+    const rocketID = document.getElementById("update-rocketID").value;
+    const weight = document.getElementById("update-weight");
+    const name = document.getElementById("update-name");
+    const launchDate = document.getElementById("update-launchDate");
+    const launchPadLocation = document.getElementById("update-launchPadLocation");
+
+    const response = await fetch('/update-rocket-table-row', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            rocketID: rocketID,
+            weight: weight ? weight.value : null,
+            name: name ? name.value : null,
+            launchDate: launchDate ? launchDate.value : null,
+            launchPadLocation: launchPadLocation ? launchPadLocation.value : null,
+        })
+    });
+
+    const data = await response.json();
+    const messageElement = document.getElementById('updateRocketResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = `Rocket ${rocketID} updated successfully!`;
+        fetchTableData();
+    } else {
+        messageElement.textContent = `Error updating Rocket ${rocketID}!`;
+    }
+}
+
+function addOr(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.value;
+
+    if (text == null) {
+        predicate.value = "OR"
+    } else {
+        predicate.value = text + " OR"
+    }
+}
+
+function addAnd(event) {
+    event.preventDefault();
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.value;
+
+    if (text == null) {
+        predicate.value = "AND"
+    } else {
+        predicate.value = text + " AND"
+    }
+}
+
+async function selectFromActiveSatellite(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate").value;
+
+    if (predicate == null) {
+        return;
+    }
+
+    const res = await fetch('/select-from-active-satellite-table', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            predicate: predicate
+        })
+    });
+
+    const data = await res.json();
+    const messageElement = document.getElementById('selectionMessage');
+    
+    if (data.success) {
+       displaySelectionResult(data.data, predicate);
+    } else {
+        messageElement.textContent = `Could not select Active Satellite`;
+    }
+
+    
+}
+
+function displaySelectionResult(data, predicate) {
+    const tableDiv = document.getElementById('selectionResult');
+
+    if (tableDiv) {
+        tableDiv.innerHTML = '';
+    }
+
+    tableDiv.textContent = `All active satellites that have ${predicate}`
+
+    const table = document.createElement('table');
+    table.setAttribute('border', 1);
+    const tHead = document.createElement('thead');
+
+    const headers = [
+        'ID',
+        'Composition',
+        'Satellite Size',
+        'Weight',
+        'Fuel Level', 
+        'Operational Status', 
+        'Purpose',
+        'Cost',
+        'Rocket ID',
+        'Organization Name',
+        'Orbital Space ID'
+    ];
+
+    const tr = document.createElement('tr');
+
+    for (const header of headers) {
+        const th = document.createElement('th');
+        th.textContent = header;
+        tr.appendChild(th);
+    }
+
+    tHead.appendChild(tr);
+    table.appendChild(tHead);
+
+    const tableContent = data;
+
+    const tbody = document.createElement('tbody');
+
+    tableContent.forEach(user => {
+        const row = tbody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+
+    table.appendChild(tbody);
+    tableDiv.appendChild(table);
 }
 
 async function deleteDebris(event) {
@@ -288,6 +438,11 @@ window.onload = function() {
     fetchTableData();
     document.getElementById("resetButton").addEventListener("click", resetDemotables);
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
+
+    document.getElementById("updateRocketTable").addEventListener("submit", updateRocketRow);
+    document.getElementById("or-button").addEventListener("click", addOr);
+    document.getElementById("and-button").addEventListener("click", addAnd);
+    document.getElementById("selectFromActiveSatellite").addEventListener("submit", selectFromActiveSatellite);
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
     document.getElementById("projectionMaintenanceRecordForm").addEventListener("submit", fetchProjectedMaintenanceRecordFromDb);
 };
