@@ -9,6 +9,23 @@
     <!-- <link rel="stylesheet" href="styles.css">   -->
 
     <title>Database Application</title>
+
+    <script type="text/javascript">
+        function dynInput(cbox) {
+         if (cbox.checked) {
+           var input = document.createElement("input");
+           input.type = "text";
+           input.placeholder = `Enter ${cbox.name}`
+           input.id = `update-${cbox.name}`;
+           var div = document.createElement("div");
+           div.id = cbox.name;
+           div.appendChild(input);
+           document.getElementById(`insertinputs${cbox.name}`).appendChild(div);
+         } else {
+           document.getElementById(cbox.name).remove();
+         }
+       }
+       </script>
 </head>
 <body>
     <!-- ===================================================================================== -->
@@ -191,6 +208,7 @@
     <!-- Show 'Rocket'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <h2>Show Rocket</h2>
+    <div><p>Double click cells to edit them or choose a row to update</p></div>
     <table id="rocketTable" border="1">
         <thead>
             <tr>
@@ -206,8 +224,35 @@
         </tbody>
     </table>
 
-    <div id="updateRocketResultMsg"></div>
+    <h2>Update a row in the Rocket Table</h2>
+    <form id="updateRocketTable">
+        Rocket ID: <input type="text" id="update-rocketID" placeholder="Enter a rocket ID" required><br><br>
+        <div>
+            <input type="checkbox" name="weight" onclick="dynInput(this);"/>
+            <label for="weight">Weight</label>
+        </div>
+        <p id="insertinputsweight"></p>
+        <div>
+            <input type="checkbox" name="name" onclick="dynInput(this);"/>
+            <label for="name">Name</label>
+        </div>
+        <p id="insertinputsname"></p>
+        <div>
+            <input type="checkbox" name="launchDate" onclick="dynInput(this);"/>
+            <label for="launchDate">Launch Date</label>
+        </div>
+        <p id="insertinputslaunchDate"></p>
 
+        <div>
+            <input type="checkbox" name="launchPadLocation" onclick="dynInput(this);"/>
+            <label for="launchPadLocation">Launch Pad Location</label>
+        </div>
+        <p id="insertinputslaunchPadLocation"></p>
+
+        <button type="submit"> update </button> <br>
+    </form>
+
+    <div id="updateRocketResultMsg"></div>
     <!-- Show 'ActiveSatellite'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <h2>Show Active Satellite</h2>
@@ -231,6 +276,20 @@
         <tbody>
         </tbody>
     </table>
+
+    <div>
+        <p>Column names are case sensitive, incorrect names will result in no rows being returned</p>
+    </div>
+    <form id="selectFromActiveSatellite">
+        <input type="text" id="selection-predicate" placeholder="Write your clause here" required><br><br>
+        <button id="or-button">Add OR</button>
+        <button id="and-button">Add AND</button>
+        <button type="submit">Find rows</button>
+    </form>
+
+    <div id="selectionResult"></div>
+
+    <div id="selectionMessage"></div>
 
     <!-- Show 'Debris'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
@@ -278,6 +337,13 @@
         <tbody>
         </tbody>
     </table>
+    <h2> Projection on Maintenance Record Table </h2>
+    <form id="projectionMaintenanceRecordForm">
+         Projection Attributes in Order (e.g. Technician Name, Repair Type, ...): <input type="text" id="projectionAttributes" placeholder="Enter Projection Attributes in Order" required> <br><br>
+        <button type="submit"> Project </button> <br>
+    </form>
+    <div id="projectionMaintenanceRecordResultMsg"></div>
+    <div id="projectionMaintenanceRecordResult"></div>
 
     <!-- Show 'Analyze'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
