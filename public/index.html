@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Link to the external CSS stylesheet. Uncomment if you wish to customize or add styling. -->
-    <!-- <link rel="stylesheet" href="styles.css">   -->
+    <link rel="stylesheet" href="styles.css">
 
     <title>Database Application</title>
 
@@ -25,27 +25,27 @@
            document.getElementById(cbox.name).remove();
          }
        }
-       </script>
+    </script>
 </head>
 <body>
     <!-- ===================================================================================== -->
     <!-- Display the current status of the database connection. 
          !!HERE TO HELP U DEBUGGING, NOT REQUIRED IN YOUR OWN PROJECT!!
          -->
-    <h1>Database Connection Status: 
+    <h1>Orbital Objects 
         <!-- An in-line placeholder to display connection status. -->
-        <span id="dbStatus"> </span>
+        <span id="dbStatus"></span>
         <!-- A loading GIF, will be hided once get the status. -->
         <img id="loadingGif" class="loading-gif" src="loading_100px.gif" alt="Loading...">
     </h1>
 
-    <br><hr><br> <!-- ========================================================================= -->
+    <!-- <br><hr><br> ========================================================================= -->
 
     <!-- Reset Database Button -->
     <button id="resetButton">Reset Database</button>
     <div id="resetResultMsg"></div>
     
-  <!-- Show 'LaunchPad'. 
+    <!-- Show 'LaunchPad'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <h2>Show Launch Pad</h2>
     <table id="launchPadTable" border="1">
@@ -69,7 +69,7 @@
         Name: <input type="text" id="insertLaunchPadName" placeholder="Enter Name" required> <br><br>
         Construction Date: <input type="text" id="insertLaunchPadDate" placeholder="Enter Construction Date (YYY-MM-DD)" required> <br><br>
 
-        <button type="submit"> insert </button> <br>
+        <button type="submit">Insert</button> <br>
     </form>
     <div id="insertLaunchPadTableMsg"></div>
 
@@ -245,7 +245,7 @@
         </div>
         <p id="insertinputslaunchPadLocation"></p>
 
-        <button type="submit"> update </button> <br>
+        <button type="submit">Update</button> <br>
     </form>
 
     <div id="updateRocketResultMsg"></div>
@@ -280,7 +280,7 @@
         <input type="text" id="selection-predicate" placeholder="Write your clause here" required><br><br>
         <button id="or-button">Add OR</button>
         <button id="and-button">Add AND</button>
-        <button type="submit">Find rows</button>
+        <button type="submit">Search</button>
     </form>
 
     <div id="selectionResult"></div>
@@ -312,7 +312,7 @@
     <h2> Delete Debris by ID from Debris Table </h2>
     <form id="deleteDebrisForm">
         Debris ID: <input type="text" id="deleteDebrisId" placeholder="Enter Debris ID" required> <br><br>
-        <button type="submit"> Delete </button> <br>
+        <button type="submit">Delete</button> <br>
     </form>
     <div id="deleteDebrisResultMsg"></div>
 
@@ -336,7 +336,7 @@
     <h2> Projection on Maintenance Record Table </h2>
     <form id="projectionMaintenanceRecordForm">
          Projection Attributes in Order (e.g. Technician Name, Repair Type, ...): <input type="text" id="projectionAttributes" placeholder="Enter Projection Attributes in Order" required> <br><br>
-        <button type="submit"> Project </button> <br>
+        <button type="submit">Project</button> <br>
     </form>
     <div id="projectionMaintenanceRecordResultMsg"></div>
     <div id="projectionMaintenanceRecordResult"></div>
