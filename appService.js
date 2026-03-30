@@ -110,7 +110,13 @@ async function initiateDemotables() {
 
 async function fetchLaunchPadFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM LaunchPad');
+        const query = `
+        SELECT location, agency, name, TO_CHAR(constructionDate, 'YYYY-MM-DD') AS constructionDate
+        FROM LaunchPad
+        ORDER BY constructionDate DESC
+        `;
+
+        const result = await connection.execute(query);
         return result.rows;
     }).catch(() => {
         return [];
@@ -119,7 +125,7 @@ async function fetchLaunchPadFromDb() {
 
 async function fetchOrganizationFundingFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM OrganizationFunding');
+        const result = await connection.execute('SELECT * FROM OrganizationFunding ORDER BY country ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -128,7 +134,7 @@ async function fetchOrganizationFundingFromDb() {
 
 async function fetchOrganizationFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Organization');
+        const result = await connection.execute('SELECT * FROM Organization ORDER BY name ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -137,7 +143,7 @@ async function fetchOrganizationFromDb() {
 
 async function fetchOrbitalSpaceFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM OrbitalSpace');
+        const result = await connection.execute('SELECT * FROM OrbitalSpace ORDER BY name ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -146,7 +152,7 @@ async function fetchOrbitalSpaceFromDb() {
 
 async function fetchDebrisFieldRelativeSizeFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM DebrisFieldRelativeSize');
+        const result = await connection.execute('SELECT * FROM debrisFieldRelativeSize ORDER BY radius ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -155,7 +161,13 @@ async function fetchDebrisFieldRelativeSizeFromDb() {
 
 async function fetchDebrisFieldFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM DebrisField');
+        const query = `
+        SELECT name, radius, TO_CHAR(discoveryDate, 'YYYY-MM-DD') AS discoveryDate
+        FROM DebrisField
+        ORDER BY discoveryDate DESC
+        `;
+
+        const result = await connection.execute(query);
         return result.rows;
     }).catch(() => {
         return [];
@@ -164,7 +176,7 @@ async function fetchDebrisFieldFromDb() {
 
 async function fetchScientistFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Scientist');
+        const result = await connection.execute('SELECT * FROM Scientist ORDER BY name ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -173,7 +185,7 @@ async function fetchScientistFromDb() {
 
 async function fetchGroundSensorsFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM GroundSensors');
+        const result = await connection.execute('SELECT * FROM GroundSensors ORDER BY location ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -182,7 +194,7 @@ async function fetchGroundSensorsFromDb() {
 
 async function fetchRocketTeamFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM RocketTeam');
+        const result = await connection.execute('SELECT * FROM RocketTeam ORDER BY name ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -191,7 +203,13 @@ async function fetchRocketTeamFromDb() {
 
 async function fetchRocketFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Rocket');
+        const query = `
+        SELECT ID, weight, name, TO_CHAR(launchDate, 'YYYY-MM-DD') AS launchDate, launchPadLocation
+        FROM Rocket
+        ORDER BY launchDate DESC
+        `;
+
+        const result = await connection.execute(query);
         return result.rows;
     }).catch(() => {
         return [];
@@ -200,7 +218,7 @@ async function fetchRocketFromDb() {
 
 async function fetchActiveSatelliteFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM ActiveSatellite');
+        const result = await connection.execute('SELECT * FROM ActiveSatellite ORDER BY organizationName ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -209,7 +227,13 @@ async function fetchActiveSatelliteFromDb() {
 
 async function fetchDebrisFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Debris');
+        const query = `
+        SELECT ID, composition, debris_size, weight, dangerLevel, TO_CHAR(lastSeen, 'YYYY-MM-DD') AS lastSeen, age, origin, rocketID, debrisFieldName
+        FROM Debris
+        ORDER BY lastSeen DESC
+        `;
+
+        const result = await connection.execute(query);
         return result.rows;
     }).catch(() => {
         return [];
@@ -218,7 +242,13 @@ async function fetchDebrisFromDb() {
 
 async function fetchMaintenanceRecordFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM MaintenanceRecord');
+        const query = `
+        SELECT technicianName, repairType, TO_CHAR(repairDate, 'YYYY-MM-DD') AS repairDate, activeSatelliteID, recordNumber
+        FROM MaintenanceRecord
+        ORDER BY repairDate DESC
+        `;
+
+        const result = await connection.execute(query);
         return result.rows;
     }).catch(() => {
         return [];
@@ -227,7 +257,7 @@ async function fetchMaintenanceRecordFromDb() {
 
 async function fetchAnalyzeFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Analyze');
+        const result = await connection.execute('SELECT * FROM Analyze ORDER BY scientistID ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -236,7 +266,7 @@ async function fetchAnalyzeFromDb() {
 
 async function fetchMonitorActiveSatelliteFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM MonitorActiveSatellite');
+        const result = await connection.execute('SELECT * FROM MonitorActiveSatellite ORDER BY activeSatelliteID ASC');
         return result.rows;
     }).catch(() => {
         return [];
@@ -245,7 +275,7 @@ async function fetchMonitorActiveSatelliteFromDb() {
 
 async function fetchMonitorDebrisFromDb() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM MonitorDebris');
+        const result = await connection.execute('SELECT * FROM MonitorDebris ORDER BY debrisID ASC');
         return result.rows;
     }).catch(() => {
         return [];
