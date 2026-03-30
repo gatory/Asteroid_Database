@@ -290,6 +290,19 @@ async function deleteDebris(debrisID) {
     })
 }
 
+async function getProjectedMaintenanceRecord(query) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT ${query} FROM MaintenanceRecord`
+        );
+        const headers = result.metaData.map(col => col.name);
+        return [headers, ...result.rows];
+    }).catch((err) => {
+        console.error("Projection error:", err);
+        return null;
+    });
+}
+
 module.exports = {
     testOracleConnection,
     initiateDemotables,
@@ -314,5 +327,7 @@ module.exports = {
 
     updateRocket,
 
-    deleteDebris
+    deleteDebris,
+
+    getProjectedMaintenanceRecord
 };
