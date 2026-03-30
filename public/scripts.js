@@ -245,10 +245,70 @@ async function selectFromActiveSatellite(event) {
         })
     });
 
-    const rows = await res.json();
-    console.log(rows);
+    const data = await res.json();
+    const messageElement = document.getElementById('selectionMessage');
+    
+    if (data.success) {
+       displaySelectionResult(data.data, predicate);
+    } else {
+        messageElement.textContent = `Could not select Active Satellite`;
+    }
 
-    // displpay data
+    
+}
+
+function displaySelectionResult(data, predicate) {
+    const tableDiv = document.getElementById('selectionResult');
+
+    if (tableDiv) {
+        tableDiv.innerHTML = '';
+    }
+
+    tableDiv.textContent = `All active satellites that have ${predicate}`
+
+    const table = document.createElement('table');
+    table.setAttribute('border', 1);
+    const tHead = document.createElement('thead');
+
+    const headers = [
+        'ID',
+        'Composition',
+        'Satellite Size',
+        'Weight',
+        'Fuel Level', 
+        'Operational Status', 
+        'Purpose',
+        'Cost',
+        'Rocket ID',
+        'Organization Name',
+        'Orbital Space ID'
+    ];
+
+    const tr = document.createElement('tr');
+
+    for (const header of headers) {
+        const th = document.createElement('th');
+        th.textContent = header;
+        tr.appendChild(th);
+    }
+
+    tHead.appendChild(tr);
+    table.appendChild(tHead);
+
+    const tableContent = data;
+
+    const tbody = document.createElement('tbody');
+
+    tableContent.forEach(user => {
+        const row = tbody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+
+    table.appendChild(tbody);
+    tableDiv.appendChild(table);
 }
 
 // ---------------------------------------------------------------

@@ -161,7 +161,7 @@ router.post("/update-rocket-table-row", async (req, res) => {
     );
     
     if (updateResult) {
-        res.status(200).json({ success: true});
+        res.status(200).json({ success: true });
         return;
     } else {
         res.status(500).json({ success: false })
@@ -175,7 +175,7 @@ router.post("/select-from-active-satellite-table", async (req, res) => {
     const selectionResult = await appService.selectFromActiveSatellite(predicate);
 
     if (selectionResult) {
-        res.status(200).json({ rows: selectionResult });
+        res.status(200).json({ success: true, data: selectionResult });
         return;
     } else {
         res.status(500).json({ success: false });
