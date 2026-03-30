@@ -571,6 +571,61 @@ function displayLargeOrbitalSpaces(data) {
     tableDiv.appendChild(table);
 }
 
+async function fetchSuperScientists(event) {
+    event.preventDefault();
+
+    const response = await fetch('/get-super-scientists', {
+        method: 'GET'
+    });
+
+    const data = await response.json();
+    const messageElement = document.getElementById('superScientistsResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = `Super scientists fetched successfully!`;
+        console.log(data.data);
+        displaySuperScientists(event, data.data);
+    } else {
+        messageElement.textContent = `Error fetching super scientists!`;
+    }
+
+    return data.data;
+}
+
+function displaySuperScientists(event, scientistList) {
+    event.preventDefault();
+
+    const resultElement = document.getElementById('showAllSuperScientistsTable');
+    let table = document.createElement('table');
+    table.style.border = '1px solid black';
+    table.style.borderCollapse = 'collapse';
+
+    let headerRow = table.insertRow();
+    let th1 = document.createElement('th');
+    th1.textContent = "Scientist ID";
+    th1.style.border = '1px solid black';
+    headerRow.appendChild(th1);
+
+    let th2 = document.createElement('th');
+    th2.textContent = "Name";
+    th2.style.border = '1px solid black';
+    headerRow.appendChild(th2);
+
+    scientistList.forEach(scientist => {
+        let row = table.insertRow();
+        let td1 = row.insertCell();
+        td1.textContent = scientist[0];
+        td1.style.border = '1px solid black';
+
+        let td2 = row.insertCell();
+        td2.textContent = scientist[1];
+        td2.style.border = '1px solid black';
+    });
+
+    resultElement.innerHTML = '';
+    resultElement.appendChild(table);
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -589,6 +644,7 @@ window.onload = function() {
     document.getElementById("showAllWellMonitoredDebrisButton").addEventListener("click", fetchWellMonitoredDebris);
     document.getElementById("aggregate-debris-field").addEventListener("submit", aggregateDebrisFieldRadius);
     document.getElementById("find-large-orbital-spaces").addEventListener("submit", findLargeOrbitalSpaces);
+    document.getElementById("showAllSuperScientistsButton").addEventListener("click", fetchSuperScientists);
 };
 
 // General function to refresh the displayed table data. 

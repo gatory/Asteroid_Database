@@ -259,6 +259,15 @@ INSERT INTO Analyze VALUES (2, 'Loc 2');
 INSERT INTO Analyze VALUES (3, 'Loc 3');
 INSERT INTO Analyze VALUES (4, 'Loc 4');
 INSERT INTO Analyze VALUES (5, 'Loc 5');
+INSERT INTO Analyze VALUES (1, 'Loc 2');
+INSERT INTO Analyze VALUES (1, 'Loc 3');
+INSERT INTO Analyze VALUES (1, 'Loc 4');
+INSERT INTO Analyze VALUES (1, 'Loc 5');
+INSERT INTO Analyze VALUES (2, 'Loc 1');
+INSERT INTO Analyze VALUES (2, 'Loc 3');
+INSERT INTO Analyze VALUES (2, 'Loc 4');
+INSERT INTO Analyze VALUES (2, 'Loc 5');
+
 
 -- 15. MonitorActiveSatellite
 INSERT INTO MonitorActiveSatellite VALUES ('Loc 1', 100);

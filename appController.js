@@ -259,4 +259,15 @@ router.get("/find-large-orbital-spaces", async(_req, res) => {
     }
 });
 
+router.get("/get-super-scientists", async (_req, res) => {
+    const scientistList = await appService.getSuperScientists();
+    if (scientistList) {
+        res.status(200).json({ success: true, data: scientistList });
+        return;
+    } else {
+        res.status(500).json({ success: false });
+        return;
+    }
+});
+
 module.exports = router;

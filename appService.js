@@ -401,6 +401,30 @@ async function aggregateDebrisField(type) {
     });
 }
 
+async function getSuperScientists() {
+    return await withOracleDB(async (connection) => {
+        // Find Scientists where there is no groundSensor that they have not analyzed
+        const result = await connection.execute(
+           `SELECT Scientist.id, name
+            FROM SCIENTIST
+            WHERE NOT EXISTS(
+                SELECT GroundSensors.location
+                FROM GROUNDSENSORS
+                WHERE NOT EXISTS(
+                    SELECT ANALYZE.groundSensorsLocation
+                    FROM ANALYZE
+                    WHERE Analyze.scientistID = Scientist.id AND
+                            Analyze.groundSensorsLocation = GroundSensors.location
+                )
+            )`
+        );
+
+        return result.rows;
+    }).catch(() => {
+        return false;
+    });
+}
+
 async function findLargeOrbitalSpaces() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
@@ -451,6 +475,8 @@ module.exports = {
     getProjectedMaintenanceRecord,
 
     getWellMonitoredDebris,
+    
+    getSuperScientists,
 
     aggregateDebrisField,
 
