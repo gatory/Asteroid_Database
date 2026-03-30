@@ -381,8 +381,6 @@ async function findLargeOrbitalSpaces() {
             FROM OrbitalSpace o2)`
         );
 
-        console.log(result.rows)
-
         return result.rows;
     }).catch(() => {
         return false;
