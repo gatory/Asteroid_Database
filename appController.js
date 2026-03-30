@@ -232,4 +232,31 @@ router.get("/get-well-monitored-debris", async (_req, res) => {
     }
 });
 
+
+router.post("/group-by-debris-field", async (req, res) => {
+    const { type  } = req.body;
+
+    const aggregation = await appService.aggregateDebrisField(type)
+
+    if (aggregation) {
+        res.status(200).json({ success: true, data: aggregation });
+        return;
+    } else {
+        res.status(500).json({ success: false });
+        return;
+    }
+});
+
+router.get("/find-large-orbital-spaces", async(_req, res) => {
+    const data = await appService.findLargeOrbitalSpaces();
+
+    if (data) {
+        res.status(200).json({ success: true, data: data });
+        return;
+    } else {
+        res.status(500).json({ success: false });
+        return;
+    }
+});
+
 module.exports = router;

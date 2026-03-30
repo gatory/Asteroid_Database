@@ -389,6 +389,35 @@ async function getWellMonitoredDebris() {
     });
 }
 
+async function aggregateDebrisField(type) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT ${type} (radius) FROM DebrisField`
+        );
+
+        return result.rows;
+    }).catch(() => {
+        return false;
+    });
+}
+
+async function findLargeOrbitalSpaces() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT o.altitude, AVG(o.area)
+            FROM OrbitalSpace o
+            GROUP BY (o.altitude)
+            HAVING AVG(o.area) > ALL (SELECT AVG(o2.area)
+            FROM OrbitalSpace o2)`
+        );
+
+        return result.rows;
+    }).catch(() => {
+        return false;
+    })
+}
+
+
 module.exports = {
     testOracleConnection,
     initiateDemotables,
@@ -413,7 +442,6 @@ module.exports = {
 
     updateRocket,
 
-
     updateRocketRow,
 
     selectFromActiveSatellite,
@@ -422,6 +450,9 @@ module.exports = {
 
     getProjectedMaintenanceRecord,
 
-    getWellMonitoredDebris
+    getWellMonitoredDebris,
 
+    aggregateDebrisField,
+
+    findLargeOrbitalSpaces
 };
