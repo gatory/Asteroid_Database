@@ -112,11 +112,14 @@
         <h2> Insert Values into Launch Pad Table </h2>
 
         <form id="insertLaunchPadTable">
-            Location: <input type="text" id="insertLaunchPadLocation" placeholder="Enter Location" required> <br><br>
-            Agency: <input type="text" id="insertLaunchPadAgency" placeholder="Enter Agency" required> <br><br>
-            Name: <input type="text" id="insertLaunchPadName" placeholder="Enter Name" required> <br><br>
-            Construction Date: <input type="text" id="insertLaunchPadDate" placeholder="Enter Construction Date (YYY-MM-DD)" required> <br><br>
-
+            <label for="">Location:</label>
+            <input type="text" id="insertLaunchPadLocation" name="launchPadLocationInput" placeholder="Enter Location" required> <br><br>
+            <label for="launchPadAgencyInput">Agency:</label>
+            <input type="text" id="insertLaunchPadAgency" name="launchPadAgencyInput" placeholder="Enter Agency" required> <br><br>
+            <label for="launchPadNameInput">Name:</label>
+            <input type="text" id="insertLaunchPadName" name="launchPadNameInput" placeholder="Enter Name" required> <br><br>
+            <label for="launchPadConstructionDateInput">Construction Date:</label>
+            <input type="text" id="insertLaunchPadDate" name="launchPadConstructionDateInput" placeholder="Enter Construction Date (YYY-MM-DD)" required> <br><br>
             <button type="submit">Insert</button> <br>
         </form>
 
@@ -147,32 +150,26 @@
         <h2>Update a row in the Rocket Table</h2>
 
         <form id="updateRocketTable">
-            Rocket ID: <input type="text" id="update-rocketID" placeholder="Enter a rocket ID" required><br><br>
-            <div>
-                <input type="checkbox" name="weight" onclick="dynInput(this);"/>
-                <label for="weight">Weight</label>
+            <label for="rocketIDInput">Rocket ID:</label>
+            <input type="text" id="update-rocketID" name="rocketIDInput" placeholder="Enter Rocket ID" required><br><br>
+            <div class="checkboxInput">
+                <label for="weight">Weight<input type="checkbox" name="weight" onclick="dynInput(this);"/></label>
             </div>
             <p id="insertinputsweight"></p>
-            <div>
-                <input type="checkbox" name="name" onclick="dynInput(this);"/>
-                <label for="name">Name</label>
+            <div class="checkboxInput">
+                <label for="name">Name<input type="checkbox" name="name" onclick="dynInput(this);"/></label>
             </div>
             <p id="insertinputsname"></p>
-            <div>
-                <input type="checkbox" name="launchDate" onclick="dynInput(this);"/>
-                <label for="launchDate">Launch Date</label>
+            <div class="checkboxInput">
+                <label for="launchDate">Launch Date<input type="checkbox" name="launchDate" onclick="dynInput(this);"/></label>
             </div>
             <p id="insertinputslaunchDate"></p>
-
-            <div>
-                <input type="checkbox" name="launchPadLocation" onclick="dynInput(this);"/>
-                <label for="launchPadLocation">Launch Pad Location</label>
+            <div class="checkboxInput">
+                <label for="launchPadLocation">Launch Pad Location<input type="checkbox" name="launchPadLocation" onclick="dynInput(this);"/></label>
             </div>
             <p id="insertinputslaunchPadLocation"></p>
-
             <button type="submit">Update</button> <br>
         </form>
-
         <div id="updateRocketResultMsg"></div>
     </section>
 
@@ -204,7 +201,8 @@
         <h2> Delete Debris by ID from Debris Table </h2>
 
         <form id="deleteDebrisForm">
-            Debris ID: <input type="text" id="deleteDebrisId" placeholder="Enter Debris ID" required> <br><br>
+            <label for="deleteDebrisInput">Debris ID:</label>
+            <input type="text" id="deleteDebrisId" name="deleteDebrisInput" placeholder="Enter Debris ID" required> <br><br>
             <button type="submit">Delete</button> <br>
         </form>
 
@@ -234,7 +232,8 @@
         <h2> Projection on Maintenance Record Table </h2>
 
         <form id="projectionMaintenanceRecordForm">
-            Projection Attributes in Order (e.g. Technician Name, Repair Type, ...): <input type="text" id="projectionAttributes" placeholder="Enter Projection Attributes in Order" required> <br><br>
+            <label for="projectMaintenanceRecordInput">Projection Attributes in Order (e.g. Technician Name, Repair Type, ...):</label>
+            <input type="text" id="projectionAttributes" name="projectMaintenanceRecordInput" placeholder="Enter Projection Attributes in Order" required> <br><br>
             <button type="submit">Project</button> <br>
         </form>
 

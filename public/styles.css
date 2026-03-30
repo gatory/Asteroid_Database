@@ -3,18 +3,20 @@ body {
     font-family: "Helvetica Neue", Arial, sans-serif;
     font-size: 16pt;
     color: #313131;
-    margin: 0 5%;
     padding: 0;
 }
 
-header, section {
+/* header, section {
     padding: 50px;
-}
+} */
 
 header {
     /* display: flex; */
     background-color: orange;
-    margin: 0 -6%;
+}
+
+section {
+    padding: 0 100px;
 }
 
 h1 {
@@ -30,6 +32,11 @@ h2 {
     text-align: center;
 }
 
+label {
+    display: inline-block;
+    padding: 10pt 0;
+}
+
 /* TABLE STYLES */
 table {
     width: 100%;
@@ -42,6 +49,7 @@ table {
 th, td {
     padding: 12px 15px;
     border-bottom: 1px solid #ddd;
+    text-align: left;
 }
 
 th {
@@ -58,7 +66,7 @@ tr:hover {
     /* cursor: pointer; */
 }
 
-#launchPadTable, #launchPadTable > tbody > tr > td {
+/* #launchPadTable, #launchPadTable > tbody > tr > td {
     border: none;
     border-collapse: collapse;
 }
@@ -88,7 +96,7 @@ tr:hover {
     background-color: aqua;
     width: 200px;
     height: 200px;
-}
+} */
 
 button {
     background-color: rgb(32, 107, 227);
