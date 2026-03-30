@@ -362,6 +362,74 @@ async function deleteDebris(event) {
     }
 }
 
+async function fetchProjectedMaintenanceRecordFromDb(event) {
+    event.preventDefault();
+
+    let query = document.getElementById('projectionAttributes').value;
+
+    
+    // Process each attribute: split by comma, remove all spaces, and lowercase the first letter
+    query = query.split(',').map(attr => {
+        let noSpace = attr.replace(/\s+/g, '');
+        return noSpace ? noSpace.charAt(0).toLowerCase() + noSpace.slice(1) : '';
+    }).filter(Boolean).join(', ');
+    
+    const response = await fetch(`/projection-maintenance-record?query=${encodeURIComponent(query)}`, {
+        method: 'GET'
+    });
+
+    const data = await response.json();
+    const messageElement = document.getElementById('projectionMaintenanceRecordResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = `Projection successful!`;
+        // Display the projected data in a new table or section on the webpage.
+        displayProjectedMaintenanceRecord(event, data.data);
+    } else {
+        messageElement.textContent = `Error projecting Maintenance Record!`;
+    }
+}
+
+function displayProjectedMaintenanceRecord(event, data) {
+    event.preventDefault();
+
+    const resultSection = document.getElementById('projectionMaintenanceRecordResult');
+    resultSection.innerHTML = '';
+
+    const table = document.createElement('table');
+
+    table.style.border = '1px solid black';
+    
+    const thead = document.createElement('thead');
+    const tbody = document.createElement('tbody');
+
+    const headerRow = document.createElement('tr');
+    // Assuming the first row of data contains the column names for projection.
+    data[0].forEach(columnName => {
+        const th = document.createElement('th');
+        th.textContent = columnName;
+        th.style.border = '1px solid black';
+        headerRow.appendChild(th);
+    });
+    thead.appendChild(headerRow);
+
+    // Populate the table body with the projected data.
+    for (let i = 1; i < data.length; i++) {
+        const row = document.createElement('tr');
+        data[i].forEach(cellData => {
+            const td = document.createElement('td');
+            td.textContent = cellData;
+            td.style.border = '1px solid black';
+            row.appendChild(td);
+        });
+        tbody.appendChild(row);
+    }
+
+    table.appendChild(thead);
+    table.appendChild(tbody);
+    resultSection.appendChild(table);
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -376,6 +444,7 @@ window.onload = function() {
     document.getElementById("and-button").addEventListener("click", addAnd);
     document.getElementById("selectFromActiveSatellite").addEventListener("submit", selectFromActiveSatellite);
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
+    document.getElementById("projectionMaintenanceRecordForm").addEventListener("submit", fetchProjectedMaintenanceRecordFromDb);
 };
 
 // General function to refresh the displayed table data. 
