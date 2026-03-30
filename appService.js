@@ -365,12 +365,28 @@ async function aggregateDebrisField(type) {
             `SELECT ${type} (radius) FROM DebrisField`
         );
 
-        console.log(result.rows);
-
-        return result.rows
+        return result.rows;
     }).catch(() => {
         return false;
     });
+}
+
+async function findLargeOrbitalSpaces() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT o.altitude, AVG(o.area)
+            FROM OrbitalSpace o
+            GROUP BY (o.altitude)
+            HAVING AVG(o.area) > ALL (SELECT AVG(o2.area)
+            FROM OrbitalSpace o2)`
+        );
+
+        console.log(result.rows)
+
+        return result.rows;
+    }).catch(() => {
+        return false;
+    })
 }
 
 
@@ -408,5 +424,7 @@ module.exports = {
 
     getWellMonitoredDebris,
 
-    aggregateDebrisField
+    aggregateDebrisField,
+
+    findLargeOrbitalSpaces
 };

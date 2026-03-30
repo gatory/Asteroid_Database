@@ -489,8 +489,6 @@ async function aggregateDebrisFieldRadius(event) {
 
     const type = document.getElementById('aggregation-selection').value;
 
-    console.log(type);
-
     const res = await fetch('/group-by-debris-field', {
         method: 'POST',
         headers: {
@@ -511,6 +509,68 @@ async function aggregateDebrisFieldRadius(event) {
     }
 }
 
+async function findLargeOrbitalSpaces(event) {
+    event.preventDefault();
+
+    const res = await fetch('/find-large-orbital-spaces', {
+        method: 'GET'
+    });
+
+    const data = await res.json();
+    const messageElement = document.getElementById("largeOrbitalSpacesResultMsg")
+
+    if(data.success) {
+        displayLargeOrbitalSpaces(data.data);
+    } else {
+        messageElement.textContent = "Could not find large orbital spaces."
+    }
+}
+
+function displayLargeOrbitalSpaces(data) {
+    const tableDiv = document.getElementById('largeOrbitalSpacesTable');
+
+    if (tableDiv) {
+        tableDiv.innerHTML = '';
+    }
+
+    tableDiv.textContent = `Altidutes with Large Orbital Spaces`
+
+    const table = document.createElement('table');
+    table.setAttribute('border', 1);
+    const tHead = document.createElement('thead');
+
+    const headers = [
+        'Altitude',
+        'Average Area'
+    ];
+
+    const tr = document.createElement('tr');
+
+    for (const header of headers) {
+        const th = document.createElement('th');
+        th.textContent = header;
+        tr.appendChild(th);
+    }
+
+    tHead.appendChild(tr);
+    table.appendChild(tHead);
+
+    const tableContent = data;
+
+    const tbody = document.createElement('tbody');
+
+    tableContent.forEach(user => {
+        const row = tbody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+
+    table.appendChild(tbody);
+    tableDiv.appendChild(table);
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -527,7 +587,8 @@ window.onload = function() {
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
     document.getElementById("projectionMaintenanceRecordForm").addEventListener("submit", fetchProjectedMaintenanceRecordFromDb);
     document.getElementById("showAllWellMonitoredDebrisButton").addEventListener("click", fetchWellMonitoredDebris);
-    document.getElementById("aggregate-debris-field").addEventListener("submit", aggregateDebrisFieldRadius)
+    document.getElementById("aggregate-debris-field").addEventListener("submit", aggregateDebrisFieldRadius);
+    document.getElementById("find-large-orbital-spaces").addEventListener("submit", findLargeOrbitalSpaces);
 };
 
 // General function to refresh the displayed table data. 
