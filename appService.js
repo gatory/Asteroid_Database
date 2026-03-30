@@ -305,7 +305,7 @@ async function getWellMonitoredDebris() {
     });
 }
 
-async function getSuperScientist() {
+async function getSuperScientists() {
     return await withOracleDB(async (connection) => {
         // Find Scientists where there is no groundSensor that they have not analyzed
         const result = await connection.execute(
@@ -357,5 +357,5 @@ module.exports = {
 
     getWellMonitoredDebris,
 
-    getSuperScientist
+    getSuperScientists
 };
