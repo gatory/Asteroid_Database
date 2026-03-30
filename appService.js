@@ -355,5 +355,7 @@ module.exports = {
 
     deleteDebris,
 
-    getWellMonitoredDebris
+    getWellMonitoredDebris,
+
+    getSuperScientist
 };
