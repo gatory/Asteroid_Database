@@ -344,6 +344,21 @@ async function getProjectedMaintenanceRecord(query) {
     });
 }
 
+async function getWellMonitoredDebris() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+           `SELECT debrisID, COUNT(groundSensorsLocation) AS sensor_count
+            FROM MonitorDebris
+            GROUP BY debrisID
+            HAVING COUNT(groundSensorsLocation) >= 3`
+        );
+
+        return result.rows;
+    }).catch(() => {
+        return false;
+    });
+}
+
 module.exports = {
     testOracleConnection,
     initiateDemotables,
@@ -375,6 +390,8 @@ module.exports = {
 
     deleteDebris,
 
-    getProjectedMaintenanceRecord
+    getProjectedMaintenanceRecord,
+
+    getWellMonitoredDebris
 
 };

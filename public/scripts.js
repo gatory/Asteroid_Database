@@ -430,6 +430,62 @@ function displayProjectedMaintenanceRecord(event, data) {
     resultSection.appendChild(table);
 }
 
+
+async function fetchWellMonitoredDebris(event) {
+    event.preventDefault();
+
+    const response = await fetch('/get-well-monitored-debris', {
+        method: 'GET'
+    });
+
+    const data = await response.json();
+    const messageElement = document.getElementById('wellMonitoredDebrisResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = `Well-monitored debris fetched successfully!`;
+        console.log(data.data);
+        displayWellMonitoredDebris(event, data.data);
+    } else {
+        messageElement.textContent = `Error fetching well-monitored debris!`;
+    }
+
+    return data.data;
+};
+
+function displayWellMonitoredDebris(event, debrisList) {
+    event.preventDefault();
+
+    const resultElement = document.getElementById('showAllWellMonitoredTable');
+    let table = document.createElement('table');
+    table.style.border = '1px solid black';
+    table.style.borderCollapse = 'collapse';
+
+    let headerRow = table.insertRow();
+    let th1 = document.createElement('th');
+    th1.textContent = "Debris ID";
+    th1.style.border = '1px solid black';
+    headerRow.appendChild(th1);
+
+    let th2 = document.createElement('th');
+    th2.textContent = "Sensor Count";
+    th2.style.border = '1px solid black';
+    headerRow.appendChild(th2);
+
+    debrisList.forEach(debris => {
+        let row = table.insertRow();
+        let td1 = row.insertCell();
+        td1.textContent = debris[0];
+        td1.style.border = '1px solid black';
+        
+        let td2 = row.insertCell();
+        td2.textContent = debris[1];
+        td2.style.border = '1px solid black';
+    });
+
+    resultElement.innerHTML = '';
+    resultElement.appendChild(table);
+};
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -445,6 +501,7 @@ window.onload = function() {
     document.getElementById("selectFromActiveSatellite").addEventListener("submit", selectFromActiveSatellite);
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
     document.getElementById("projectionMaintenanceRecordForm").addEventListener("submit", fetchProjectedMaintenanceRecordFromDb);
+    document.getElementById("showAllWellMonitoredDebrisButton").addEventListener("click", fetchWellMonitoredDebris);
 };
 
 // General function to refresh the displayed table data. 
