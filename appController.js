@@ -15,6 +15,15 @@ router.get('/check-db-connection', async (_req, res) => {
     }
 });
 
+router.post("/initiate-demotables", async (req, res) => {
+    const initiateResult = await appService.initiateDemotables();
+    if (initiateResult) {
+        res.json({ success: true });
+    } else {
+        res.status(500).json({ success: false });
+    }
+});
+
 router.get("/launch-pad-table", async (_req, res) => {
     const tableContent = await appService.fetchLaunchPadFromDb();
     res.json({data: tableContent});
@@ -138,6 +147,7 @@ router.post("/update-rocket-table", async (req, res) => {
     const { id, attributeName, newValue } = req.body
     const updateResult = await appService.updateRocket(id, attributeName, newValue);
     
+
     if (updateResult) {
         res.status(200).json({ success: true});
         return;
@@ -169,6 +179,7 @@ router.post("/update-rocket-table-row", async (req, res) => {
     }
 });
 
+
 router.post("/select-from-active-satellite-table", async (req, res) => {
     const { predicate } = req.body
 
@@ -177,10 +188,24 @@ router.post("/select-from-active-satellite-table", async (req, res) => {
     if (selectionResult) {
         res.status(200).json({ success: true, data: selectionResult });
         return;
+     } else {
+        res.status(500).json({ success: false })
+        return;
+     }
+});
+
+router.delete("/delete-debris-table", async (req, res) => {
+    const { id } = req.body;
+    const deleteResult = await appService.deleteDebris(id);
+
+    if (deleteResult) {
+        res.status(200).json({ success: true });
+        return;
     } else {
         res.status(500).json({ success: false });
         return;
     }
-})
+});
+
 
 module.exports = router;

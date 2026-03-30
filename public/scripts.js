@@ -61,6 +61,31 @@ async function fetchAndDisplay(tableID, endpoint) {
     });
 }
 
+// This function resets or initializes the demotable.
+async function resetDemotables(event) {
+    event.preventDefault();
+    const messageElement = document.getElementById('resetResultMsg');
+    messageElement.textContent = "Resetting database... please wait.";
+
+    try {
+        const response = await fetch("/initiate-demotables", {
+            method: 'POST'
+        });
+        const responseData = await response.json();
+
+        if (responseData.success) {
+            messageElement.textContent = "Demotables initiated successfully!";
+            // Refresh the tables to show the newly inserted data
+            fetchTableData();
+        } else {
+            messageElement.textContent = "Error initiating tables! Check server logs for details.";
+        }
+    } catch (error) {
+        console.error('Error during table reset:', error);
+        messageElement.textContent = 'An error occurred during reset. Check the browser console for details.';
+    }
+}
+
 // Inserts new LaunchPad into the LaunchPadTable.
 async function insertLaunchPadTable(event) {
     event.preventDefault();
@@ -311,17 +336,46 @@ function displaySelectionResult(data, predicate) {
     tableDiv.appendChild(table);
 }
 
+async function deleteDebris(event) {
+    event.preventDefault();
+
+    const debrisID = document.getElementById('deleteDebrisId').value;
+    
+    const response = await fetch('/delete-debris-table', {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            id: debrisID
+        })
+    });
+    
+    const data = await response.json();
+    const messageElement = document.getElementById('deleteDebrisResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = `Debris ${debrisID} deleted successfully!`;
+        fetchTableData();
+    } else {
+        messageElement.textContent = `Error deleting Debris ${debrisID}!`;
+    }
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
 window.onload = function() {
     checkDbConnection();
     fetchTableData();
+    document.getElementById("resetButton").addEventListener("click", resetDemotables);
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
+
     document.getElementById("updateRocketTable").addEventListener("submit", updateRocketRow);
     document.getElementById("or-button").addEventListener("click", addOr);
     document.getElementById("and-button").addEventListener("click", addAnd);
     document.getElementById("selectFromActiveSatellite").addEventListener("submit", selectFromActiveSatellite);
+    document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
 };
 
 // General function to refresh the displayed table data. 
