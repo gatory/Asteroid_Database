@@ -359,6 +359,21 @@ async function getWellMonitoredDebris() {
     });
 }
 
+async function aggregateDebrisField(type) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT ${type} (radius) FROM DebrisField`
+        );
+
+        console.log(result.rows);
+
+        return result.rows
+    }).catch(() => {
+        return false;
+    });
+}
+
+
 module.exports = {
     testOracleConnection,
     initiateDemotables,
@@ -383,7 +398,6 @@ module.exports = {
 
     updateRocket,
 
-
     updateRocketRow,
 
     selectFromActiveSatellite,
@@ -392,6 +406,7 @@ module.exports = {
 
     getProjectedMaintenanceRecord,
 
-    getWellMonitoredDebris
+    getWellMonitoredDebris,
 
+    aggregateDebrisField
 };

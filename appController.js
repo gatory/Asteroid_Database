@@ -232,4 +232,18 @@ router.get("/get-well-monitored-debris", async (_req, res) => {
     }
 });
 
+
+router.post("/group-by-debris-field", async (req, res) => {
+    const { type  } = req.body;
+
+    const aggregation = await appService.aggregateDebrisField(type)
+
+    if (aggregation) {
+        res.status(200).json({ success: true, data: aggregation });
+        return;
+    } else {
+        res.status(500).json({ succes: false });
+    }
+});
+
 module.exports = router;

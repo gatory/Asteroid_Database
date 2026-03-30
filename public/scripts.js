@@ -278,8 +278,6 @@ async function selectFromActiveSatellite(event) {
     } else {
         messageElement.textContent = `Could not select Active Satellite`;
     }
-
-    
 }
 
 function displaySelectionResult(data, predicate) {
@@ -486,6 +484,33 @@ function displayWellMonitoredDebris(event, debrisList) {
     resultElement.appendChild(table);
 };
 
+async function aggregateDebrisFieldRadius(event) {
+    event.preventDefault();
+
+    const type = document.getElementById('aggregation-selection').value;
+
+    console.log(type);
+
+    const res = await fetch('/group-by-debris-field', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            type: type
+        })
+    });
+
+    const data = await res.json();
+    const messageElement = document.getElementById('debrisFieldAggreationResult');
+
+    if (data.success) {
+        messageElement.textContent = `The ${type.toLowerCase()} radius is ${data.data}`;
+    } else {
+        messageElement.textContent = `Could not find the ${type.toLowerCase()} radius`;
+    }
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -502,6 +527,7 @@ window.onload = function() {
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
     document.getElementById("projectionMaintenanceRecordForm").addEventListener("submit", fetchProjectedMaintenanceRecordFromDb);
     document.getElementById("showAllWellMonitoredDebrisButton").addEventListener("click", fetchWellMonitoredDebris);
+    document.getElementById("aggregate-debris-field").addEventListener("submit", aggregateDebrisFieldRadius)
 };
 
 // General function to refresh the displayed table data. 
