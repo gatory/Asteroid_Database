@@ -360,18 +360,33 @@ async function deleteDebris(event) {
     }
 }
 
+let orderedProjectionAttributes = [];
+
+function updateProjectionOrder(event) {
+    const val = event.target.value;
+    if (event.target.checked) {
+        orderedProjectionAttributes.push(val);
+    } else {
+        orderedProjectionAttributes = orderedProjectionAttributes.filter(attr => attr !== val);
+    }
+}
+
 async function fetchProjectedMaintenanceRecordFromDb(event) {
     event.preventDefault();
 
-    let query = document.getElementById('projectionAttributes').value;
-
+    if (orderedProjectionAttributes.length === 0) {
+        document.getElementById('projectionMaintenanceRecordResultMsg').textContent = "Please select at least one attribute to project.";
+        return;
+    }
+    
+    let query = orderedProjectionAttributes.join(', ');
     
     // Process each attribute: split by comma, remove all spaces, and lowercase the first letter
     query = query.split(',').map(attr => {
         let noSpace = attr.replace(/\s+/g, '');
         return noSpace ? noSpace.charAt(0).toLowerCase() + noSpace.slice(1) : '';
     }).filter(Boolean).join(', ');
-    
+
     const response = await fetch(`/projection-maintenance-record?query=${encodeURIComponent(query)}`, {
         method: 'GET'
     });
@@ -381,7 +396,7 @@ async function fetchProjectedMaintenanceRecordFromDb(event) {
 
     if (data.success) {
         messageElement.textContent = `Projection successful!`;
-        // Display the projected data in a new table or section on the webpage.
+        
         displayProjectedMaintenanceRecord(event, data.data);
     } else {
         messageElement.textContent = `Error projecting Maintenance Record!`;
@@ -641,6 +656,9 @@ window.onload = function() {
     document.getElementById("selectFromActiveSatellite").addEventListener("submit", selectFromActiveSatellite);
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
     document.getElementById("projectionMaintenanceRecordForm").addEventListener("submit", fetchProjectedMaintenanceRecordFromDb);
+    document.querySelectorAll('input[name="projectionAttribute"]').forEach(checkbox => {
+        checkbox.addEventListener('change', updateProjectionOrder);
+    });
     document.getElementById("showAllWellMonitoredDebrisButton").addEventListener("click", fetchWellMonitoredDebris);
     document.getElementById("aggregate-debris-field").addEventListener("submit", aggregateDebrisFieldRadius);
     document.getElementById("find-large-orbital-spaces").addEventListener("submit", findLargeOrbitalSpaces);
