@@ -278,8 +278,6 @@ async function selectFromActiveSatellite(event) {
     } else {
         messageElement.textContent = `Could not select Active Satellite`;
     }
-
-    
 }
 
 function displaySelectionResult(data, predicate) {
@@ -430,6 +428,204 @@ function displayProjectedMaintenanceRecord(event, data) {
     resultSection.appendChild(table);
 }
 
+
+async function fetchWellMonitoredDebris(event) {
+    event.preventDefault();
+
+    const response = await fetch('/get-well-monitored-debris', {
+        method: 'GET'
+    });
+
+    const data = await response.json();
+    const messageElement = document.getElementById('wellMonitoredDebrisResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = `Well-monitored debris fetched successfully!`;
+        console.log(data.data);
+        displayWellMonitoredDebris(event, data.data);
+    } else {
+        messageElement.textContent = `Error fetching well-monitored debris!`;
+    }
+
+    return data.data;
+};
+
+function displayWellMonitoredDebris(event, debrisList) {
+    event.preventDefault();
+
+    const resultElement = document.getElementById('showAllWellMonitoredTable');
+    let table = document.createElement('table');
+    table.style.border = '1px solid black';
+    table.style.borderCollapse = 'collapse';
+
+    let headerRow = table.insertRow();
+    let th1 = document.createElement('th');
+    th1.textContent = "Debris ID";
+    th1.style.border = '1px solid black';
+    headerRow.appendChild(th1);
+
+    let th2 = document.createElement('th');
+    th2.textContent = "Sensor Count";
+    th2.style.border = '1px solid black';
+    headerRow.appendChild(th2);
+
+    debrisList.forEach(debris => {
+        let row = table.insertRow();
+        let td1 = row.insertCell();
+        td1.textContent = debris[0];
+        td1.style.border = '1px solid black';
+        
+        let td2 = row.insertCell();
+        td2.textContent = debris[1];
+        td2.style.border = '1px solid black';
+    });
+
+    resultElement.innerHTML = '';
+    resultElement.appendChild(table);
+};
+
+async function aggregateDebrisFieldRadius(event) {
+    event.preventDefault();
+
+    const type = document.getElementById('aggregation-selection').value;
+
+    const res = await fetch('/group-by-debris-field', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            type: type
+        })
+    });
+
+    const data = await res.json();
+    const messageElement = document.getElementById('debrisFieldAggreationResult');
+
+    if (data.success) {
+        messageElement.textContent = `The ${type.toLowerCase()} radius is ${data.data}`;
+    } else {
+        messageElement.textContent = `Could not find the ${type.toLowerCase()} radius`;
+    }
+}
+
+async function findLargeOrbitalSpaces(event) {
+    event.preventDefault();
+
+    const res = await fetch('/find-large-orbital-spaces', {
+        method: 'GET'
+    });
+
+    const data = await res.json();
+    const messageElement = document.getElementById("largeOrbitalSpacesResultMsg")
+
+    if(data.success) {
+        displayLargeOrbitalSpaces(data.data);
+    } else {
+        messageElement.textContent = "Could not find large orbital spaces."
+    }
+}
+
+function displayLargeOrbitalSpaces(data) {
+    const tableDiv = document.getElementById('largeOrbitalSpacesTable');
+
+    if (tableDiv) {
+        tableDiv.innerHTML = '';
+    }
+
+    tableDiv.textContent = `Altidutes with Large Orbital Spaces`
+
+    const table = document.createElement('table');
+    table.setAttribute('border', 1);
+    const tHead = document.createElement('thead');
+
+    const headers = [
+        'Altitude',
+        'Average Area'
+    ];
+
+    const tr = document.createElement('tr');
+
+    for (const header of headers) {
+        const th = document.createElement('th');
+        th.textContent = header;
+        tr.appendChild(th);
+    }
+
+    tHead.appendChild(tr);
+    table.appendChild(tHead);
+
+    const tableContent = data;
+
+    const tbody = document.createElement('tbody');
+
+    tableContent.forEach(user => {
+        const row = tbody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+
+    table.appendChild(tbody);
+    tableDiv.appendChild(table);
+}
+
+async function fetchSuperScientists(event) {
+    event.preventDefault();
+
+    const response = await fetch('/get-super-scientists', {
+        method: 'GET'
+    });
+
+    const data = await response.json();
+    const messageElement = document.getElementById('superScientistsResultMsg');
+
+    if (data.success) {
+        messageElement.textContent = `Super scientists fetched successfully!`;
+        console.log(data.data);
+        displaySuperScientists(event, data.data);
+    } else {
+        messageElement.textContent = `Error fetching super scientists!`;
+    }
+
+    return data.data;
+}
+
+function displaySuperScientists(event, scientistList) {
+    event.preventDefault();
+
+    const resultElement = document.getElementById('showAllSuperScientistsTable');
+    let table = document.createElement('table');
+    table.style.border = '1px solid black';
+    table.style.borderCollapse = 'collapse';
+
+    let headerRow = table.insertRow();
+    let th1 = document.createElement('th');
+    th1.textContent = "Scientist ID";
+    th1.style.border = '1px solid black';
+    headerRow.appendChild(th1);
+
+    let th2 = document.createElement('th');
+    th2.textContent = "Name";
+    th2.style.border = '1px solid black';
+    headerRow.appendChild(th2);
+
+    scientistList.forEach(scientist => {
+        let row = table.insertRow();
+        let td1 = row.insertCell();
+        td1.textContent = scientist[0];
+        td1.style.border = '1px solid black';
+
+        let td2 = row.insertCell();
+        td2.textContent = scientist[1];
+        td2.style.border = '1px solid black';
+    });
+
+    resultElement.innerHTML = '';
+    resultElement.appendChild(table);
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -445,6 +641,10 @@ window.onload = function() {
     document.getElementById("selectFromActiveSatellite").addEventListener("submit", selectFromActiveSatellite);
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
     document.getElementById("projectionMaintenanceRecordForm").addEventListener("submit", fetchProjectedMaintenanceRecordFromDb);
+    document.getElementById("showAllWellMonitoredDebrisButton").addEventListener("click", fetchWellMonitoredDebris);
+    document.getElementById("aggregate-debris-field").addEventListener("submit", aggregateDebrisFieldRadius);
+    document.getElementById("find-large-orbital-spaces").addEventListener("submit", findLargeOrbitalSpaces);
+    document.getElementById("showAllSuperScientistsButton").addEventListener("click", fetchSuperScientists);
 };
 
 // General function to refresh the displayed table data. 

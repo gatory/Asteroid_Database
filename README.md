@@ -3,3 +3,39 @@
 Eric Huang, Andrew Joe, Kuan Wei
 
 Our project is about satellites.
+
+Tables to Endpoint Map:
+
+1.  Insert Endpoint = Launch Pad Table
+2.  Update Endpoint = Rocket Table
+3.  Delete Endpoint = Debris Table
+4.  Selection Endpoint = Active Satellite Table
+5.  Projection Endpoint = Maintenance Record Table
+6.  Join Endpoint = WIP
+7.  Aggregation with Group By Endpoint = Debris Field Table
+8.  Aggregation with Having Endpoint = Monitor Debris Table
+9.  Nested Aggregation with Group By Endpoint = Orbital Space 
+10. Division Endpoint = Scientist Table
+
+## Work Left:
+- Merge eric html to main (Eric)
+    - resolve merge conflicts
+    - if it is a reorder change, take on current changes
+    - if it is a new inserted change, copy into eric branch
+- Join Endpoint (Eric)
+- Sufficient user data (Eric) 
+
+- Update PDF (Andrew)
+
+- User Friendliness (Andrew + Kuan)
+    - Selection Endpoint
+    - Projection Endpoint
+    - make it so that the user does not need to type
+
+---
+
+- Explicit Sanitization (Andrew) -> Ask TA
+    - Ask about if user friendliness implies error handling and explicit sanitization
+- REAL error handling (Andrew + Kuan for selection and projection)
+    - maintain the success and failure messages
+    - but add on input error suggestions

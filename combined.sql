@@ -184,6 +184,11 @@ INSERT INTO OrbitalSpace VALUES (2, 'Orbit 2', 200, 200);
 INSERT INTO OrbitalSpace VALUES (3, 'Orbit 3', 300, 300);
 INSERT INTO OrbitalSpace VALUES (4, 'Orbit 4', 400, 400);
 INSERT INTO OrbitalSpace VALUES (5, 'Orbit 5', 500, 500);
+INSERT INTO OrbitalSpace VALUES (6, 'Orbit 6', 100, 50);
+INSERT INTO OrbitalSpace VALUES (7, 'Orbit 6', 200, 250);
+INSERT INTO OrbitalSpace VALUES (8, 'Orbit 8', 300, 250);
+INSERT INTO OrbitalSpace VALUES (9, 'Orbit 9', 400, 100);
+INSERT INTO OrbitalSpace VALUES (10, 'Orbit 10', 500, 700);
 
 -- 5. DebrisFieldRelativeSize
 INSERT INTO DebrisFieldRelativeSize VALUES (10, 0.1);
@@ -254,6 +259,15 @@ INSERT INTO Analyze VALUES (2, 'Loc 2');
 INSERT INTO Analyze VALUES (3, 'Loc 3');
 INSERT INTO Analyze VALUES (4, 'Loc 4');
 INSERT INTO Analyze VALUES (5, 'Loc 5');
+INSERT INTO Analyze VALUES (1, 'Loc 2');
+INSERT INTO Analyze VALUES (1, 'Loc 3');
+INSERT INTO Analyze VALUES (1, 'Loc 4');
+INSERT INTO Analyze VALUES (1, 'Loc 5');
+INSERT INTO Analyze VALUES (2, 'Loc 1');
+INSERT INTO Analyze VALUES (2, 'Loc 3');
+INSERT INTO Analyze VALUES (2, 'Loc 4');
+INSERT INTO Analyze VALUES (2, 'Loc 5');
+
 
 -- 15. MonitorActiveSatellite
 INSERT INTO MonitorActiveSatellite VALUES ('Loc 1', 100);
@@ -264,6 +278,8 @@ INSERT INTO MonitorActiveSatellite VALUES ('Loc 5', 500);
 
 -- 16. MonitorDebris
 INSERT INTO MonitorDebris VALUES ('Loc 1', 1000);
+INSERT INTO MonitorDebris VALUES ('Loc 2', 1000);
+INSERT INTO MonitorDebris VALUES ('Loc 3', 1000);
 INSERT INTO MonitorDebris VALUES ('Loc 2', 2000);
 INSERT INTO MonitorDebris VALUES ('Loc 3', 3000);
 INSERT INTO MonitorDebris VALUES ('Loc 4', 4000);
