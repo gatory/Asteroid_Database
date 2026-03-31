@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Link to the external CSS stylesheet. Uncomment if you wish to customize or add styling. -->
-    <!-- <link rel="stylesheet" href="styles.css">   -->
+    <link rel="stylesheet" href="styles.css">
 
     <title>Database Application</title>
 
@@ -25,390 +25,456 @@
            document.getElementById(cbox.name).remove();
          }
        }
-       </script>
+    </script>
 </head>
+
 <body>
-    <!-- ===================================================================================== -->
-    <!-- Display the current status of the database connection. 
+    <header>
+        <h1>Orbital Objects</h1>
+
+        <!-- Reset Database Button -->
+        <button id="resetButton">Reset Database</button>
+        <div id="resetResultMsg"></div>
+
+        <br>
+
+        <!-- Display the current status of the database connection. 
          !!HERE TO HELP U DEBUGGING, NOT REQUIRED IN YOUR OWN PROJECT!!
          -->
-    <h1>Database Connection Status: 
-        <!-- An in-line placeholder to display connection status. -->
-        <span id="dbStatus"> </span>
-        <!-- A loading GIF, will be hided once get the status. -->
-        <img id="loadingGif" class="loading-gif" src="loading_100px.gif" alt="Loading...">
-    </h1>
-
-    <br><hr><br> <!-- ========================================================================= -->
-
-    <!-- Reset Database Button -->
-    <button id="resetButton">Reset Database</button>
-    <div id="resetResultMsg"></div>
-    
-  <!-- Show 'LaunchPad'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Launch Pad</h2>
-    <table id="launchPadTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Location</th>
-                <th>Agency</th>
-                <th>Name</th>
-                <th>Construction Date</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <h2> Insert Values into Launch Pad Table </h2>
-    <form id="insertLaunchPadTable">
-        Location: <input type="text" id="insertLaunchPadLocation" placeholder="Enter Location" required> <br><br>
-        Agency: <input type="text" id="insertLaunchPadAgency" placeholder="Enter Agency" required> <br><br>
-        Name: <input type="text" id="insertLaunchPadName" placeholder="Enter Name" required> <br><br>
-        Construction Date: <input type="text" id="insertLaunchPadDate" placeholder="Enter Construction Date (YYY-MM-DD)" required> <br><br>
-
-        <button type="submit"> insert </button> <br>
-    </form>
-    <div id="insertLaunchPadTableMsg"></div>
-
-    <!-- Show 'OrganizationFunding'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Organization Funding</h2>
-    <table id="organizationFundingTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Country</th>
-                <th>Budget</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <!-- Show 'Organization'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Organization</h2>
-    <table id="organizationTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Name</th>
-                <th>Country</th>
-                <th>Successful Launches</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <!-- Show 'OrbitalSpace'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Orbital Space</h2>
-    <table id="orbitalSpaceTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>ID</th>
-                <th>Name</th>
-                <th>Altitude</th>
-                <th>Area</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-    <form id="find-large-orbital-spaces">
-        <button type="submit">Find Altitudes with Large Orbital Spaces</button>
-    </form>
-    <div id="largeOrbitalSpacesTable"></div>
-    <div id="largeOrbitalSpacesResultMsg"></div>
-
-    <!-- Show 'DebrisFieldRelativeSize'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Debris Field Relative Size</h2>
-    <table id="debrisFieldRelativeSizeTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Radius</th>
-                <th>Density</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <!-- Show 'DebrisField'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Debris Field</h2>
-    <table id="debrisFieldTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Name</th>
-                <th>Radius</th>
-                <th>Discovery Date</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <form id="aggregate-debris-field">
-        <label>Choose an option to aggreate by</label> <br><br>
-        <select id="aggregation-selection">
-            <option value="MIN">Min</option>
-            <option value="MAX">Max</option>
-            <option value="AVG">Average</option>
-        </select>
-
-        <button type="submit">Aggreate Debris Field Radius</button>
-    </form>
-    <div id="debrisFieldAggreationResult"></div>
-
-    <!-- Show 'Scientist'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Scientist</h2>
-    <table id="scientistTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>ID</th>
-                <th>Name</th>
-                <th>Age</th>
-                <th>Education</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <button id="showAllSuperScientistsButton">Show Super Scientists</button>
-    <div id="superScientistsResultMsg"></div>
-    <div id="showAllSuperScientistsTable"></div>
-
-    <!-- Show 'GroundSensors'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Ground Sensors</h2>
-    <table id="groundSensorsTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Location</th>
-                <th>Type</th>
-                <th>Range</th>
-                <th>Firmware Version</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <!-- Show 'RocketTeam'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Rocket Team</h2>
-    <table id="rocketTeamTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Name</th>
-                <th>Team Size</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <!-- Show 'Rocket'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Rocket</h2>
-    <div><p>Double click cells to edit them or choose a row to update</p></div>
-    <table id="rocketTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>ID</th>
-                <th>Weight</th>
-                <th>Name</th>
-                <th>Launch Date</th>
-                <th>Launch Pad Location</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-
-    <h2>Update a row in the Rocket Table</h2>
-    <form id="updateRocketTable">
-        Rocket ID: <input type="text" id="update-rocketID" placeholder="Enter a rocket ID" required><br><br>
-        <div>
-            <input type="checkbox" name="weight" onclick="dynInput(this);"/>
-            <label for="weight">Weight</label>
+        <div id="conectionStatus">
+            <!-- An in-line placeholder to display connection status. -->
+            <span id="dbStatus"></span>
+            <!-- A loading GIF, will be hided once get the status. -->
+            <img id="loadingGif" class="loading-gif" src="loading_100px.gif" alt="Loading...">
         </div>
-        <p id="insertinputsweight"></p>
-        <div>
-            <input type="checkbox" name="name" onclick="dynInput(this);"/>
-            <label for="name">Name</label>
-        </div>
-        <p id="insertinputsname"></p>
-        <div>
-            <input type="checkbox" name="launchDate" onclick="dynInput(this);"/>
-            <label for="launchDate">Launch Date</label>
-        </div>
-        <p id="insertinputslaunchDate"></p>
+    </header>
 
-        <div>
-            <input type="checkbox" name="launchPadLocation" onclick="dynInput(this);"/>
-            <label for="launchPadLocation">Launch Pad Location</label>
-        </div>
-        <p id="insertinputslaunchPadLocation"></p>
+    <!-- ===================================================================================== -->
 
-        <button type="submit"> update </button> <br>
-    </form>
-
-    <div id="updateRocketResultMsg"></div>
     <!-- Show 'ActiveSatellite'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Active Satellite</h2>
-    <table id="activeSatelliteTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>ID</th>
-                <th>Composition</th>
-                <th>Satellite Size</th>
-                <th>Weight</th>
-                <th>Fuel Level</th>
-                <th>Operational Status</th>
-                <th>Purpose</th>
-                <th>Cost</th>
-                <th>Rocket ID</th>
-                <th>Organization Name</th>
-                <th>Orbital Space ID</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+    <section id="featureActiveSatellite">
+        <h2>Currently Active Satellite</h2>
+        <table id="activeSatelliteTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>ID</th>
+                    <th>Composition</th>
+                    <th>Satellite Size</th>
+                    <th>Weight</th>
+                    <th>Fuel Level</th>
+                    <th>Operational Status</th>
+                    <th>Purpose</th>
+                    <th>Cost</th>
+                    <th>Rocket ID</th>
+                    <th>Organization Name</th>
+                    <th>Orbital Space ID</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
 
-    <div>
-        <p>Column names are case sensitive (camelCase), incorrect names will result in no rows being returned</p>
-    </div>
-    <form id="selectFromActiveSatellite">
-        <input type="text" id="selection-predicate" class="selction-from-active-satellite-form-input" placeholder="Write a predicate to filter rows, e.g. Weight > 10 OR Cost < 1000 AND operationalStatus = 'OK'" required size="100"><br><br>
-        <button id="or-button">Add OR</button>
-        <button id="and-button">Add AND</button>
-        <button type="submit">Find rows</button>
-    </form>
+        <br>
 
-    <div id="selectionResult"></div>
+        <!-- (Selection) -->
+        <form id="selectFromActiveSatellite">
+            <input type="text" id="selection-predicate" placeholder="Write your clause here" required><br><br>
+            <button id="or-button">Add OR</button>
+            <button id="and-button">Add AND</button>
+            <button type="submit">Search</button>
+        </form>
 
-    <div id="selectionMessage"></div>
+        <div>
+            <p>Column names are case sensitive, incorrect names will result in no rows being returned</p>
+        </div>
 
-    <!-- Show 'Debris'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Debris</h2>
-    <table id="debrisTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>ID</th>
-                <th>Composition</th>
-                <th>Debris Size</th>
-                <th>Weight</th>
-                <th>Danger Level</th>
-                <th>Last Seen</th>
-                <th>Age</th>
-                <th>Origin</th>
-                <th>Rocket ID</th>
-                <th>Debris Field Name</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-    <h2> Delete Debris by ID from Debris Table </h2>
-    <form id="deleteDebrisForm">
-        Debris ID: <input type="text" id="deleteDebrisId" placeholder="Enter Debris ID" required> <br><br>
-        <button type="submit"> Delete </button> <br>
-    </form>
-    <div id="deleteDebrisResultMsg"></div>
+        <div id="selectionResult"></div>
+        <div id="selectionMessage"></div>
+    </section>
+    
+    <section id="featureLaunchPad">
+        <!-- Show 'LaunchPad'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Launch Pad</h2>
+        <table id="launchPadTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Location</th>
+                    <th>Agency</th>
+                    <th>Name</th>
+                    <th>Construction Date</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
 
-    <!-- Show 'MaintenanceRecord'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Maintenance Record</h2>
-    <table id="maintenanceRecordTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Technician Name</th>
-                <th>Repair Type</th>
-                <th>Repair Date</th>
-                <th>Active Satellite ID</th>
-                <th>Record Number</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-    <h2> Projection on Maintenance Record Table </h2>
-    <form id="projectionMaintenanceRecordForm">
-         Projection Attributes in Order (e.g. Technician Name, Repair Type, ...): <input type="text" id="projectionAttributes" placeholder="Enter Projection Attributes in Order" required> <br><br>
-        <button type="submit"> Project </button> <br>
-    </form>
-    <div id="projectionMaintenanceRecordResultMsg"></div>
-    <div id="projectionMaintenanceRecordResult"></div>
+        <!-- (Insert) -->
+        <h2> Insert Values into Launch Pad Table </h2>
 
-    <!-- Show 'Analyze'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Analyze</h2>
-    <table id="analyzeTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Scientist ID</th>
-                <th>Ground Sensors Location</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+        <form id="insertLaunchPadTable">
+            <label for="">Location:</label>
+            <input type="text" id="insertLaunchPadLocation" name="launchPadLocationInput" placeholder="Enter Location" required> <br><br>
+            <label for="launchPadAgencyInput">Agency:</label>
+            <input type="text" id="insertLaunchPadAgency" name="launchPadAgencyInput" placeholder="Enter Agency" required> <br><br>
+            <label for="launchPadNameInput">Name:</label>
+            <input type="text" id="insertLaunchPadName" name="launchPadNameInput" placeholder="Enter Name" required> <br><br>
+            <label for="launchPadConstructionDateInput">Construction Date:</label>
+            <input type="text" id="insertLaunchPadDate" name="launchPadConstructionDateInput" placeholder="Enter Construction Date (YYY-MM-DD)" required> <br><br>
+            <button type="submit">Insert</button> <br>
+        </form>
 
-    <!-- Show 'MonitorActiveSatellite'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Monitor Active Satellite</h2>
-    <table id="monitorActiveSatelliteTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Ground Sensors Location</th>
-                <th>Active Satellite ID</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+        <div id="insertLaunchPadTableMsg"></div>
+    </section>
 
-    <!-- Show 'MonitorDebris'. 
-    Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show MonitorDebris</h2>
-    <table id="monitorDebrisTable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>Ground Sensors Location</th>
-                <th>Debris ID</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
-    <button id="showAllWellMonitoredDebrisButton">Show All Well-Monitored Debris</button>
-    <div id="wellMonitoredDebrisResultMsg"></div>
-    <div id="showAllWellMonitoredTable"></div>
+    <section id="featureRocket">
+        <!-- Show 'Rocket'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Rocket</h2>
+        <div><p>Double click cells to edit them or choose a row to update</p></div>
+        <table id="rocketTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>ID</th>
+                    <th>Weight</th>
+                    <th>Name</th>
+                    <th>Launch Date</th>
+                    <th>Launch Pad Location</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- (Update) -->
+        <h2>Update a row in the Rocket Table</h2>
+
+        <form id="updateRocketTable">
+            <label for="rocketIDInput">Rocket ID:</label>
+            <input type="text" id="update-rocketID" name="rocketIDInput" placeholder="Enter Rocket ID" required><br><br>
+
+            <div class="checkboxInput">
+                <input type="checkbox" name="weight" onclick="dynInput(this);"/>
+                <label for="weight">Weight</label>
+            </div>
+            <p id="insertinputsweight"></p>
+            <div class="checkboxInput">
+                <input type="checkbox" name="name" onclick="dynInput(this);"/>
+                <label for="name">Name</label>
+            </div>
+            <p id="insertinputsname"></p>
+            <div class="checkboxInput">
+                <input type="checkbox" name="launchDate" onclick="dynInput(this);"/>
+                <label for="launchDate">Launch Date</label>
+            </div>
+            <p id="insertinputslaunchDate"></p>
+            <div class="checkboxInput">
+                <input type="checkbox" name="launchPadLocation" onclick="dynInput(this);"/>
+                <label for="launchPadLocation">Location</label>
+            </div>
+            
+            <p id="insertinputslaunchPadLocation"></p>
+            <button type="submit">Update</button> <br>
+        </form>
+        <div id="updateRocketResultMsg"></div>
+    </section>
+
+    <section id="featureDebris">
+        <!-- Show 'Debris'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Debris</h2>
+        <table id="debrisTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>ID</th>
+                    <th>Composition</th>
+                    <th>Debris Size</th>
+                    <th>Weight</th>
+                    <th>Danger Level</th>
+                    <th>Last Seen</th>
+                    <th>Age</th>
+                    <th>Origin</th>
+                    <th>Rocket ID</th>
+                    <th>Debris Field Name</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- (Delete) -->
+        <h2> Delete Debris by ID from Debris Table </h2>
+
+        <form id="deleteDebrisForm">
+            <label for="deleteDebrisInput">Debris ID:</label>
+            <input type="text" id="deleteDebrisId" name="deleteDebrisInput" placeholder="Enter Debris ID" required> <br><br>
+            <button type="submit">Delete</button> <br>
+        </form>
+
+        <div id="deleteDebrisResultMsg"></div>
+    </section>
+
+    <section id="featureMaintenanceRecord">
+        <!-- Show 'MaintenanceRecord'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Maintenance Record</h2>
+        <table id="maintenanceRecordTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Technician Name</th>
+                    <th>Repair Type</th>
+                    <th>Repair Date</th>
+                    <th>Active Satellite ID</th>
+                    <th>Record Number</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- (Projection) -->
+        <h2> Projection on Maintenance Record Table </h2>
+
+        <form id="projectionMaintenanceRecordForm">
+            <label for="projectMaintenanceRecordInput">Projection Attributes in Order (e.g. Technician Name, Repair Type, ...):</label>
+            <input type="text" id="projectionAttributes" name="projectMaintenanceRecordInput" placeholder="Enter Projection Attributes in Order" required> <br><br>
+            <button type="submit">Project</button> <br>
+        </form>
+
+        <div id="projectionMaintenanceRecordResultMsg"></div>
+        <div id="projectionMaintenanceRecordResult"></div>
+    </section>
+
+    <section id="featureOrbitalSpace">
+        <!-- Show 'OrbitalSpace'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Orbital Space</h2>
+        <table id="orbitalSpaceTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Altitude</th>
+                    <th>Area</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <br><br>
+
+        <form id="find-large-orbital-spaces">
+            <button type="submit">Find Altitudes with Large Orbital Spaces</button>
+        </form>
+
+        <div id="largeOrbitalSpacesTable"></div>
+        <div id="largeOrbitalSpacesResultMsg"></div>
+    </section>
+
+    <section id="featureDebrisField">
+        <!-- Show 'DebrisFieldRelativeSize'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Debris Field Relative Size</h2>
+        <table id="debrisFieldRelativeSizeTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Radius</th>
+                    <th>Density</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <form id="aggregate-debris-field">
+            <label>Choose an option to aggreate by</label>
+            
+            <br>
+
+            <select id="aggregation-selection">
+                <option value="MIN">Min</option>
+                <option value="MAX">Max</option>
+                <option value="AVG">Average</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Aggreate Debris Field Radius</button>
+        </form>
+        
+        <div id="debrisFieldAggreationResult"></div>
+    </section>
+
+    <section id="featureScientists">
+        <!-- Show 'Scientist'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Scientist</h2>
+        <table id="scientistTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Education</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <br><br>
+
+        <button id="showAllSuperScientistsButton">Show Super Scientists</button>
+
+        <div id="superScientistsResultMsg"></div>
+        <div id="showAllSuperScientistsTable"></div>
+    </section>
+
+    <section id="featureMonitorDebris">
+        <!-- Show 'MonitorDebris'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Monitor Debris</h2>
+        <table id="monitorDebrisTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Ground Sensors Location</th>
+                    <th>Debris ID</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <br><br>
+
+        <button id="showAllWellMonitoredDebrisButton">Show All Well-Monitored Debris</button>
+        <div id="wellMonitoredDebrisResultMsg"></div>
+        <div id="showAllWellMonitoredTable"></div>
+    </section>
+    
+    <section id="featureExtra">
+        <!-- Show 'OrganizationFunding'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Organization Funding</h2>
+        <table id="organizationFundingTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Country</th>
+                    <th>Budget</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- Show 'Organization'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Organization</h2>
+        <table id="organizationTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Name</th>
+                    <th>Country</th>
+                    <th>Successful Launches</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- Show 'DebrisField'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Debris Field</h2>
+        <table id="debrisFieldTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Name</th>
+                    <th>Radius</th>
+                    <th>Discovery Date</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- Show 'GroundSensors'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Ground Sensors</h2>
+        <table id="groundSensorsTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Location</th>
+                    <th>Type</th>
+                    <th>Range</th>
+                    <th>Firmware Version</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- Show 'RocketTeam'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Rocket Team</h2>
+        <table id="rocketTeamTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Name</th>
+                    <th>Team Size</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- Show 'Analyze'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Analyze</h2>
+        <table id="analyzeTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Scientist ID</th>
+                    <th>Ground Sensors Location</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <!-- Show 'MonitorActiveSatellite'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Monitor Active Satellite</h2>
+        <table id="monitorActiveSatelliteTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Ground Sensors Location</th>
+                    <th>Active Satellite ID</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </section>
+
+    <footer></footer>
 
     <!-- ===================================================================================== -->
     <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
