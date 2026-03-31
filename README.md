@@ -29,7 +29,7 @@ Tables to Endpoint Map:
 
 - User Friendliness (Andrew + Kuan)
     - Selection Endpoint
-    - Projection Endpoint
+    - Projection Endpoint (DONE)
     - make it so that the user does not need to type
 
 ---
