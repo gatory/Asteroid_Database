@@ -36,15 +36,17 @@
         <button id="resetButton">Reset Database</button>
         <div id="resetResultMsg"></div>
 
+        <br>
+
         <!-- Display the current status of the database connection. 
          !!HERE TO HELP U DEBUGGING, NOT REQUIRED IN YOUR OWN PROJECT!!
          -->
-        <section id="conectionStatus">
+        <div id="conectionStatus">
             <!-- An in-line placeholder to display connection status. -->
             <span id="dbStatus"></span>
             <!-- A loading GIF, will be hided once get the status. -->
             <img id="loadingGif" class="loading-gif" src="loading_100px.gif" alt="Loading...">
-        </section>
+        </div>
     </header>
 
     <!-- ===================================================================================== -->
@@ -52,21 +54,6 @@
     <!-- Show 'ActiveSatellite'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <section id="featureActiveSatellite">
-        <!-- (Selection) -->
-        <form id="selectFromActiveSatellite">
-            <input type="text" id="selection-predicate" placeholder="Write your clause here" required><br><br>
-            <button id="or-button">Add OR</button>
-            <button id="and-button">Add AND</button>
-            <button type="submit">Search</button>
-        </form>
-
-        <div>
-            <p>Column names are case sensitive, incorrect names will result in no rows being returned</p>
-        </div>
-
-        <div id="selectionResult"></div>
-        <div id="selectionMessage"></div>
-
         <h2>Currently Active Satellite</h2>
         <table id="activeSatelliteTable">
             <thead>
@@ -88,12 +75,29 @@
             <tbody>
             </tbody>
         </table>
+
+        <br>
+
+        <!-- (Selection) -->
+        <form id="selectFromActiveSatellite">
+            <input type="text" id="selection-predicate" placeholder="Write your clause here" required><br><br>
+            <button id="or-button">Add OR</button>
+            <button id="and-button">Add AND</button>
+            <button type="submit">Search</button>
+        </form>
+
+        <div>
+            <p>Column names are case sensitive, incorrect names will result in no rows being returned</p>
+        </div>
+
+        <div id="selectionResult"></div>
+        <div id="selectionMessage"></div>
     </section>
     
     <section id="featureLaunchPad">
         <!-- Show 'LaunchPad'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Launch Pad</h2>
+        <h2>Launch Pad</h2>
         <table id="launchPadTable">
             <thead>
                 <tr>
@@ -129,7 +133,7 @@
     <section id="featureRocket">
         <!-- Show 'Rocket'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Rocket</h2>
+        <h2>Rocket</h2>
         <div><p>Double click cells to edit them or choose a row to update</p></div>
         <table id="rocketTable">
             <thead>
@@ -152,21 +156,27 @@
         <form id="updateRocketTable">
             <label for="rocketIDInput">Rocket ID:</label>
             <input type="text" id="update-rocketID" name="rocketIDInput" placeholder="Enter Rocket ID" required><br><br>
+
             <div class="checkboxInput">
-                <label for="weight">Weight<input type="checkbox" name="weight" onclick="dynInput(this);"/></label>
+                <input type="checkbox" name="weight" onclick="dynInput(this);"/>
+                <label for="weight">Weight</label>
             </div>
             <p id="insertinputsweight"></p>
             <div class="checkboxInput">
-                <label for="name">Name<input type="checkbox" name="name" onclick="dynInput(this);"/></label>
+                <input type="checkbox" name="name" onclick="dynInput(this);"/>
+                <label for="name">Name</label>
             </div>
             <p id="insertinputsname"></p>
             <div class="checkboxInput">
-                <label for="launchDate">Launch Date<input type="checkbox" name="launchDate" onclick="dynInput(this);"/></label>
+                <input type="checkbox" name="launchDate" onclick="dynInput(this);"/>
+                <label for="launchDate">Launch Date</label>
             </div>
             <p id="insertinputslaunchDate"></p>
             <div class="checkboxInput">
-                <label for="launchPadLocation">Launch Pad Location<input type="checkbox" name="launchPadLocation" onclick="dynInput(this);"/></label>
+                <input type="checkbox" name="launchPadLocation" onclick="dynInput(this);"/>
+                <label for="launchPadLocation">Location</label>
             </div>
+            
             <p id="insertinputslaunchPadLocation"></p>
             <button type="submit">Update</button> <br>
         </form>
@@ -176,7 +186,7 @@
     <section id="featureDebris">
         <!-- Show 'Debris'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Debris</h2>
+        <h2>Debris</h2>
         <table id="debrisTable">
             <thead>
                 <tr>
@@ -212,7 +222,7 @@
     <section id="featureMaintenanceRecord">
         <!-- Show 'MaintenanceRecord'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Maintenance Record</h2>
+        <h2>Maintenance Record</h2>
         <table id="maintenanceRecordTable">
             <thead>
                 <tr>
@@ -244,7 +254,7 @@
     <section id="featureExtra">
         <!-- Show 'OrganizationFunding'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Organization Funding</h2>
+        <h2>Organization Funding</h2>
         <table id="organizationFundingTable">
             <thead>
                 <tr>
@@ -259,7 +269,7 @@
 
         <!-- Show 'Organization'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Organization</h2>
+        <h2>Organization</h2>
         <table id="organizationTable">
             <thead>
                 <tr>
@@ -275,7 +285,7 @@
 
         <!-- Show 'OrbitalSpace'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Orbital Space</h2>
+        <h2>Orbital Space</h2>
         <table id="orbitalSpaceTable">
             <thead>
                 <tr>
@@ -292,7 +302,7 @@
 
         <!-- Show 'DebrisFieldRelativeSize'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Debris Field Relative Size</h2>
+        <h2>Debris Field Relative Size</h2>
         <table id="debrisFieldRelativeSizeTable">
             <thead>
                 <tr>
@@ -307,7 +317,7 @@
 
         <!-- Show 'DebrisField'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Debris Field</h2>
+        <h2>Debris Field</h2>
         <table id="debrisFieldTable">
             <thead>
                 <tr>
@@ -323,7 +333,7 @@
 
         <!-- Show 'Scientist'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Scientist</h2>
+        <h2>Scientist</h2>
         <table id="scientistTable">
             <thead>
                 <tr>
@@ -340,7 +350,7 @@
 
         <!-- Show 'GroundSensors'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Ground Sensors</h2>
+        <h2>Ground Sensors</h2>
         <table id="groundSensorsTable">
             <thead>
                 <tr>
@@ -357,7 +367,7 @@
 
         <!-- Show 'RocketTeam'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Rocket Team</h2>
+        <h2>Rocket Team</h2>
         <table id="rocketTeamTable">
             <thead>
                 <tr>
@@ -372,7 +382,7 @@
 
         <!-- Show 'Analyze'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Analyze</h2>
+        <h2>Analyze</h2>
         <table id="analyzeTable">
             <thead>
                 <tr>
@@ -387,7 +397,7 @@
 
         <!-- Show 'MonitorActiveSatellite'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show Monitor Active Satellite</h2>
+        <h2>Monitor Active Satellite</h2>
         <table id="monitorActiveSatelliteTable">
             <thead>
                 <tr>
@@ -402,7 +412,7 @@
 
         <!-- Show 'MonitorDebris'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Show MonitorDebris</h2>
+        <h2>MonitorDebris</h2>
         <table id="monitorDebrisTable">
             <thead>
                 <tr>
@@ -415,6 +425,8 @@
             </tbody>
         </table>
     </section>
+
+    <footer></footer>
 
     <!-- ===================================================================================== -->
     <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
