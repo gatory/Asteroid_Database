@@ -1,9 +1,9 @@
 -- 1. LaunchPad
-INSERT INTO LaunchPad VALUES ('Site A', 'NASA', 'Pad 1', TO_DATE('1980-01-01', 'YYYY-MM-DD'));
-INSERT INTO LaunchPad VALUES ('Site B', 'ESA', 'Pad 2', TO_DATE('1990-05-10', 'YYYY-MM-DD'));
-INSERT INTO LaunchPad VALUES ('Site C', 'SpaceX', 'Pad 3', TO_DATE('2015-06-20', 'YYYY-MM-DD'));
-INSERT INTO LaunchPad VALUES ('Site D', 'ISRO', 'Pad 4', TO_DATE('2000-11-12', 'YYYY-MM-DD'));
-INSERT INTO LaunchPad VALUES ('Site E', 'JAXA', 'Pad 5', TO_DATE('1970-02-28', 'YYYY-MM-DD'));
+INSERT INTO LaunchPad VALUES ('Merritt Island', 'NASA', 'Kennedy Space Center', TO_DATE('1962-03-07', 'YYYY-MM-DD'));
+INSERT INTO LaunchPad VALUES ('Jiuquan', 'CNSA', 'Jiuquan Satellite Launch Center', TO_DATE('1958-10-20', 'YYYY-MM-DD'));
+INSERT INTO LaunchPad VALUES ('Baikonur', 'Roscosmos', 'Baikonur Cosmodrome', TO_DATE('1955-06-02', 'YYYY-MM-DD'));
+INSERT INTO LaunchPad VALUES ('Kourou', 'ESA', 'Guiana Space Center', TO_DATE('1968-04-14', 'YYYY-MM-DD'));
+INSERT INTO LaunchPad VALUES ('Tanegashima', 'JAXA', 'Tanegashima Space Center', TO_DATE('1969-10-01', 'YYYY-MM-DD'));
 
 -- 2. OrganizationFunding
 INSERT INTO OrganizationFunding VALUES ('Country A', 1000000);
@@ -25,6 +25,11 @@ INSERT INTO OrbitalSpace VALUES (2, 'Orbit 2', 200, 200);
 INSERT INTO OrbitalSpace VALUES (3, 'Orbit 3', 300, 300);
 INSERT INTO OrbitalSpace VALUES (4, 'Orbit 4', 400, 400);
 INSERT INTO OrbitalSpace VALUES (5, 'Orbit 5', 500, 500);
+INSERT INTO OrbitalSpace VALUES (6, 'Orbit 6', 100, 50);
+INSERT INTO OrbitalSpace VALUES (7, 'Orbit 6', 200, 250);
+INSERT INTO OrbitalSpace VALUES (8, 'Orbit 8', 300, 250);
+INSERT INTO OrbitalSpace VALUES (9, 'Orbit 9', 400, 100);
+INSERT INTO OrbitalSpace VALUES (10, 'Orbit 10', 500, 700);
 
 -- 5. DebrisFieldRelativeSize
 INSERT INTO DebrisFieldRelativeSize VALUES (10, 0.1);
@@ -55,32 +60,47 @@ INSERT INTO GroundSensors VALUES ('Loc 4', 'Type 4', 400, 'v4');
 INSERT INTO GroundSensors VALUES ('Loc 5', 'Type 5', 500, 'v5');
 
 -- 9. RocketTeam
-INSERT INTO RocketTeam VALUES ('Team 1', 10);
-INSERT INTO RocketTeam VALUES ('Team 2', 20);
-INSERT INTO RocketTeam VALUES ('Team 3', 30);
-INSERT INTO RocketTeam VALUES ('Team 4', 40);
-INSERT INTO RocketTeam VALUES ('Team 5', 50);
+INSERT INTO RocketTeam VALUES ('Saturn V', 1800);
+INSERT INTO RocketTeam VALUES ('Space Shuttle', 1500);
+INSERT INTO RocketTeam VALUES ('Artemis', 2000);
+INSERT INTO RocketTeam VALUES ('Long March 2', 450);
+INSERT INTO RocketTeam VALUES ('Proton', 800);
+INSERT INTO RocketTeam VALUES ('Soyuz', 300);
+INSERT INTO RocketTeam VALUES ('Ariane 5', 700);
+INSERT INTO RocketTeam VALUES ('Ariane 6', 600);
+INSERT INTO RocketTeam VALUES ('H-IIA', 400);
+INSERT INTO RocketTeam VALUES ('H3', 250);
 
 -- 10. Rocket
-INSERT INTO Rocket VALUES (10, 1000, 'Team 1', TO_DATE('2024-01-01', 'YYYY-MM-DD'), 'Site A');
-INSERT INTO Rocket VALUES (20, 2000, 'Team 2', TO_DATE('2024-02-02', 'YYYY-MM-DD'), 'Site B');
-INSERT INTO Rocket VALUES (30, 3000, 'Team 3', TO_DATE('2024-03-03', 'YYYY-MM-DD'), 'Site C');
-INSERT INTO Rocket VALUES (40, 4000, 'Team 4', TO_DATE('2024-04-04', 'YYYY-MM-DD'), 'Site D');
-INSERT INTO Rocket VALUES (50, 5000, 'Team 5', TO_DATE('2024-05-05', 'YYYY-MM-DD'), 'Site E');
+INSERT INTO Rocket VALUES (101, 2970000, 'Saturn V', TO_DATE('1969-07-16', 'YYYY-MM-DD'), 'Merritt Island');
+INSERT INTO Rocket VALUES (102, 2030000, 'Space Shuttle', TO_DATE('1981-04-12', 'YYYY-MM-DD'), 'Merritt Island');
+INSERT INTO Rocket VALUES (103, 2608000, 'Artemis', TO_DATE('2022-11-16', 'YYYY-MM-DD'), 'Merritt Island');
+INSERT INTO Rocket VALUES (201, 464000, 'Long March 2', TO_DATE('2003-10-15', 'YYYY-MM-DD'), 'Jiuquan');
+INSERT INTO Rocket VALUES (202, 464000, 'Long March 2', TO_DATE('2011-09-29', 'YYYY-MM-DD'), 'Jiuquan');
+INSERT INTO Rocket VALUES (203, 464000, 'Long March 2', TO_DATE('2021-06-17', 'YYYY-MM-DD'), 'Jiuquan');
+INSERT INTO Rocket VALUES (301, 312000, 'Soyuz', TO_DATE('1998-11-20', 'YYYY-MM-DD'), 'Baikonur');
+INSERT INTO Rocket VALUES (302, 705000, 'Proton', TO_DATE('2000-07-12', 'YYYY-MM-DD'), 'Baikonur');
+INSERT INTO Rocket VALUES (303, 312000, 'Soyuz', TO_DATE('2022-09-21', 'YYYY-MM-DD'), 'Baikonur');
+INSERT INTO Rocket VALUES (401, 777000, 'Ariane 5', TO_DATE('2021-12-25', 'YYYY-MM-DD'), 'Kourou');
+INSERT INTO Rocket VALUES (402, 540000, 'Ariane 6', TO_DATE('2024-07-09', 'YYYY-MM-DD'), 'Kourou');
+INSERT INTO Rocket VALUES (403, 540000, 'Ariane 6', TO_DATE('2026-02-15', 'YYYY-MM-DD'), 'Kourou');
+INSERT INTO Rocket VALUES (501, 285000, 'H-IIA', TO_DATE('2001-08-29', 'YYYY-MM-DD'), 'Tanegashima');
+INSERT INTO Rocket VALUES (502, 574000, 'H3', TO_DATE('2024-02-17', 'YYYY-MM-DD'), 'Tanegashima');
+INSERT INTO Rocket VALUES (503, 574000, 'H3', TO_DATE('2025-01-12', 'YYYY-MM-DD'), 'Tanegashima');
 
 -- 11. ActiveSatellite
-INSERT INTO ActiveSatellite VALUES (100, 'Mat 1', 1, 10, 100, 'OK', 'Task 1', 1000, 10, 'Org 1', 1);
-INSERT INTO ActiveSatellite VALUES (200, 'Mat 2', 2, 20, 90, 'OK', 'Task 2', 2000, 20, 'Org 2', 2);
-INSERT INTO ActiveSatellite VALUES (300, 'Mat 3', 3, 30, 80, 'FAIL', 'Task 3', 3000, 30, 'Org 3', 3);
-INSERT INTO ActiveSatellite VALUES (400, 'Mat 4', 4, 40, 70, 'OK', 'Task 4', 4000, 40, 'Org 4', 4);
-INSERT INTO ActiveSatellite VALUES (500, 'Mat 5', 5, 50, 60, 'OK', 'Task 5', 5000, 50, 'Org 5', 5);
+INSERT INTO ActiveSatellite VALUES (100, 'Mat 1', 1, 10, 100, 'OK', 'Task 1', 1000, 101, 'Org 1', 1);
+INSERT INTO ActiveSatellite VALUES (200, 'Mat 2', 2, 20, 90, 'OK', 'Task 2', 2000, 201, 'Org 2', 2);
+INSERT INTO ActiveSatellite VALUES (300, 'Mat 3', 3, 30, 80, 'FAIL', 'Task 3', 3000, 301, 'Org 3', 3);
+INSERT INTO ActiveSatellite VALUES (400, 'Mat 4', 4, 40, 70, 'OK', 'Task 4', 4000, 401, 'Org 4', 4);
+INSERT INTO ActiveSatellite VALUES (500, 'Mat 5', 5, 50, 60, 'OK', 'Task 5', 5000, 501, 'Org 5', 5);
 
 -- 12. Debris
-INSERT INTO Debris VALUES (1000, 'Type A', 1, 1, 'Low', TO_DATE('2025-01-01', 'YYYY-MM-DD'), 1, 'Origin 1', 10, 'Field 1');
-INSERT INTO Debris VALUES (2000, 'Type B', 2, 2, 'Med', TO_DATE('2025-02-01', 'YYYY-MM-DD'), 2, 'Origin 2', 20, 'Field 2');
-INSERT INTO Debris VALUES (3000, 'Type C', 3, 3, 'High', TO_DATE('2025-03-01', 'YYYY-MM-DD'), 3, 'Origin 3', 30, 'Field 3');
-INSERT INTO Debris VALUES (4000, 'Type D', 4, 4, 'Low', TO_DATE('2025-04-01', 'YYYY-MM-DD'), 4, 'Origin 4', 40, 'Field 4');
-INSERT INTO Debris VALUES (5000, 'Type E', 5, 5, 'Med', TO_DATE('2025-05-01', 'YYYY-MM-DD'), 5, 'Origin 5', 50, 'Field 5');
+INSERT INTO Debris VALUES (1000, 'Type A', 1, 1, 'Low', TO_DATE('2025-01-01', 'YYYY-MM-DD'), 1, 'Origin 1', 101, 'Field 1');
+INSERT INTO Debris VALUES (2000, 'Type B', 2, 2, 'Med', TO_DATE('2025-02-01', 'YYYY-MM-DD'), 2, 'Origin 2', 201, 'Field 2');
+INSERT INTO Debris VALUES (3000, 'Type C', 3, 3, 'High', TO_DATE('2025-03-01', 'YYYY-MM-DD'), 3, 'Origin 3', 301, 'Field 3');
+INSERT INTO Debris VALUES (4000, 'Type D', 4, 4, 'Low', TO_DATE('2025-04-01', 'YYYY-MM-DD'), 4, 'Origin 4', 401, 'Field 4');
+INSERT INTO Debris VALUES (5000, 'Type E', 5, 5, 'Med', TO_DATE('2025-05-01', 'YYYY-MM-DD'), 5, 'Origin 5', 501, 'Field 5');
 
 -- 13. MaintenanceRecord
 INSERT INTO MaintenanceRecord VALUES ('Staff 1', 'Repair 1', TO_DATE('2025-06-01', 'YYYY-MM-DD'), 100, 1);
@@ -95,6 +115,15 @@ INSERT INTO Analyze VALUES (2, 'Loc 2');
 INSERT INTO Analyze VALUES (3, 'Loc 3');
 INSERT INTO Analyze VALUES (4, 'Loc 4');
 INSERT INTO Analyze VALUES (5, 'Loc 5');
+INSERT INTO Analyze VALUES (1, 'Loc 2');
+INSERT INTO Analyze VALUES (1, 'Loc 3');
+INSERT INTO Analyze VALUES (1, 'Loc 4');
+INSERT INTO Analyze VALUES (1, 'Loc 5');
+INSERT INTO Analyze VALUES (2, 'Loc 1');
+INSERT INTO Analyze VALUES (2, 'Loc 3');
+INSERT INTO Analyze VALUES (2, 'Loc 4');
+INSERT INTO Analyze VALUES (2, 'Loc 5');
+
 
 -- 15. MonitorActiveSatellite
 INSERT INTO MonitorActiveSatellite VALUES ('Loc 1', 100);
@@ -105,6 +134,8 @@ INSERT INTO MonitorActiveSatellite VALUES ('Loc 5', 500);
 
 -- 16. MonitorDebris
 INSERT INTO MonitorDebris VALUES ('Loc 1', 1000);
+INSERT INTO MonitorDebris VALUES ('Loc 2', 1000);
+INSERT INTO MonitorDebris VALUES ('Loc 3', 1000);
 INSERT INTO MonitorDebris VALUES ('Loc 2', 2000);
 INSERT INTO MonitorDebris VALUES ('Loc 3', 3000);
 INSERT INTO MonitorDebris VALUES ('Loc 4', 4000);

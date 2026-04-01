@@ -295,7 +295,7 @@
         <h2> Insert Values into Launch Pad Table </h2>
 
         <form id="insertLaunchPadTable">
-            <label for="">Location:</label>
+            <label for="launchPadLocationInput">Location:</label>
             <input type="text" id="insertLaunchPadLocation" name="launchPadLocationInput" placeholder="Enter Location" required> <br><br>
             <label for="launchPadAgencyInput">Agency:</label>
             <input type="text" id="insertLaunchPadAgency" name="launchPadAgencyInput" placeholder="Enter Agency" required> <br><br>
@@ -307,6 +307,28 @@
         </form>
 
         <div id="insertLaunchPadTableMsg"></div>
+    </section>
+
+    <section id="featureRocketLaunchPad">
+        <!-- (Join) -->
+        <h2>Search Rocket by Agency</h2>
+
+        <form id="joinRocketLaunchPadTable">
+            <label for="rocketLaunchPadAgencyInput">Agency:</label>
+            <input type="text" id="joinRocketLaunchPadAgency" name="rocketLaunchPadAgencyInput" placeholder="Enter Agency" required>
+            
+            <br><br>
+            
+            <button type="submit">Search</button>
+        </form>
+
+        <br>
+
+        <div id="joinRocketLaunchPadMsg"></div>
+
+        <br>
+        
+        <div id="joinResult"></div>
     </section>
 
     <section id="featureRocket">
