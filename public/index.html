@@ -421,8 +421,17 @@
         <h2> Projection on Maintenance Record Table </h2>
 
         <form id="projectionMaintenanceRecordForm">
-            <label for="projectMaintenanceRecordInput">Projection Attributes in Order (e.g. Technician Name, Repair Type, ...):</label>
-            <input type="text" id="projectionAttributes" name="projectMaintenanceRecordInput" placeholder="Enter Projection Attributes in Order" required> <br><br>
+            <label>Select attributes to project in order in which you want it to project:</label><br>
+            <input type="checkbox" id="checkTechnicianName" name="projectionAttribute" value="technicianName">
+            <label for="checkTechnicianName">Technician Name</label><br>
+            <input type="checkbox" id="checkRepairType" name="projectionAttribute" value="repairType">
+            <label for="checkRepairType">Repair Type</label><br>
+            <input type="checkbox" id="checkRepairDate" name="projectionAttribute" value="repairDate">
+            <label for="checkRepairDate">Repair Date</label><br>
+            <input type="checkbox" id="checkActiveSatelliteID" name="projectionAttribute" value="activeSatelliteID">
+            <label for="checkActiveSatelliteID">Active Satellite ID</label><br>
+            <input type="checkbox" id="checkRecordNumber" name="projectionAttribute" value="recordNumber">
+            <label for="checkRecordNumber">Record Number</label><br><br>
             <button type="submit">Project</button> <br>
         </form>
 
