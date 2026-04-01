@@ -28,7 +28,7 @@ Tables to Endpoint Map:
 - Update PDF (Andrew)
 
 - User Friendliness (Andrew + Kuan)
-    - Selection Endpoint
+    - Selection Endpoint (DONE)
     - Projection Endpoint
     - make it so that the user does not need to type
 
