@@ -1,7 +1,7 @@
 CREATE TABLE LaunchPad (
-    location VARCHAR2(20) PRIMARY KEY,
+    location VARCHAR2(50) PRIMARY KEY,
     agency VARCHAR2(20),
-    name VARCHAR2(20) UNIQUE,
+    name VARCHAR2(50) UNIQUE,
     constructionDate DATE
 );
 
@@ -58,9 +58,9 @@ CREATE TABLE RocketTeam (
 CREATE TABLE Rocket (
     ID NUMBER PRIMARY KEY,
     weight NUMBER,
-    name VARCHAR2(20),
+    name VARCHAR2(50),
     launchDate DATE,
-    launchPadLocation VARCHAR2(20) NOT NULL,
+    launchPadLocation VARCHAR2(50) NOT NULL,
     FOREIGN KEY (name) REFERENCES RocketTeam ON DELETE CASCADE,
     FOREIGN KEY (launchPadLocation) REFERENCES LaunchPad ON DELETE CASCADE
 );
