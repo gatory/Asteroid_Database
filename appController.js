@@ -270,4 +270,18 @@ router.get("/get-super-scientists", async (_req, res) => {
     }
 });
 
+router.post("/join-rockets-by-agency", async (req, res) => {
+    const { agency } = req.body;
+
+    const joinResult = await appService.joinRocketsByAgency(agency);
+
+    if (joinResult) {
+        res.status(200).json({success: true, data: joinResult });
+        return;
+    } else {
+        res.status(500).json({success: false});
+        return;
+    }
+});
+
 module.exports = router;

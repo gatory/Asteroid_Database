@@ -441,6 +441,23 @@ async function findLargeOrbitalSpaces() {
     })
 }
 
+async function joinRocketsByAgency(agency) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `
+            SELECT r.ID, r.weight, r.name, TO_CHAR(r.launchDate, 'YYYY-MM-DD') AS launchDate, l.location
+            FROM Rocket r, LaunchPad l
+            WHERE r.launchPadLocation = l.location
+            AND l.agency = :agency
+            `,
+            [agency]
+        );
+
+        return result.rows;
+    }).catch(() => {
+        return false;
+    })
+}
 
 module.exports = {
     testOracleConnection,
@@ -480,5 +497,7 @@ module.exports = {
 
     aggregateDebrisField,
 
-    findLargeOrbitalSpaces
+    findLargeOrbitalSpaces,
+
+    joinRocketsByAgency
 };

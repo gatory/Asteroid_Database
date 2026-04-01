@@ -626,6 +626,73 @@ function displaySuperScientists(event, scientistList) {
     resultElement.appendChild(table);
 }
 
+async function fetchRocketsByAgency(event) {
+    event.preventDefault();
+
+    const agency = document.getElementById('joinRocketLaunchPadAgency').value;
+    const tableDiv = document.getElementById('joinResult');
+
+    const response = await fetch('/join-rockets-by-agency', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ agency: agency })
+    });
+
+    const data = await response.json();
+    const messageElement = document.getElementById('joinRocketLaunchPadMsg');
+
+    if (data.success) {
+        messageElement.textContent = `All rockets launched by ${agency}:`;
+        displayRocketsByAgency(data.data, agency);
+    } else {
+        messageElement.textContent = `Error: Could not find rockets for agency ${agency}`;
+        tableDiv.innerHTML = '';
+    }
+}
+
+function displayRocketsByAgency(data, agency) {
+    const tableDiv = document.getElementById('joinResult');
+    tableDiv.innerHTML = '';
+
+    if (data.length === 0) {
+        tableDiv.innerHTML = `<p>No rockets found by ${agency}.</p>`
+        return;
+    }
+
+    const table = document.createElement('table');
+    table.setAttribute('border', 1);
+
+    const tHead = document.createElement('tHead');
+    const header = document.createElement('tr');
+
+    const headers = ['ID', 'Weight', 'Name', 'Launch Date', 'Launch Pad Location'];
+
+    headers.forEach(h => {
+        const th = document.createElement('th');
+        th.textContent = h;
+        header.appendChild(th);
+    });
+
+    tHead.appendChild(header);
+    table.appendChild(tHead);
+
+    const tBody = document.createElement('tBody');
+
+    data.forEach(rocket => {
+        const row = tBody.insertRow();
+        rocket.forEach(attribute => {
+            const cell = row.insertCell();
+            cell.textContent = attribute;
+       }); 
+    });
+
+    table.appendChild(tBody);
+
+    tableDiv.appendChild(table);
+}
+
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -645,6 +712,7 @@ window.onload = function() {
     document.getElementById("aggregate-debris-field").addEventListener("submit", aggregateDebrisFieldRadius);
     document.getElementById("find-large-orbital-spaces").addEventListener("submit", findLargeOrbitalSpaces);
     document.getElementById("showAllSuperScientistsButton").addEventListener("click", fetchSuperScientists);
+    document.getElementById("joinRocketLaunchPadTable").addEventListener("submit", fetchRocketsByAgency)
 };
 
 // General function to refresh the displayed table data. 
