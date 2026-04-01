@@ -245,50 +245,298 @@ async function fetchAndDisplayActiveSatellite() {
 
     tableContent.forEach(user => {
         const row = tableBody.insertRow();
+        row.id = "active-satellite-row";
         user.forEach((field, index) => {
             const cell = row.insertCell(index);
             cell.textContent = field;
         });
     });
 
-    addOptionsToSelection()
+    addOptionsToSelection();
 }
 
 function addOptionsToSelection() {
-    const table = document.getElementById('activeSatelliteTable');
+  const selectIDs = [
+    'selection-id-values',
+    'selection-composition-values',
+    'selection-satellite-size-values',
+    'selection-weight-values',
+    'selection-fuel-level-values',
+    'selection-operational-status-values',
+    'selection-purpose-values',
+    'selection-cost-values',
+    'selection-rocket-id-values',
+    'selection-org-name-values',
+    'selection-orbital-space-id-values'
+  ]
+
+  for (let i = 0; i < selectIDs.length; i++) {
+    createSelectOptions(getColumn(i), selectIDs[i]);
+  }
 }
 
+function createSelectOptions(options, selectionID) {
+    const filtered = [... new Set(options.filter((element) => element != undefined))];
+    const select = document.getElementById(selectionID);
 
+    for (const element of filtered) {
+        let option = document.createElement('option');
+        option.setAttribute('value', element);
+        option.appendChild(document.createTextNode(element));
+        select.appendChild(option);
+    }
+}
+
+// https://stackoverflow.com/questions/18486662/retrieving-column-from-html-table
+function getColumn(column) {
+    let rows = document.getElementById('activeSatelliteTable').getElementsByTagName('tr');
+
+    return [].slice.call(rows).map(function(tr) {
+        const cells = tr.getElementsByTagName('td');
+        if (cells.length == 0) { return; }
+        return cells[column].textContent;
+    });
+}
 
 function addOr(event) {
     event.preventDefault();
 
     const predicate = document.getElementById("selection-predicate");
-    let text = predicate.value;
+    let text = predicate.textContent;
 
     if (text == null) {
-        predicate.value = "OR"
+        predicate.textContent = "OR"
     } else {
-        predicate.value = text + " OR"
+        predicate.textContent = text + " OR"
     }
 }
 
 function addAnd(event) {
     event.preventDefault();
     const predicate = document.getElementById("selection-predicate");
-    let text = predicate.value;
+    let text = predicate.textContent;
 
     if (text == null) {
-        predicate.value = "AND"
+        predicate.textContent = "AND"
     } else {
-        predicate.value = text + " AND"
+        predicate.textContent = text + " AND"
+    }
+}
+
+function clear(event) {
+    event.preventDefault();
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    if (text == null) {
+       return
+    } else {
+        predicate.textContent = "";
+    }
+}
+
+function addID(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-id-op").value;
+    const value = document.getElementById("selection-id-values").value
+
+    const clause = `ID ${operator} ${value}`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addComposition(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-composition-op").value;
+    const value = document.getElementById("selection-composition-values").value
+
+    const clause = `composition ${operator} '${value}'`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addSatelliteSize(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-satellite-size-op").value;
+    const value = document.getElementById("selection-satellite-size-values").value
+
+    const clause = `satellite_size ${operator} ${value}`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addWeight(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-weight-op").value;
+    const value = document.getElementById("selection-weight-values").value
+
+    const clause = `weight ${operator} ${value}`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addFuelLevel(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-fuel-level-op").value;
+    const value = document.getElementById("selection-fuel-level-values").value
+
+    const clause = `fuelLevel ${operator} ${value}`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addOperationalStatus(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-operational-status-op").value;
+    const value = document.getElementById("selection-operational-status-values").value
+
+    const clause = `operationalStatus ${operator} '${value}'`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addPurpose(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-purpose-op").value;
+    const value = document.getElementById("selection-purpose-values").value
+
+    const clause = `purpose ${operator} '${value}'`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addCost(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-cost-op").value;
+    const value = document.getElementById("selection-cost-values").value
+
+    const clause = `cost ${operator} ${value}`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addRocketID(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-rocket-id-op").value;
+    const value = document.getElementById("selection-rocket-id-values").value
+
+    const clause = `rocketID ${operator} ${value}`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addOrganizationName(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-org-name-op").value;
+    const value = document.getElementById("selection-org-name-values").value
+
+    const clause = `organizationName ${operator} '${value}'`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
+    }
+}
+
+function addOrbitalSpaceID(event) {
+    event.preventDefault();
+
+    const predicate = document.getElementById("selection-predicate");
+    let text = predicate.textContent;
+
+    const operator = document.getElementById("selection-orbital-space-id-op").value;
+    const value = document.getElementById("selection-orbital-space-id-values").value
+
+    const clause = `orbitalSpaceID ${operator} '${value}'`;
+
+    if (text == null) {
+        predicate.textContent = clause;
+    } else {
+        predicate.textContent = text + " " + clause;
     }
 }
 
 async function selectFromActiveSatellite(event) {
     event.preventDefault();
 
-    const predicate = document.getElementById("selection-predicate").value;
+    const predicate = document.getElementById("selection-predicate").textContent;
 
     if (predicate == null) {
         return;
@@ -461,7 +709,6 @@ function displayProjectedMaintenanceRecord(event, data) {
     table.appendChild(tbody);
     resultSection.appendChild(table);
 }
-
 
 async function fetchWellMonitoredDebris(event) {
     event.preventDefault();
@@ -673,7 +920,20 @@ window.onload = function() {
 
     document.getElementById("or-button").addEventListener("click", addOr);
     document.getElementById("and-button").addEventListener("click", addAnd);
+    document.getElementById("clear-clause").addEventListener("click", clear);
 
+    document.getElementById("add-id-to-predicate").addEventListener("click", addID);
+    document.getElementById("add-composition-to-predicate").addEventListener("click", addComposition);
+    document.getElementById("add-satellite-size-to-predicate").addEventListener("click", addSatelliteSize);
+    document.getElementById("add-weight-to-predicate").addEventListener("click", addWeight);
+    document.getElementById("add-fuel-level-to-predicate").addEventListener("click", addFuelLevel);
+    document.getElementById("add-operational-status-to-predicate").addEventListener("click", addOperationalStatus);
+    document.getElementById("add-purpose-to-predicate").addEventListener("click", addPurpose);
+    document.getElementById("add-cost-to-predicate").addEventListener("click", addCost);
+    document.getElementById("add-rocket-id-to-predicate").addEventListener("click", addRocketID);
+    document.getElementById("add-org-name-to-predicate").addEventListener("click", addOrganizationName);
+    document.getElementById("add-orbital-space-id-to-predicate").addEventListener("click", addOrbitalSpaceID);
+    
     document.getElementById("selectFromActiveSatellite").addEventListener("submit", selectFromActiveSatellite);
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
     document.getElementById("projectionMaintenanceRecordForm").addEventListener("submit", fetchProjectedMaintenanceRecordFromDb);
@@ -696,7 +956,8 @@ function fetchTableData() {
     fetchAndDisplay("groundSensorsTable", "/ground-sensors-table");
     fetchAndDisplay("rocketTeamTable", "/rocket-team-table");
     fetchAndDisplayRocketTable();
-    fetchAndDisplay("activeSatelliteTable", "/active-satellite-table");
+
+    fetchAndDisplayActiveSatellite();
     fetchAndDisplay("debrisTable", "/debris-table");
     fetchAndDisplay("maintenanceRecordTable", "/maintenance-record-table")
     fetchAndDisplay("analyzeTable", "/analyze-table")

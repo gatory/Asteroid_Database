@@ -55,7 +55,7 @@
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <section id="featureActiveSatellite">
         <h2>Currently Active Satellite</h2>
-        <table id="activeSatelliteTable">
+        <table id="activeSatelliteTable"">
             <thead>
                 <tr>
                     <!--Table head, need to be adjusted accordingly to align with your own.-->
@@ -79,10 +79,10 @@
         <!-- (Selection) -->
         <form id="selectFromActiveSatellite">
             <div class="selection items">
-                <p>Selecting rows satisfying: </p><p id="selection-predicate"></p>
+                <p class="select-clause">Selecting rows satisfying: </p><p id="selection-predicate"></p>
                 <div class="selection-div">
                     <label for="id-op">ID:</label>
-                    <select id="id-op" id="selection-id-op">
+                    <select id="selection-id-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                         <option value="<">Less Then</option>
@@ -100,7 +100,7 @@
 
                 <div class="selection-div">
                     <label for="composition-op">Composition:</label>
-                    <select id="composition-op" id="selection-composition-op">
+                    <select id="selection-composition-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                     </select>
@@ -114,7 +114,7 @@
 
                 <div class="selection-div">
                     <label for="satellite-size-op">Satellite Size:</label>
-                    <select id="satellite-size-op" id="selection-satellite-size-op">
+                    <select id="selection-satellite-size-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                         <option value="<">Less Then</option>
@@ -132,7 +132,7 @@
 
                 <div class="selection-div">
                     <label for="weight-op">Weight:</label>
-                    <select id="weight-op" id="selection-weight-op">
+                    <select id="selection-weight-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                         <option value="<">Less Then</option>
@@ -150,7 +150,7 @@
 
                 <div class="selection-div">
                     <label for="fuel-level-op">Fuel Level:</label>
-                    <select id="fuel-level-op" id="selection-fuel-level-op">
+                    <select id="selection-fuel-level-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                         <option value="<">Less Then</option>
@@ -168,15 +168,12 @@
 
                 <div class="selection-div">
                     <label for="operational-status-op">Operational Status:</label>
-                    <select id="operational-status-op" id="selection-operational-status-op">
+                    <select id="selection-operational-status-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                     </select>
 
-                    <select id="selection-operational-status-values">
-                        <option value="OK">OK</option>
-                        <option value="FAIL">FAIL</option>
-                    </select>
+                    <select id="selection-operational-status-values"></select>
 
                     <button id="add-operational-status-to-predicate">Add to clause</button>
                 </div>
@@ -185,7 +182,7 @@
 
                 <div class="selection-div">
                     <label for="purpose-op">Purpose:</label>
-                    <select id="purpose-op" id="selection-purpose-op">
+                    <select id="selection-purpose-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                     </select>
@@ -199,7 +196,7 @@
 
                 <div class="selection-div">
                     <label for="cost-op">Cost:</label>
-                    <select id="cost-op" id="selection-cost-op">
+                    <select id="selection-cost-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                         <option value="<">Less Then</option>
@@ -217,7 +214,7 @@
 
                 <div class="selection-div">
                     <label for="rocket-id-op">Rocket ID:</label>
-                    <select id="rocket-id-level-op" id="selection-rocket-id-op">
+                    <select id="selection-rocket-id-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                         <option value="<">Less Then</option>
@@ -235,7 +232,7 @@
 
                 <div class="selection-div">
                     <label for="org-name-op">Organization Name:</label>
-                    <select id="org-name-op" id="selection-org-name-op">
+                    <select id="selection-org-name-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                     </select>
@@ -249,7 +246,7 @@
 
                 <div class="selection-div">
                     <label for="orbital-space-id-op">Orbital Space ID:</label>
-                    <select id="orbital-space-id-level-op" id="selection-orbital-space-id-op">
+                    <select id="selection-orbital-space-id-op">
                         <option value="=">Equals</option>
                         <option value="<>">Not Equals</option>
                         <option value="<">Less Then</option>
@@ -267,6 +264,7 @@
             <div>
                 <button id="or-button">Add OR</button>
                 <button id="and-button">Add AND</button>
+                <button id="clear-clause">Clear</button>
                 <button type="submit">Search</button>
             </div>
         </form>

@@ -146,3 +146,7 @@ input::placeholder, textarea::placeholder {
     justify-content: space-between;
     padding-bottom: 1em;
 }
+
+.selection-clause {
+    display: inline-block;
+}
