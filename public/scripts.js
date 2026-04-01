@@ -226,6 +226,40 @@ async function updateRocketRow(event) {
     }
 }
 
+// Fetches data from the table with tableID and displays it.
+async function fetchAndDisplayActiveSatellite() {
+    const tableElement = document.getElementById('activeSatelliteTable');
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch('/active-satellite-table', {
+        method: 'GET'
+    });
+
+    const data = await response.json();
+    const tableContent = data.data;
+
+    // Always clear old, already fetched data before new fetching process.
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    tableContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+
+    addOptionsToSelection()
+}
+
+function addOptionsToSelection() {
+    const table = document.getElementById('activeSatelliteTable');
+}
+
+
+
 function addOr(event) {
     event.preventDefault();
 
@@ -636,8 +670,10 @@ window.onload = function() {
     document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 
     document.getElementById("updateRocketTable").addEventListener("submit", updateRocketRow);
+
     document.getElementById("or-button").addEventListener("click", addOr);
     document.getElementById("and-button").addEventListener("click", addAnd);
+
     document.getElementById("selectFromActiveSatellite").addEventListener("submit", selectFromActiveSatellite);
     document.getElementById("deleteDebrisForm").addEventListener("submit", deleteDebris);
     document.getElementById("projectionMaintenanceRecordForm").addEventListener("submit", fetchProjectedMaintenanceRecordFromDb);

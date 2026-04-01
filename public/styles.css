@@ -137,3 +137,12 @@ input::placeholder, textarea::placeholder {
     height: 1em;
     vertical-align: middle;
 }
+
+.selection-div {
+    font-size: 14px;
+    width: 40em;
+    height: 30px;
+    display: inline-flex;
+    justify-content: space-between;
+    padding-bottom: 1em;
+}
