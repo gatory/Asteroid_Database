@@ -55,7 +55,7 @@
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <section id="featureActiveSatellite">
         <h2>Currently Active Satellite</h2>
-        <table id="activeSatelliteTable">
+        <table id="activeSatelliteTable"">
             <thead>
                 <tr>
                     <!--Table head, need to be adjusted accordingly to align with your own.-->
@@ -76,19 +76,198 @@
             </tbody>
         </table>
 
-        <br>
-
         <!-- (Selection) -->
         <form id="selectFromActiveSatellite">
-            <input type="text" id="selection-predicate" placeholder="Write your clause here" required><br><br>
-            <button id="or-button">Add OR</button>
-            <button id="and-button">Add AND</button>
-            <button type="submit">Search</button>
-        </form>
+            <div class="selection items">
+                <p class="select-clause">Selecting rows satisfying: </p><p id="selection-predicate"></p>
+                <div class="selection-div">
+                    <label for="id-op">ID:</label>
+                    <select id="selection-id-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                        <option value="<">Less Then</option>
+                        <option value=">">Greater Than</option>
+                        <option value="<=">Less Than or Equal</option>
+                        <option value=">=">Greater Than or Equal</option>
+                    </select>
 
-        <div>
-            <p>Column names are case sensitive, incorrect names will result in no rows being returned</p>
-        </div>
+                    <select id="selection-id-values"></select>
+
+                    <button id="add-id-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="composition-op">Composition:</label>
+                    <select id="selection-composition-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                    </select>
+
+                    <select id="selection-composition-values"></select>
+
+                    <button id="add-composition-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="satellite-size-op">Satellite Size:</label>
+                    <select id="selection-satellite-size-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                        <option value="<">Less Then</option>
+                        <option value=">">Greater Than</option>
+                        <option value="<=">Less Than or Equal</option>
+                        <option value=">=">Greater Than or Equal</option>
+                    </select>
+
+                    <select id="selection-satellite-size-values"></select>
+
+                    <button id="add-satellite-size-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="weight-op">Weight:</label>
+                    <select id="selection-weight-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                        <option value="<">Less Then</option>
+                        <option value=">">Greater Than</option>
+                        <option value="<=">Less Than or Equal</option>
+                        <option value=">=">Greater Than or Equal</option>
+                    </select>
+
+                    <select id="selection-weight-values"></select>
+
+                    <button id="add-weight-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="fuel-level-op">Fuel Level:</label>
+                    <select id="selection-fuel-level-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                        <option value="<">Less Then</option>
+                        <option value=">">Greater Than</option>
+                        <option value="<=">Less Than or Equal</option>
+                        <option value=">=">Greater Than or Equal</option>
+                    </select>
+
+                    <select id="selection-fuel-level-values"></select>
+
+                    <button id="add-fuel-level-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="operational-status-op">Operational Status:</label>
+                    <select id="selection-operational-status-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                    </select>
+
+                    <select id="selection-operational-status-values"></select>
+
+                    <button id="add-operational-status-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="purpose-op">Purpose:</label>
+                    <select id="selection-purpose-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                    </select>
+
+                    <select id="selection-purpose-values"></select>
+
+                    <button id="add-purpose-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="cost-op">Cost:</label>
+                    <select id="selection-cost-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                        <option value="<">Less Then</option>
+                        <option value=">">Greater Than</option>
+                        <option value="<=">Less Than or Equal</option>
+                        <option value=">=">Greater Than or Equal</option>
+                    </select>
+
+                    <select id="selection-cost-values"></select>
+
+                    <button id="add-cost-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="rocket-id-op">Rocket ID:</label>
+                    <select id="selection-rocket-id-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                        <option value="<">Less Then</option>
+                        <option value=">">Greater Than</option>
+                        <option value="<=">Less Than or Equal</option>
+                        <option value=">=">Greater Than or Equal</option>
+                    </select>
+
+                    <select id="selection-rocket-id-values"></select>
+
+                    <button id="add-rocket-id-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="org-name-op">Organization Name:</label>
+                    <select id="selection-org-name-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                    </select>
+
+                    <select id="selection-org-name-values"></select>
+
+                    <button id="add-org-name-to-predicate">Add to clause</button>
+                </div>
+
+                <br>
+
+                <div class="selection-div">
+                    <label for="orbital-space-id-op">Orbital Space ID:</label>
+                    <select id="selection-orbital-space-id-op">
+                        <option value="=">Equals</option>
+                        <option value="<>">Not Equals</option>
+                        <option value="<">Less Then</option>
+                        <option value=">">Greater Than</option>
+                        <option value="<=">Less Than or Equal</option>
+                        <option value=">=">Greater Than or Equal</option>
+                    </select>
+
+                    <select id="selection-orbital-space-id-values"></select>
+
+                    <button id="add-orbital-space-id-to-predicate">Add to clause</button>
+                </div>
+            </div>
+
+            <div>
+                <button id="or-button">Add OR</button>
+                <button id="and-button">Add AND</button>
+                <button id="clear-clause">Clear</button>
+                <button type="submit">Search</button>
+            </div>
+        </form>
 
         <div id="selectionResult"></div>
         <div id="selectionMessage"></div>
