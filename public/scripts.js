@@ -298,6 +298,9 @@ function getColumn(column) {
     });
 }
 
+let selectionBinds = {};
+let bindCounter = 1;
+
 function addOr(event) {
     event.preventDefault();
 
@@ -332,6 +335,8 @@ function clear(event) {
        return
     } else {
         predicate.textContent = "";
+        selectionBinds = {};
+        bindCounter = 1;
     }
 }
 
@@ -344,7 +349,9 @@ function addID(event) {
     const operator = document.getElementById("selection-id-op").value;
     const value = document.getElementById("selection-id-values").value
 
-    const clause = `ID ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `ID ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -362,7 +369,9 @@ function addComposition(event) {
     const operator = document.getElementById("selection-composition-op").value;
     const value = document.getElementById("selection-composition-values").value
 
-    const clause = `composition ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `composition ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -380,7 +389,9 @@ function addSatelliteSize(event) {
     const operator = document.getElementById("selection-satellite-size-op").value;
     const value = document.getElementById("selection-satellite-size-values").value
 
-    const clause = `satellite_size ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `satellite_size ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -398,7 +409,9 @@ function addWeight(event) {
     const operator = document.getElementById("selection-weight-op").value;
     const value = document.getElementById("selection-weight-values").value
 
-    const clause = `weight ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `weight ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -416,7 +429,9 @@ function addFuelLevel(event) {
     const operator = document.getElementById("selection-fuel-level-op").value;
     const value = document.getElementById("selection-fuel-level-values").value
 
-    const clause = `fuelLevel ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `fuelLevel ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -434,7 +449,9 @@ function addOperationalStatus(event) {
     const operator = document.getElementById("selection-operational-status-op").value;
     const value = document.getElementById("selection-operational-status-values").value
 
-    const clause = `operationalStatus ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `operationalStatus ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -452,7 +469,9 @@ function addPurpose(event) {
     const operator = document.getElementById("selection-purpose-op").value;
     const value = document.getElementById("selection-purpose-values").value
 
-    const clause = `purpose ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `purpose ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -470,7 +489,9 @@ function addCost(event) {
     const operator = document.getElementById("selection-cost-op").value;
     const value = document.getElementById("selection-cost-values").value
 
-    const clause = `cost ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `cost ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -488,7 +509,9 @@ function addRocketID(event) {
     const operator = document.getElementById("selection-rocket-id-op").value;
     const value = document.getElementById("selection-rocket-id-values").value
 
-    const clause = `rocketID ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `rocketID ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -506,7 +529,9 @@ function addOrganizationName(event) {
     const operator = document.getElementById("selection-org-name-op").value;
     const value = document.getElementById("selection-org-name-values").value
 
-    const clause = `organizationName ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `organizationName ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -524,7 +549,9 @@ function addOrbitalSpaceID(event) {
     const operator = document.getElementById("selection-orbital-space-id-op").value;
     const value = document.getElementById("selection-orbital-space-id-values").value
 
-    const clause = `orbitalSpaceID ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `orbitalSpaceID ${operator} :${bindKey}`;
 
     if (text == null) {
         predicate.textContent = clause;
@@ -548,7 +575,8 @@ async function selectFromActiveSatellite(event) {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            predicate: predicate
+            predicate: predicate,
+            binds: selectionBinds
         })
     });
 
