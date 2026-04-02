@@ -881,10 +881,56 @@ async function aggregateDebrisFieldRadius(event) {
     const messageElement = document.getElementById('debrisFieldAggreationResult');
 
     if (data.success) {
-        messageElement.textContent = `The ${type.toLowerCase()} radius is ${data.data}`;
+        messageElement.textContent = `The ${type.toLowerCase()} radius by date:`;
+        displayDebrisFieldAggretaion(data.data, type);
     } else {
         messageElement.textContent = `Could not find the ${type.toLowerCase()} radius`;
     }
+}
+
+function displayDebrisFieldAggretaion(data, type) {
+    const tableDiv = document.getElementById('debrisFieldAggreationTable');
+
+    if (tableDiv) {
+        tableDiv.innerHTML = '';
+    }
+    
+    const table = document.createElement('table');
+    table.setAttribute('border', 1);
+    const tHead = document.createElement('thead');
+
+    const headers = [
+        'Discovery Date',
+        `${type} Radius`
+    ];
+
+    const tr = document.createElement('tr');
+
+    for (const header of headers) {
+        const th = document.createElement('th');
+        th.textContent = header;
+        tr.appendChild(th);
+    }
+
+    tHead.appendChild(tr);
+    table.appendChild(tHead);
+
+    const tableContent = data;
+
+    console.log(data);
+
+    const tbody = document.createElement('tbody');
+
+    tableContent.forEach(user => {
+        const row = tbody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+
+    table.appendChild(tbody);
+    tableDiv.appendChild(table);
 }
 
 async function findLargeOrbitalSpaces(event) {
