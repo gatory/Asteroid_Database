@@ -315,7 +315,7 @@ async function insertMaintenanceRecordTable(technicianName, repairType, repairDa
 
         // Unregistered Active Satellite ID Error
         if (err.errorNum === 2291) {
-            return { success: false, message: "The Active Satellite ID you've entered has not registered. Please try again!"};
+            return { success: false, message: "The Active Satellite ID you've entered has not been registered. Please try again!"};
         }
 
         // Date Formatting Errors
@@ -343,23 +343,6 @@ async function insertMaintenanceRecordTable(technicianName, repairType, repairDa
     });
 }
 
-// added initial check for attribute name since we can only bind literal data value and not column names,
-// so we have to construct the query string with the attribute name directly
-async function updateRocket(rocketID, attributeName, newValue) {
-    const allowedAttributes = ['weight', 'name', 'launchDate', 'launchPadLocation'];
-    if (!allowedAttributes.includes(attributeName)) return false;
-
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-           `UPDATE Rocket SET ${attributeName}=:newValue where ID=:rocketID`, [newValue, rocketID], { autoCommit: true }
-        );
-
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
-    })
-}
-
 // for this one, instead of positional binds, we use name bindings which require the value being
 // passed in to be an object type
 async function updateRocketRow(rocketID, attributes) {
@@ -376,7 +359,7 @@ async function updateRocketRow(rocketID, attributes) {
     }
 
     // If no valid attributes were provided to update, we can exit early.
-    if (attrs.length === 0) return false;
+    if (attrs.length === 0) return {success: false, message: "No Rocket ID provided. Please try again!"};
 
     update += attrs.join(", ");
     update += ` where ID=:rocketID`
@@ -388,9 +371,38 @@ async function updateRocketRow(rocketID, attributes) {
             update, values, { autoCommit: true } // 'values' is now an object, matching the named binds
            );
 
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
+           if (rocketID === "") {
+            return { success: false, message: `No Rocket ID provided. Please try again!`};
+           }
+
+           if (result.rowsAffected === 0) {
+            return { success: false, message: `Rocket ID ${rocketID} not found. Please try again!`};
+           }
+
+        return { success: true };
+    }).catch((err) => {
+        // Unregistered Active Satellite ID Error
+        if (err.errorNum === 2291) {
+            return { success: false, message: "The Name and/or Launch Pad Location you've entered has not been registered. Please try again!"};
+        }
+
+        // Date Formatting Errors
+        if (err.errorNum === 1861 || err.errorNum === 1843 || err.errorNum === 1847 || err.errorNum === 1830 || err.errorNum === 1839) {
+            return { success: false, message: "The date you've entered is not properly formatted (YYY-MM-DD). Please try again!"};
+        }
+
+        // Character Limit Error
+        if (err.errorNum === 12899) {
+            return { success: false, message: "One of the fields inputs have exceeded the character limit. Please try again!"};
+        }
+
+        // Invalid Number Error
+        if (err.errorNum === 1722) {
+            return { success: false, message: "Invalid ID input. ID must be a number. Please try again!"};
+        }
+
+        // General Error
+        return { success: false, message: "An unexpected error has occurred."};
     })
 }
 
@@ -562,8 +574,6 @@ module.exports = {
     insertMaintenanceRecordTable,
 
     insertLaunchPadTable, 
-
-    updateRocket,
 
     updateRocketRow,
 

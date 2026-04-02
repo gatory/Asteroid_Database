@@ -155,20 +155,6 @@ router.post("/insert-maintenance-record-table", async (req, res) => {
     }
 });
 
-router.post("/update-rocket-table", async (req, res) => {
-    const { id, attributeName, newValue } = req.body
-    const updateResult = await appService.updateRocket(id, attributeName, newValue);
-    
-
-    if (updateResult) {
-        res.status(200).json({ success: true});
-        return;
-    } else {
-        res.status(500).json({ success: false })
-        return;
-    }
-});
-
 router.post("/update-rocket-table-row", async (req, res) => {
     const {rocketID, name, weight, launchDate, launchPadLocation } = req.body
    
@@ -182,11 +168,11 @@ router.post("/update-rocket-table-row", async (req, res) => {
          }
     );
     
-    if (updateResult) {
-        res.status(200).json({ success: true });
+    if (updateResult.success) {
+        res.status(200).json({ success: true, message: "Rocket updated successfully!"});
         return;
     } else {
-        res.status(500).json({ success: false })
+        res.status(500).json({ success: false, message: updateResult.message })
         return;
     }
 });

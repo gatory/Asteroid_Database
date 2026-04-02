@@ -181,52 +181,23 @@ async function fetchAndDisplayRocketTable() {
             const cell = row.insertCell(index);
             cell.textContent = field;
 
-            if(index == 0) {
-                rocketID = field
-            } else if (index >= 0) {
-                cell.contentEditable = true;
-                const oldvalue = field;
-                 setChangeListener(cell, async function(event) {
-                    await updateRocket(event, rocketID, attributes[index], cell, oldvalue);
-                });
-            }
+            // if(index == 0) {
+            //     rocketID = field
+            // } 
+            
+            // else if (index >= 0) {
+            //     cell.contentEditable = true;
+            //     const oldvalue = field;
+            //      setChangeListener(cell, async function(event) {
+            //         await updateRocket(event, rocketID, attributes[index], cell, oldvalue);
+            //     });
+            // }
         });
     });
 }
 
 function setChangeListener (cell, listener) {
     cell.addEventListener("blur", listener);
-}
-
-async function updateRocket(event, id, attributeName, cell, oldvalue) {
-    event.preventDefault();
-
-    if (cell.textContent === oldvalue) {
-        return;
-    }
-   
-    const response = await fetch('/update-rocket-table', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            id: id,
-            attributeName: attributeName,
-            newValue: cell.textContent,
-        })
-    });
-
-    const data = await response.json();
-    const messageElement = document.getElementById('updateRocketResultMsg');
-
-    if (data.success) {
-        messageElement.textContent = `${attributeName} updated successfully!`;
-        fetchTableData();
-    } else {
-        messageElement.textContent = `Error updating ${attributeName}!`;
-        cell.textContent = oldvalue;
-    }
 }
 
 async function updateRocketRow(event) {
@@ -256,10 +227,12 @@ async function updateRocketRow(event) {
     const messageElement = document.getElementById('updateRocketResultMsg');
 
     if (data.success) {
-        messageElement.textContent = `Rocket ${rocketID} updated successfully!`;
+        messageElement.textContent = data.message;
+        messageElement.style.color = "green";
         fetchTableData();
     } else {
-        messageElement.textContent = `Error updating Rocket ${rocketID}!`;
+        messageElement.textContent = data.message;
+        messageElement.style.color = "red";
     }
 }
 
@@ -1163,7 +1136,6 @@ window.onload = function() {
     document.getElementById("resetButton").addEventListener("click", resetDemotables);
 
     document.getElementById("insertMaintenanceRecordTable").addEventListener("submit", insertMaintenanceRecordTable);
-    // document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 
     document.getElementById("updateRocketTable").addEventListener("submit", updateRocketRow);
 
