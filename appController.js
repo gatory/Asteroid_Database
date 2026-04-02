@@ -273,11 +273,11 @@ router.post("/join-rockets-by-agency", async (req, res) => {
 
     const joinResult = await appService.joinRocketsByAgency(agency);
 
-    if (joinResult) {
-        res.status(200).json({success: true, data: joinResult });
+    if (joinResult.success) {
+        res.status(200).json({ success: true, data: joinResult.data, message: joinResult.message });
         return;
     } else {
-        res.status(500).json({success: false});
+        res.status(500).json({ success: false, message: joinResult.message });
         return;
     }
 });

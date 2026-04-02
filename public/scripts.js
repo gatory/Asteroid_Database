@@ -1066,16 +1066,16 @@ async function fetchRocketsByAgency(event) {
         body: JSON.stringify({ agency: agency })
     });
 
-    const data = await response.json();
+    const joinResult = await response.json();
     const messageElement = document.getElementById('joinRocketLaunchPadMsg');
 
-    if (data.success) {
-        messageElement.textContent = `All rockets launched by ${agency}:`;
+    if (joinResult.success) {
+        messageElement.textContent = joinResult.message;
         messageElement.style.color = "green";
-        displayRocketsByAgency(data.data, agency);
+        displayRocketsByAgency(joinResult.data, agency);
     } else {
-        messageElement.textContent = `Error: Could not find rockets for agency ${agency}.`;
-        messageElement.textContent = "red";
+        messageElement.textContent = joinResult.message;
+        messageElement.style.color = "red";
         tableDiv.innerHTML = '';
     }
 }

@@ -417,6 +417,10 @@ async function deleteDebris(debrisID) {
         const result = await connection.execute(
            `DELETE FROM Debris WHERE ID=:debrisID`, [debrisID], { autoCommit: true }
         );
+
+        if (debrisID === '') {
+            return { success: false, message: "Missing field input. Please try again!"};
+        }
         
         if (result.rowsAffected === 0) {
             return { success: false, message: "The Debris ID you've entered has not been registered. Please try again!"};
@@ -580,12 +584,26 @@ async function joinRocketsByAgency(agency) {
             WHERE r.launchPadLocation = l.location
             AND l.agency = :agency
             `,
-            [agency]
+            [agency.trim()]
         );
 
-        return result.rows;
-    }).catch(() => {
-        return false;
+        if (agency === '') {
+            return { success: false, message: "Missing field input. Please try again!"};
+        }
+
+        if (result.rows.length === 0) {
+            return { success: false, message: "The Agency you've entered has not been registered. Please try again!"};
+        }
+
+        return { success: true, data: result.rows, message: `All rockets launched by ${agency}:` };
+    }).catch((err) => {
+        // Character Limit Error
+        if (err.errorNum === 12899) {
+            return { success: false, message: "The input field have exceeded the character limit. Please try again!"};
+        }
+
+        // General Error
+        return { success: false, message: "An unexpected error has occurred."};
     })
 }
 
