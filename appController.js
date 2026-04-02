@@ -181,9 +181,9 @@ router.post("/update-rocket-table-row", async (req, res) => {
 
 
 router.post("/select-from-active-satellite-table", async (req, res) => {
-    const { predicate } = req.body
+    const { predicate, binds } = req.body
 
-    const selectionResult = await appService.selectFromActiveSatellite(predicate);
+    const selectionResult = await appService.selectFromActiveSatellite(predicate, binds);
 
     if (selectionResult) {
         res.status(200).json({ success: true, data: selectionResult });
