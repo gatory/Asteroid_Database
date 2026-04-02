@@ -415,10 +415,15 @@ async function getWellMonitoredDebris() {
     });
 }
 
+// added initial check for attribute name since we can only bind literal data value and not column names,
+// so we have to construct the query string with the attribute name directly
 async function aggregateDebrisField(type) {
+    const allowedTypes = ['MIN', 'MAX', 'AVG', 'SUM', 'COUNT'];
+    if (!allowedTypes.includes(type.toUpperCase())) return false;
+
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `SELECT ${type} (radius) FROM DebrisField`
+            `SELECT ${type.toUpperCase()}(radius) FROM DebrisField`
         );
 
         return result.rows;
