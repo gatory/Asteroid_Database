@@ -55,7 +55,7 @@
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <section id="featureActiveSatellite">
         <h2>Currently Active Satellite</h2>
-        <table id="activeSatelliteTable"">
+        <table id="activeSatelliteTable">
             <thead>
                 <tr>
                     <!--Table head, need to be adjusted accordingly to align with your own.-->
@@ -290,23 +290,6 @@
             <tbody>
             </tbody>
         </table>
-
-        <!-- (Insert) -->
-        <h2> Insert Values into Launch Pad Table </h2>
-
-        <form id="insertLaunchPadTable">
-            <label for="launchPadLocationInput">Location:</label>
-            <input type="text" id="insertLaunchPadLocation" name="launchPadLocationInput" placeholder="Enter Location" required> <br><br>
-            <label for="launchPadAgencyInput">Agency:</label>
-            <input type="text" id="insertLaunchPadAgency" name="launchPadAgencyInput" placeholder="Enter Agency" required> <br><br>
-            <label for="launchPadNameInput">Name:</label>
-            <input type="text" id="insertLaunchPadName" name="launchPadNameInput" placeholder="Enter Name" required> <br><br>
-            <label for="launchPadConstructionDateInput">Construction Date:</label>
-            <input type="text" id="insertLaunchPadDate" name="launchPadConstructionDateInput" placeholder="Enter Construction Date (YYY-MM-DD)" required> <br><br>
-            <button type="submit">Insert</button> <br>
-        </form>
-
-        <div id="insertLaunchPadTableMsg"></div>
     </section>
 
     <section id="featureRocketLaunchPad">
@@ -350,6 +333,8 @@
             <tbody>
             </tbody>
         </table>
+
+        <br>
 
         <!-- (Update) -->
         <h2>Update a row in the Rocket Table</h2>
@@ -408,6 +393,8 @@
             </tbody>
         </table>
 
+        <br>
+
         <!-- (Delete) -->
         <h2> Delete Debris by ID from Debris Table </h2>
 
@@ -420,7 +407,7 @@
         <div id="deleteDebrisResultMsg"></div>
     </section>
 
-    <section id="featureMaintenanceRecord">
+    <section id="featureInsertMaintainenceRecord">
         <!-- Show 'MaintenanceRecord'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
         <h2>Maintenance Record</h2>
@@ -439,6 +426,31 @@
             </tbody>
         </table>
 
+        <br>
+
+        <!-- (Insert) -->
+        <h2> Register Maintenance Record </h2>
+
+        <form id="insertMaintenanceRecordTable">
+            <label for="maintenanceRecordTechnicianNameInput">Technician Name:</label>
+            <input type="text" id="insertMaintenanceRecordTechnicianName" name="maintenanceRecordTechnicianNameInput" placeholder="Enter Technician Name"> <br><br>
+            <label for="maintenanceRecordRepairTypeInput">Repair Type:</label>
+            <input type="text" id="insertMaintenanceRecordRepairType" name="maintenanceRecordRepairTypeInput" placeholder="Enter Repair Type"> <br><br>
+            <label for="maintenanceRecordRepairDateInput">Repair Date:</label>
+            <input type="text" id="insertMaintenanceRecordRepairDate" name="maintenanceRecordRepairDateInput" placeholder="Enter Repair Date (YYY-MM-DD)"> <br><br>
+            <label for="maintenanceRecordActiveSatelliteIDInput">Active Satellite ID:</label>
+            <input type="text" id="insertMaintenanceRecordActiveSatelliteID" name="maintenanceRecordActiveSatelliteIDInput" placeholder="Enter Active Satellite ID"> <br><br>
+            <label for="maintenanceRecordNumberInput">Record Number:</label>
+            <input type="text" id="insertMaintenanceRecordNumber" name="maintenanceRecordNumberInput" placeholder="Enter Record Number"> <br><br>
+            <button type="submit">Insert</button> <br>
+        </form>
+
+        <br>
+
+        <div id="insertMaintenanceRecordTableMsg"></div>
+    </section>
+
+    <section id="featureMaintenanceRecord">
         <!-- (Projection) -->
         <h2> Projection on Maintenance Record Table </h2>
 
@@ -489,23 +501,6 @@
         <div id="largeOrbitalSpacesResultMsg"></div>
     </section>
 
-    <section id="featureDebrisField">
-        <!-- Show 'DebrisFieldRelativeSize'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Debris Field Relative Size</h2>
-        <table id="debrisFieldRelativeSizeTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Radius</th>
-                    <th>Density</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-    </section>
-
     <section id="featureScientists">
         <!-- Show 'Scientist'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
@@ -554,8 +549,66 @@
         <div id="wellMonitoredDebrisResultMsg"></div>
         <div id="showAllWellMonitoredTable"></div>
     </section>
+
+    <section id="featureDebrisField">
+        <!-- Show 'DebrisField'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Debris Field</h2>
+        <table id="debrisFieldTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Name</th>
+                    <th>Radius</th>
+                    <th>Discovery Date</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+      
+        <br><br>
+
+        <form id="aggregate-debris-field">
+            <label>Choose an option to aggreate by</label>
+            
+            <br>
+
+            <select id="aggregation-selection">
+                <option value="MIN">Min</option>
+                <option value="MAX">Max</option>
+                <option value="AVG">Average</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Aggreate Debris Field Radius</button>
+        </form>
+      
+        <br>
+
+        <div id="debrisFieldAggreationResult"></div>
+        <div id="debrisFieldAggreationTable"></div>
+    </section>
     
     <section id="featureExtra">
+        <!-- Show 'DebrisFieldRelativeSize'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Debris Field Relative Size</h2>
+        <table id="debrisFieldRelativeSizeTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Radius</th>
+                    <th>Density</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <br>
+
         <!-- Show 'OrganizationFunding'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
         <h2>Organization Funding</h2>
@@ -570,6 +623,8 @@
             <tbody>
             </tbody>
         </table>
+
+        <br>
 
         <!-- Show 'Organization'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
@@ -587,41 +642,8 @@
             </tbody>
         </table>
 
-        <!-- Show 'DebrisField'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Debris Field</h2>
-        <table id="debrisFieldTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Name</th>
-                    <th>Radius</th>
-                    <th>Discovery Date</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-
-        <form id="aggregate-debris-field">
-            <label>Choose an option to aggreate by</label>
-            
-            <br>
-
-            <select id="aggregation-selection">
-                <option value="MIN">Min</option>
-                <option value="MAX">Max</option>
-                <option value="AVG">Average</option>
-            </select>
-
-            <br><br>
-
-            <button type="submit">Aggreate Debris Field Radius</button>
-        </form>
-
-        <div id="debrisFieldAggreationResult"></div>
-        <div id="debrisFieldAggreationTable"></div>
-
+        <br>
+      
         <!-- Show 'GroundSensors'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
         <h2>Ground Sensors</h2>
@@ -639,6 +661,8 @@
             </tbody>
         </table>
 
+        <br>
+
         <!-- Show 'RocketTeam'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
         <h2>Rocket Team</h2>
@@ -654,6 +678,8 @@
             </tbody>
         </table>
 
+        <br>
+
         <!-- Show 'Analyze'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
         <h2>Analyze</h2>
@@ -668,6 +694,8 @@
             <tbody>
             </tbody>
         </table>
+
+        <br>
 
         <!-- Show 'MonitorActiveSatellite'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->

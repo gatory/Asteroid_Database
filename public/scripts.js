@@ -86,6 +86,43 @@ async function resetDemotables(event) {
     }
 }
 
+// Inserts new Maintenance into the maintenanceRecordTable.
+async function insertMaintenanceRecordTable(event) {
+    event.preventDefault();
+
+    const technicianNameValue = document.getElementById('insertMaintenanceRecordTechnicianName').value;
+    const repairTypeValue = document.getElementById('insertMaintenanceRecordRepairType').value;
+    const repairDateValue = document.getElementById('insertMaintenanceRecordRepairDate').value;
+    const activeSatelliteIDValue = document.getElementById('insertMaintenanceRecordActiveSatelliteID').value;
+    const recordNumberValue = document.getElementById('insertMaintenanceRecordNumber').value;
+
+    const response = await fetch('/insert-maintenance-record-table', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            technicianName: technicianNameValue,
+            repairType: repairTypeValue,
+            repairDate: repairDateValue,
+            activeSatelliteID: activeSatelliteIDValue,
+            recordNumber: recordNumberValue
+        })
+    });
+
+    const responseData = await response.json();
+    const messageElement = document.getElementById('insertMaintenanceRecordTableMsg');
+
+    if (responseData.success) {
+        messageElement.textContent = responseData.message;
+        messageElement.style.color = "green";
+        fetchTableData();
+    } else {
+        messageElement.textContent = responseData.message;
+        messageElement.style.color = "red";
+    }
+}
+
 // Inserts new LaunchPad into the LaunchPadTable.
 async function insertLaunchPadTable(event) {
     event.preventDefault();
@@ -1124,7 +1161,9 @@ window.onload = function() {
     checkDbConnection();
     fetchTableData();
     document.getElementById("resetButton").addEventListener("click", resetDemotables);
-    document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
+
+    document.getElementById("insertMaintenanceRecordTable").addEventListener("submit", insertMaintenanceRecordTable);
+    // document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 
     document.getElementById("updateRocketTable").addEventListener("submit", updateRocketRow);
 

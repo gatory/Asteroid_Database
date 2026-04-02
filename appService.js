@@ -297,6 +297,52 @@ async function insertLaunchPadTable(location, agency, name, date) {
     });
 }
 
+// Has already used bindings initially to prevent SQL injections
+async function insertMaintenanceRecordTable(technicianName, repairType, repairDate, activeSatelliteID, recordNumber) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `INSERT INTO MaintenanceRecord (technicianName, repairType, repairDate, activeSatelliteID, recordNumber) VALUES (:technicianName, :repairType, TO_DATE(:repairDate, 'YYYY-MM-DD'), :activeSatelliteID, :recordNumber)`,
+            [technicianName, repairType, repairDate, activeSatelliteID, recordNumber],
+            { autoCommit: true }
+        );
+
+        return { success: true };
+    }).catch((err) => {
+        // Duplicate Primary Key Error
+        if (err.errorNum === 1) {
+            return { success: false, message: "Each Satellite Maintenance Record must have a unique record number. Please try again!"};
+        }
+
+        // Unregistered Active Satellite ID Error
+        if (err.errorNum === 2291) {
+            return { success: false, message: "The Active Satellite ID you've entered has not registered. Please try again!"};
+        }
+
+        // Date Formatting Errors
+        if (err.errorNum === 1861 || err.errorNum === 1843 || err.errorNum === 1847 || err.errorNum === 1830 || err.errorNum === 1839) {
+            return { success: false, message: "The date you've entered is not properly formatted (YYY-MM-DD). Please try again!"};
+        }
+
+        // Character Limit Error
+        if (err.errorNum === 12899) {
+            return { success: false, message: "One of the fields inputs have exceeded the character limit. Please try again!"};
+        }
+
+        // Invalid Number Error
+        if (err.errorNum === 1722) {
+            return { success: false, message: "Invalid number input. Please try again!"};
+        }
+
+        // Null Input Error
+        if (err.errorNum === 1400) {
+            return { success: false, message: "Missing field input. Please try again!"};
+        }
+
+        // General Error
+        return { success: false, message: "An unexpected error has occurred."};
+    });
+}
+
 // added initial check for attribute name since we can only bind literal data value and not column names,
 // so we have to construct the query string with the attribute name directly
 async function updateRocket(rocketID, attributeName, newValue) {
@@ -512,6 +558,8 @@ module.exports = {
     fetchAnalyzeFromDb,
     fetchMonitorActiveSatelliteFromDb,
     fetchMonitorDebrisFromDb,
+
+    insertMaintenanceRecordTable,
 
     insertLaunchPadTable, 
 
