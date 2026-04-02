@@ -54,688 +54,725 @@
     <!-- Show 'ActiveSatellite'. 
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <section id="featureActiveSatellite">
-        <h2>Currently Active Satellite</h2>
-        <table id="activeSatelliteTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>ID</th>
-                    <th>Composition</th>
-                    <th>Satellite Size</th>
-                    <th>Weight</th>
-                    <th>Fuel Level</th>
-                    <th>Operational Status</th>
-                    <th>Purpose</th>
-                    <th>Cost</th>
-                    <th>Rocket ID</th>
-                    <th>Organization Name</th>
-                    <th>Orbital Space ID</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <details open>
+            <summary><h2>Currently Active Satellite</h2></summary>
+            <table id="activeSatelliteTable">
+                <thead>
+                    <tr>
+                        <!--Table head, need to be adjusted accordingly to align with your own.-->
+                        <th>ID</th>
+                        <th>Composition</th>
+                        <th>Satellite Size</th>
+                        <th>Weight</th>
+                        <th>Fuel Level</th>
+                        <th>Operational Status</th>
+                        <th>Purpose</th>
+                        <th>Cost</th>
+                        <th>Rocket ID</th>
+                        <th>Organization Name</th>
+                        <th>Orbital Space ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
 
-        <!-- (Selection) -->
-        <form id="selectFromActiveSatellite">
-            <div class="selection items">
-                <p class="select-clause">Selecting rows satisfying: </p><p id="selection-predicate"></p>
-                <div class="selection-div">
-                    <label for="id-op">ID:</label>
-                    <select id="selection-id-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                        <option value="<">Less Then</option>
-                        <option value=">">Greater Than</option>
-                        <option value="<=">Less Than or Equal</option>
-                        <option value=">=">Greater Than or Equal</option>
-                    </select>
+            <!-- (Selection) -->
+            <form id="selectFromActiveSatellite">
+                <div class="selection items">
+                    <p class="select-clause">Selecting rows satisfying: </p><p id="selection-predicate"></p>
+                    <div class="selection-div">
+                        <label for="id-op">ID:</label>
+                        <select id="selection-id-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                            <option value="<">Less Then</option>
+                            <option value=">">Greater Than</option>
+                            <option value="<=">Less Than or Equal</option>
+                            <option value=">=">Greater Than or Equal</option>
+                        </select>
 
-                    <select id="selection-id-values"></select>
+                        <select id="selection-id-values"></select>
 
-                    <button id="add-id-to-predicate">Add to clause</button>
+                        <button id="add-id-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="composition-op">Composition:</label>
+                        <select id="selection-composition-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                        </select>
+
+                        <select id="selection-composition-values"></select>
+
+                        <button id="add-composition-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="satellite-size-op">Satellite Size:</label>
+                        <select id="selection-satellite-size-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                            <option value="<">Less Then</option>
+                            <option value=">">Greater Than</option>
+                            <option value="<=">Less Than or Equal</option>
+                            <option value=">=">Greater Than or Equal</option>
+                        </select>
+
+                        <select id="selection-satellite-size-values"></select>
+
+                        <button id="add-satellite-size-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="weight-op">Weight:</label>
+                        <select id="selection-weight-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                            <option value="<">Less Then</option>
+                            <option value=">">Greater Than</option>
+                            <option value="<=">Less Than or Equal</option>
+                            <option value=">=">Greater Than or Equal</option>
+                        </select>
+
+                        <select id="selection-weight-values"></select>
+
+                        <button id="add-weight-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="fuel-level-op">Fuel Level:</label>
+                        <select id="selection-fuel-level-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                            <option value="<">Less Then</option>
+                            <option value=">">Greater Than</option>
+                            <option value="<=">Less Than or Equal</option>
+                            <option value=">=">Greater Than or Equal</option>
+                        </select>
+
+                        <select id="selection-fuel-level-values"></select>
+
+                        <button id="add-fuel-level-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="operational-status-op">Operational Status:</label>
+                        <select id="selection-operational-status-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                        </select>
+
+                        <select id="selection-operational-status-values"></select>
+
+                        <button id="add-operational-status-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="purpose-op">Purpose:</label>
+                        <select id="selection-purpose-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                        </select>
+
+                        <select id="selection-purpose-values"></select>
+
+                        <button id="add-purpose-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="cost-op">Cost:</label>
+                        <select id="selection-cost-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                            <option value="<">Less Then</option>
+                            <option value=">">Greater Than</option>
+                            <option value="<=">Less Than or Equal</option>
+                            <option value=">=">Greater Than or Equal</option>
+                        </select>
+
+                        <select id="selection-cost-values"></select>
+
+                        <button id="add-cost-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="rocket-id-op">Rocket ID:</label>
+                        <select id="selection-rocket-id-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                            <option value="<">Less Then</option>
+                            <option value=">">Greater Than</option>
+                            <option value="<=">Less Than or Equal</option>
+                            <option value=">=">Greater Than or Equal</option>
+                        </select>
+
+                        <select id="selection-rocket-id-values"></select>
+
+                        <button id="add-rocket-id-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="org-name-op">Organization Name:</label>
+                        <select id="selection-org-name-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                        </select>
+
+                        <select id="selection-org-name-values"></select>
+
+                        <button id="add-org-name-to-predicate">Add to clause</button>
+                    </div>
+
+                    <br>
+
+                    <div class="selection-div">
+                        <label for="orbital-space-id-op">Orbital Space ID:</label>
+                        <select id="selection-orbital-space-id-op">
+                            <option value="=">Equals</option>
+                            <option value="<>">Not Equals</option>
+                            <option value="<">Less Then</option>
+                            <option value=">">Greater Than</option>
+                            <option value="<=">Less Than or Equal</option>
+                            <option value=">=">Greater Than or Equal</option>
+                        </select>
+
+                        <select id="selection-orbital-space-id-values"></select>
+
+                        <button id="add-orbital-space-id-to-predicate">Add to clause</button>
+                    </div>
                 </div>
 
-                <br>
-
-                <div class="selection-div">
-                    <label for="composition-op">Composition:</label>
-                    <select id="selection-composition-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                    </select>
-
-                    <select id="selection-composition-values"></select>
-
-                    <button id="add-composition-to-predicate">Add to clause</button>
+                <div>
+                    <button id="or-button">Add OR</button>
+                    <button id="and-button">Add AND</button>
+                    <button id="clear-clause">Clear</button>
+                    <button type="submit">Search</button>
                 </div>
+            </form>
 
-                <br>
+            <br>
 
-                <div class="selection-div">
-                    <label for="satellite-size-op">Satellite Size:</label>
-                    <select id="selection-satellite-size-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                        <option value="<">Less Then</option>
-                        <option value=">">Greater Than</option>
-                        <option value="<=">Less Than or Equal</option>
-                        <option value=">=">Greater Than or Equal</option>
-                    </select>
-
-                    <select id="selection-satellite-size-values"></select>
-
-                    <button id="add-satellite-size-to-predicate">Add to clause</button>
-                </div>
-
-                <br>
-
-                <div class="selection-div">
-                    <label for="weight-op">Weight:</label>
-                    <select id="selection-weight-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                        <option value="<">Less Then</option>
-                        <option value=">">Greater Than</option>
-                        <option value="<=">Less Than or Equal</option>
-                        <option value=">=">Greater Than or Equal</option>
-                    </select>
-
-                    <select id="selection-weight-values"></select>
-
-                    <button id="add-weight-to-predicate">Add to clause</button>
-                </div>
-
-                <br>
-
-                <div class="selection-div">
-                    <label for="fuel-level-op">Fuel Level:</label>
-                    <select id="selection-fuel-level-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                        <option value="<">Less Then</option>
-                        <option value=">">Greater Than</option>
-                        <option value="<=">Less Than or Equal</option>
-                        <option value=">=">Greater Than or Equal</option>
-                    </select>
-
-                    <select id="selection-fuel-level-values"></select>
-
-                    <button id="add-fuel-level-to-predicate">Add to clause</button>
-                </div>
-
-                <br>
-
-                <div class="selection-div">
-                    <label for="operational-status-op">Operational Status:</label>
-                    <select id="selection-operational-status-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                    </select>
-
-                    <select id="selection-operational-status-values"></select>
-
-                    <button id="add-operational-status-to-predicate">Add to clause</button>
-                </div>
-
-                <br>
-
-                <div class="selection-div">
-                    <label for="purpose-op">Purpose:</label>
-                    <select id="selection-purpose-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                    </select>
-
-                    <select id="selection-purpose-values"></select>
-
-                    <button id="add-purpose-to-predicate">Add to clause</button>
-                </div>
-
-                <br>
-
-                <div class="selection-div">
-                    <label for="cost-op">Cost:</label>
-                    <select id="selection-cost-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                        <option value="<">Less Then</option>
-                        <option value=">">Greater Than</option>
-                        <option value="<=">Less Than or Equal</option>
-                        <option value=">=">Greater Than or Equal</option>
-                    </select>
-
-                    <select id="selection-cost-values"></select>
-
-                    <button id="add-cost-to-predicate">Add to clause</button>
-                </div>
-
-                <br>
-
-                <div class="selection-div">
-                    <label for="rocket-id-op">Rocket ID:</label>
-                    <select id="selection-rocket-id-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                        <option value="<">Less Then</option>
-                        <option value=">">Greater Than</option>
-                        <option value="<=">Less Than or Equal</option>
-                        <option value=">=">Greater Than or Equal</option>
-                    </select>
-
-                    <select id="selection-rocket-id-values"></select>
-
-                    <button id="add-rocket-id-to-predicate">Add to clause</button>
-                </div>
-
-                <br>
-
-                <div class="selection-div">
-                    <label for="org-name-op">Organization Name:</label>
-                    <select id="selection-org-name-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                    </select>
-
-                    <select id="selection-org-name-values"></select>
-
-                    <button id="add-org-name-to-predicate">Add to clause</button>
-                </div>
-
-                <br>
-
-                <div class="selection-div">
-                    <label for="orbital-space-id-op">Orbital Space ID:</label>
-                    <select id="selection-orbital-space-id-op">
-                        <option value="=">Equals</option>
-                        <option value="<>">Not Equals</option>
-                        <option value="<">Less Then</option>
-                        <option value=">">Greater Than</option>
-                        <option value="<=">Less Than or Equal</option>
-                        <option value=">=">Greater Than or Equal</option>
-                    </select>
-
-                    <select id="selection-orbital-space-id-values"></select>
-
-                    <button id="add-orbital-space-id-to-predicate">Add to clause</button>
-                </div>
-            </div>
-
-            <div>
-                <button id="or-button">Add OR</button>
-                <button id="and-button">Add AND</button>
-                <button id="clear-clause">Clear</button>
-                <button type="submit">Search</button>
-            </div>
-        </form>
-
-        <br>
-
-        <div id="selectionResult"></div>
+            <div id="selectionResult"></div>
+        </details>
     </section>
     
     <section id="featureLaunchPad">
-        <!-- Show 'LaunchPad'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Launch Pad</h2>
-        <table id="launchPadTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Location</th>
-                    <th>Agency</th>
-                    <th>Name</th>
-                    <th>Construction Date</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <details>
+            <summary><h2>Launch Pad</h2></summary>
+            <!-- Show 'LaunchPad'. 
+            Data will be fetched and inserted here dynamically using JavaScript. -->
+            <table id="launchPadTable">
+                <thead>
+                    <tr>
+                        <!--Table head, need to be adjusted accordingly to align with your own.-->
+                        <th>Location</th>
+                        <th>Agency</th>
+                        <th>Name</th>
+                        <th>Construction Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </details>
     </section>
 
     <section id="featureRocketLaunchPad">
-        <!-- (Join) -->
-        <h2>Search Rocket by Agency</h2>
+        <details>
+            <summary><h2>Search Rocket by Agency</h2></summary>
+            <!-- (Join) -->
+            <form id="joinRocketLaunchPadTable">
+                <label for="rocketLaunchPadAgencyInput">Agency:</label>
+                <input type="text" id="joinRocketLaunchPadAgency" name="rocketLaunchPadAgencyInput" placeholder="Enter Agency">
+                
+                <br><br>
+                
+                <button type="submit">Search</button>
+            </form>
 
-        <form id="joinRocketLaunchPadTable">
-            <label for="rocketLaunchPadAgencyInput">Agency:</label>
-            <input type="text" id="joinRocketLaunchPadAgency" name="rocketLaunchPadAgencyInput" placeholder="Enter Agency">
+            <br>
+
+            <div id="joinRocketLaunchPadMsg"></div>
+
+            <br>
             
-            <br><br>
-            
-            <button type="submit">Search</button>
-        </form>
-
-        <br>
-
-        <div id="joinRocketLaunchPadMsg"></div>
-
-        <br>
-        
-        <div id="joinResult"></div>
+            <div id="joinResult"></div>
+        </details>
     </section>
 
     <section id="featureRocket">
-        <!-- Show 'Rocket'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Rocket</h2>
-        <table id="rocketTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>ID</th>
-                    <th>Weight</th>
-                    <th>Name</th>
-                    <th>Launch Date</th>
-                    <th>Launch Pad Location</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <details>
+            <summary><h2>Rocket</h2></summary>
+            <!-- Show 'Rocket'. 
+            Data will be fetched and inserted here dynamically using JavaScript. -->
+            <table id="rocketTable">
+                <thead>
+                    <tr>
+                        <!--Table head, need to be adjusted accordingly to align with your own.-->
+                        <th>ID</th>
+                        <th>Weight</th>
+                        <th>Name</th>
+                        <th>Launch Date</th>
+                        <th>Launch Pad Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
 
-        <br>
+            <br>
 
-        <!-- (Update) -->
-        <h2>Update a row in the Rocket Table</h2>
+            <!-- (Update) -->
+            <h3>Update a row in the Rocket Table</h3>
 
-        <form id="updateRocketTable">
-            <label for="rocketIDInput">Rocket ID:</label>
-            <input type="text" id="update-rocketID" name="rocketIDInput" placeholder="Enter Rocket ID"><br><br>
+            <form id="updateRocketTable">
+                <label for="rocketIDInput">Rocket ID:</label>
+                <input type="text" id="update-rocketID" name="rocketIDInput" placeholder="Enter Rocket ID"><br><br>
 
-            <div class="checkboxInput">
-                <input type="checkbox" name="weight" onclick="dynInput(this);"/>
-                <label for="weight">Weight</label>
-            </div>
-            <p id="insertinputsweight"></p>
-            <div class="checkboxInput">
-                <input type="checkbox" name="name" onclick="dynInput(this);"/>
-                <label for="name">Name</label>
-            </div>
-            <p id="insertinputsname"></p>
-            <div class="checkboxInput">
-                <input type="checkbox" name="launchDate" onclick="dynInput(this);"/>
-                <label for="launchDate">Launch Date</label>
-            </div>
-            <p id="insertinputslaunchDate"></p>
-            <div class="checkboxInput">
-                <input type="checkbox" name="launchPadLocation" onclick="dynInput(this);"/>
-                <label for="launchPadLocation">Location</label>
-            </div>
-            
-            <p id="insertinputslaunchPadLocation"></p>
-            <button type="submit">Update</button> <br>
-        </form>
+                <div class="checkboxInput">
+                    <input type="checkbox" name="weight" onclick="dynInput(this);"/>
+                    <label for="weight">Weight</label>
+                </div>
+                <p id="insertinputsweight"></p>
+                <div class="checkboxInput">
+                    <input type="checkbox" name="name" onclick="dynInput(this);"/>
+                    <label for="name">Name</label>
+                </div>
+                <p id="insertinputsname"></p>
+                <div class="checkboxInput">
+                    <input type="checkbox" name="launchDate" onclick="dynInput(this);"/>
+                    <label for="launchDate">Launch Date</label>
+                </div>
+                <p id="insertinputslaunchDate"></p>
+                <div class="checkboxInput">
+                    <input type="checkbox" name="launchPadLocation" onclick="dynInput(this);"/>
+                    <label for="launchPadLocation">Location</label>
+                </div>
+                
+                <p id="insertinputslaunchPadLocation"></p>
+                <button type="submit">Update</button> <br>
+            </form>
 
-        <br>
+            <br>
 
-        <div id="updateRocketResultMsg"></div>
+            <div id="updateRocketResultMsg"></div>
+        </details>
     </section>
 
     <section id="featureDebris">
-        <!-- Show 'Debris'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Debris</h2>
-        <table id="debrisTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>ID</th>
-                    <th>Composition</th>
-                    <th>Debris Size</th>
-                    <th>Weight</th>
-                    <th>Danger Level</th>
-                    <th>Last Seen</th>
-                    <th>Age</th>
-                    <th>Origin</th>
-                    <th>Rocket ID</th>
-                    <th>Debris Field Name</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <details>
+            <summary><h2>Debris</h2></summary>
+            <!-- Show 'Debris'. 
+            Data will be fetched and inserted here dynamically using JavaScript. -->
+            <table id="debrisTable">
+                <thead>
+                    <tr>
+                        <!--Table head, need to be adjusted accordingly to align with your own.-->
+                        <th>ID</th>
+                        <th>Composition</th>
+                        <th>Debris Size</th>
+                        <th>Weight</th>
+                        <th>Danger Level</th>
+                        <th>Last Seen</th>
+                        <th>Age</th>
+                        <th>Origin</th>
+                        <th>Rocket ID</th>
+                        <th>Debris Field Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
 
-        <br>
+            <br>
 
-        <!-- (Delete) -->
-        <h2> Delete Debris by ID from Debris Table </h2>
+            <!-- (Delete) -->
+            <h3> Delete Debris by ID from Debris Table </h3>
 
-        <form id="deleteDebrisForm">
-            <label for="deleteDebrisInput">Debris ID:</label>
-            <input type="text" id="deleteDebrisId" name="deleteDebrisInput" placeholder="Enter Debris ID"><br><br>
-            <button type="submit">Delete</button> <br>
-        </form>
+            <form id="deleteDebrisForm">
+                <label for="deleteDebrisInput">Debris ID:</label>
+                <input type="text" id="deleteDebrisId" name="deleteDebrisInput" placeholder="Enter Debris ID"><br><br>
+                <button type="submit">Delete</button> <br>
+            </form>
 
-        <br>
+            <br>
 
-        <div id="deleteDebrisResultMsg"></div>
+            <div id="deleteDebrisResultMsg"></div>
+        </details>
     </section>
 
     <section id="featureInsertMaintainenceRecord">
-        <!-- Show 'MaintenanceRecord'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Maintenance Record</h2>
-        <table id="maintenanceRecordTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Technician Name</th>
-                    <th>Repair Type</th>
-                    <th>Repair Date</th>
-                    <th>Active Satellite ID</th>
-                    <th>Record Number</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <details>
+            <summary><h2>Maintenance Record Registration</h2></summary>
+            <!-- Show 'MaintenanceRecord'. 
+            Data will be fetched and inserted here dynamically using JavaScript. -->
+            <table id="maintenanceRecordTable">
+                <thead>
+                    <tr>
+                        <!--Table head, need to be adjusted accordingly to align with your own.-->
+                        <th>Technician Name</th>
+                        <th>Repair Type</th>
+                        <th>Repair Date</th>
+                        <th>Active Satellite ID</th>
+                        <th>Record Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
 
-        <br>
+            <br>
 
-        <!-- (Insert) -->
-        <h2> Register Maintenance Record </h2>
+            <!-- (Insert) -->
+            <h3> Register Maintenance Record </h3>
 
-        <form id="insertMaintenanceRecordTable">
-            <label for="maintenanceRecordTechnicianNameInput">Technician Name:</label>
-            <input type="text" id="insertMaintenanceRecordTechnicianName" name="maintenanceRecordTechnicianNameInput" placeholder="Enter Technician Name"> <br><br>
-            <label for="maintenanceRecordRepairTypeInput">Repair Type:</label>
-            <input type="text" id="insertMaintenanceRecordRepairType" name="maintenanceRecordRepairTypeInput" placeholder="Enter Repair Type"> <br><br>
-            <label for="maintenanceRecordRepairDateInput">Repair Date:</label>
-            <input type="text" id="insertMaintenanceRecordRepairDate" name="maintenanceRecordRepairDateInput" placeholder="Enter Repair Date (YYY-MM-DD)"> <br><br>
-            <label for="maintenanceRecordActiveSatelliteIDInput">Active Satellite ID:</label>
-            <input type="text" id="insertMaintenanceRecordActiveSatelliteID" name="maintenanceRecordActiveSatelliteIDInput" placeholder="Enter Active Satellite ID"> <br><br>
-            <label for="maintenanceRecordNumberInput">Record Number:</label>
-            <input type="text" id="insertMaintenanceRecordNumber" name="maintenanceRecordNumberInput" placeholder="Enter Record Number"> <br><br>
-            <button type="submit">Insert</button> <br>
-        </form>
+            <form id="insertMaintenanceRecordTable">
+                <label for="maintenanceRecordTechnicianNameInput">Technician Name:</label>
+                <input type="text" id="insertMaintenanceRecordTechnicianName" name="maintenanceRecordTechnicianNameInput" placeholder="Enter Technician Name"> <br><br>
+                <label for="maintenanceRecordRepairTypeInput">Repair Type:</label>
+                <input type="text" id="insertMaintenanceRecordRepairType" name="maintenanceRecordRepairTypeInput" placeholder="Enter Repair Type"> <br><br>
+                <label for="maintenanceRecordRepairDateInput">Repair Date:</label>
+                <input type="text" id="insertMaintenanceRecordRepairDate" name="maintenanceRecordRepairDateInput" placeholder="Enter Repair Date (YYY-MM-DD)"> <br><br>
+                <label for="maintenanceRecordActiveSatelliteIDInput">Active Satellite ID:</label>
+                <input type="text" id="insertMaintenanceRecordActiveSatelliteID" name="maintenanceRecordActiveSatelliteIDInput" placeholder="Enter Active Satellite ID"> <br><br>
+                <label for="maintenanceRecordNumberInput">Record Number:</label>
+                <input type="text" id="insertMaintenanceRecordNumber" name="maintenanceRecordNumberInput" placeholder="Enter Record Number"> <br><br>
+                <button type="submit">Insert</button> <br>
+            </form>
 
-        <br>
+            <br>
 
-        <div id="insertMaintenanceRecordTableMsg"></div>
+            <div id="insertMaintenanceRecordTableMsg"></div>
+        </details>
     </section>
 
     <section id="featureMaintenanceRecord">
-        <!-- (Projection) -->
-        <h2> Projection on Maintenance Record Table </h2>
+        <details>
+            <summary><h2>Projection on Maintenance Record</h2></summary>
+            <!-- (Projection) -->
+            <form id="projectionMaintenanceRecordForm">
+                <label>Select attributes to project in order in which you want it to project:</label><br>
+                <input type="checkbox" id="checkTechnicianName" name="projectionAttribute" value="technicianName">
+                <label for="checkTechnicianName">Technician Name</label><br>
+                <input type="checkbox" id="checkRepairType" name="projectionAttribute" value="repairType">
+                <label for="checkRepairType">Repair Type</label><br>
+                <input type="checkbox" id="checkRepairDate" name="projectionAttribute" value="repairDate">
+                <label for="checkRepairDate">Repair Date</label><br>
+                <input type="checkbox" id="checkActiveSatelliteID" name="projectionAttribute" value="activeSatelliteID">
+                <label for="checkActiveSatelliteID">Active Satellite ID</label><br>
+                <input type="checkbox" id="checkRecordNumber" name="projectionAttribute" value="recordNumber">
+                <label for="checkRecordNumber">Record Number</label><br><br>
+                <button type="submit">Project</button> <br>
+            </form>
 
-        <form id="projectionMaintenanceRecordForm">
-            <label>Select attributes to project in order in which you want it to project:</label><br>
-            <input type="checkbox" id="checkTechnicianName" name="projectionAttribute" value="technicianName">
-            <label for="checkTechnicianName">Technician Name</label><br>
-            <input type="checkbox" id="checkRepairType" name="projectionAttribute" value="repairType">
-            <label for="checkRepairType">Repair Type</label><br>
-            <input type="checkbox" id="checkRepairDate" name="projectionAttribute" value="repairDate">
-            <label for="checkRepairDate">Repair Date</label><br>
-            <input type="checkbox" id="checkActiveSatelliteID" name="projectionAttribute" value="activeSatelliteID">
-            <label for="checkActiveSatelliteID">Active Satellite ID</label><br>
-            <input type="checkbox" id="checkRecordNumber" name="projectionAttribute" value="recordNumber">
-            <label for="checkRecordNumber">Record Number</label><br><br>
-            <button type="submit">Project</button> <br>
-        </form>
+            <br>
 
-        <br>
+            <div id="projectionMaintenanceRecordResultMsg"></div>
 
-        <div id="projectionMaintenanceRecordResultMsg"></div>
+            <br>
 
-        <br>
-
-        <div id="projectionMaintenanceRecordResult"></div>
+            <div id="projectionMaintenanceRecordResult"></div>
+        </details>
     </section>
 
     <section id="featureOrbitalSpace">
-        <!-- Show 'OrbitalSpace'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Orbital Space</h2>
-        <table id="orbitalSpaceTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Altitude</th>
-                    <th>Area</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <details>
+            <summary><h2>Orbital Space</h2></summary>
+            <!-- Show 'OrbitalSpace'. 
+            Data will be fetched and inserted here dynamically using JavaScript. -->
+            <table id="orbitalSpaceTable">
+                <thead>
+                    <tr>
+                        <!--Table head, need to be adjusted accordingly to align with your own.-->
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Altitude</th>
+                        <th>Area</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
 
-        <br>
+            <br>
 
-        <form id="find-large-orbital-spaces">
-            <button type="submit">Find Altitudes with Large Orbital Spaces</button>
-        </form>
+            <form id="find-large-orbital-spaces">
+                <button type="submit">Find Altitudes with Large Orbital Spaces</button>
+            </form>
 
-        <br>
+            <br>
 
-        <div id="largeOrbitalSpacesTable"></div>
+            <div id="largeOrbitalSpacesTable"></div>
+        </details>
     </section>
 
     <section id="featureScientists">
-        <!-- Show 'Scientist'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Scientist</h2>
-        <table id="scientistTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Age</th>
-                    <th>Education</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <details>
+            <summary><h2>Scientists</h2></summary>
+            <!-- Show 'Scientist'. 
+            Data will be fetched and inserted here dynamically using JavaScript. -->
+            <table id="scientistTable">
+                <thead>
+                    <tr>
+                        <!--Table head, need to be adjusted accordingly to align with your own.-->
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Education</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
 
-        <br>
-
-        <button id="showAllSuperScientistsButton">Show Super Scientists</button>
-
-        <br><br>
-
-        <div id="superScientistsResultMsg"></div>
-
-        <br>
-
-        <div id="showAllSuperScientistsTable"></div>
-    </section>
-
-    <section id="featureMonitorDebris">
-        <!-- Show 'MonitorDebris'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Monitor Debris</h2>
-        <table id="monitorDebrisTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Ground Sensors Location</th>
-                    <th>Debris ID</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-
-        <br>
-
-        <button id="showAllWellMonitoredDebrisButton">Show All Well-Monitored Debris</button>
-
-        <br><br>
-
-        <div id="wellMonitoredDebrisResultMsg"></div>
-
-        <br>
-
-        <div id="showAllWellMonitoredTable"></div>
-    </section>
-
-    <section id="featureDebrisField">
-        <!-- Show 'DebrisField'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Debris Field</h2>
-        <table id="debrisFieldTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Name</th>
-                    <th>Radius</th>
-                    <th>Discovery Date</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-      
-        <br>
-
-        <form id="aggregate-debris-field">
-            <label>Choose an option to aggreate by</label>
-            
             <br>
 
-            <select id="aggregation-selection">
-                <option value="MIN">Min</option>
-                <option value="MAX">Max</option>
-                <option value="AVG">Average</option>
-            </select>
+            <button id="showAllSuperScientistsButton">Show Super Scientists</button>
 
             <br><br>
 
-            <button type="submit">Aggreate Debris Field Radius</button>
-        </form>
-      
-        <br>
+            <div id="superScientistsResultMsg"></div>
 
-        <div id="debrisFieldAggreationResult"></div>
+            <br>
 
-        <br>
+            <div id="showAllSuperScientistsTable"></div>
+        </details>
+    </section>
 
-        <div id="debrisFieldAggreationTable"></div>
+    <section id="featureMonitorDebris">
+        <details>
+            <summary><h2>Monitor Debris</h2></summary>
+            <!-- Show 'MonitorDebris'. 
+            Data will be fetched and inserted here dynamically using JavaScript. -->
+            <table id="monitorDebrisTable">
+                <thead>
+                    <tr>
+                        <!--Table head, need to be adjusted accordingly to align with your own.-->
+                        <th>Ground Sensors Location</th>
+                        <th>Debris ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+
+            <br>
+
+            <button id="showAllWellMonitoredDebrisButton">Show All Well-Monitored Debris</button>
+
+            <br><br>
+
+            <div id="wellMonitoredDebrisResultMsg"></div>
+
+            <br>
+
+            <div id="showAllWellMonitoredTable"></div>
+        </details>
+    </section>
+
+    <section id="featureDebrisField">
+        <details>
+            <summary><h2>Debris Field</h2></summary>
+            <!-- Show 'DebrisField'. 
+            Data will be fetched and inserted here dynamically using JavaScript. -->
+            <table id="debrisFieldTable">
+                <thead>
+                    <tr>
+                        <!--Table head, need to be adjusted accordingly to align with your own.-->
+                        <th>Name</th>
+                        <th>Radius</th>
+                        <th>Discovery Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        
+            <br>
+
+            <form id="aggregate-debris-field">
+                <label>Choose an option to aggreate by</label>
+                
+                <br>
+
+                <select id="aggregation-selection">
+                    <option value="MIN">Min</option>
+                    <option value="MAX">Max</option>
+                    <option value="AVG">Average</option>
+                </select>
+
+                <br><br>
+
+                <button type="submit">Aggreate Debris Field Radius</button>
+            </form>
+        
+            <br>
+
+            <div id="debrisFieldAggreationResult"></div>
+
+            <br>
+
+            <div id="debrisFieldAggreationTable"></div>
+        </details>
     </section>
     
     <section id="featureExtra">
-        <!-- Show 'DebrisFieldRelativeSize'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Debris Field Relative Size</h2>
-        <table id="debrisFieldRelativeSizeTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Radius</th>
-                    <th>Density</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+        <details>
+            <summary><h2>Additional Data Tables</h2></summary>
+            <details>
+                <summary><h3>Debris Field Relative Size</h3></summary>
+                <!-- Show 'DebrisFieldRelativeSize'. 
+                Data will be fetched and inserted here dynamically using JavaScript. -->
+                <table id="debrisFieldRelativeSizeTable">
+                    <thead>
+                        <tr>
+                            <!--Table head, need to be adjusted accordingly to align with your own.-->
+                            <th>Radius</th>
+                            <th>Density</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </details>
 
-        <br>
+            <br>
 
-        <!-- Show 'OrganizationFunding'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Organization Funding</h2>
-        <table id="organizationFundingTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Country</th>
-                    <th>Budget</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+            <details>
+                <summary><h3>Organization Funding</h3></summary>
+                <!-- Show 'OrganizationFunding'. 
+                Data will be fetched and inserted here dynamically using JavaScript. -->
+                <table id="organizationFundingTable">
+                    <thead>
+                        <tr>
+                            <!--Table head, need to be adjusted accordingly to align with your own.-->
+                            <th>Country</th>
+                            <th>Budget</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </details>
 
-        <br>
+            <br>
 
-        <!-- Show 'Organization'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Organization</h2>
-        <table id="organizationTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Name</th>
-                    <th>Country</th>
-                    <th>Successful Launches</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+            <details>
+                <summary><h3>Organization</h3></summary>
+                <!-- Show 'Organization'. 
+                Data will be fetched and inserted here dynamically using JavaScript. -->
+                <table id="organizationTable">
+                    <thead>
+                        <tr>
+                            <!--Table head, need to be adjusted accordingly to align with your own.-->
+                            <th>Name</th>
+                            <th>Country</th>
+                            <th>Successful Launches</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </details>
 
-        <br>
-      
-        <!-- Show 'GroundSensors'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Ground Sensors</h2>
-        <table id="groundSensorsTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Location</th>
-                    <th>Type</th>
-                    <th>Range</th>
-                    <th>Firmware Version</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+            <br>
+        
+            <details>
+                <summary><h3>Ground Sensors</h3></summary>
+                <!-- Show 'GroundSensors'. 
+                Data will be fetched and inserted here dynamically using JavaScript. -->
+                <table id="groundSensorsTable">
+                    <thead>
+                        <tr>
+                            <!--Table head, need to be adjusted accordingly to align with your own.-->
+                            <th>Location</th>
+                            <th>Type</th>
+                            <th>Range</th>
+                            <th>Firmware Version</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </details>
 
-        <br>
+            <br>
 
-        <!-- Show 'RocketTeam'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Rocket Team</h2>
-        <table id="rocketTeamTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Name</th>
-                    <th>Team Size</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+            <details>
+                <summary><h3>Rocket Team</h3></summary>
+                <!-- Show 'RocketTeam'. 
+                Data will be fetched and inserted here dynamically using JavaScript. -->
+                <table id="rocketTeamTable">
+                    <thead>
+                        <tr>
+                            <!--Table head, need to be adjusted accordingly to align with your own.-->
+                            <th>Name</th>
+                            <th>Team Size</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </details>
 
-        <br>
+            <br>
 
-        <!-- Show 'Analyze'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Analyze</h2>
-        <table id="analyzeTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Scientist ID</th>
-                    <th>Ground Sensors Location</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+            <details>
+                <summary><h3>Analyze</h3></summary>
+                <!-- Show 'Analyze'. 
+                Data will be fetched and inserted here dynamically using JavaScript. -->
+                <table id="analyzeTable">
+                    <thead>
+                        <tr>
+                            <!--Table head, need to be adjusted accordingly to align with your own.-->
+                            <th>Scientist ID</th>
+                            <th>Ground Sensors Location</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </details>
 
-        <br>
+            <br>
 
-        <!-- Show 'MonitorActiveSatellite'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Monitor Active Satellite</h2>
-        <table id="monitorActiveSatelliteTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Ground Sensors Location</th>
-                    <th>Active Satellite ID</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+            <details>
+                <summary><h3>Monitor Active Satellite</h3></summary>
+                <!-- Show 'MonitorActiveSatellite'. 
+                Data will be fetched and inserted here dynamically using JavaScript. -->
+                <table id="monitorActiveSatelliteTable">
+                    <thead>
+                        <tr>
+                            <!--Table head, need to be adjusted accordingly to align with your own.-->
+                            <th>Ground Sensors Location</th>
+                            <th>Active Satellite ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </details>
+        </details>
     </section>
 
     <footer></footer>
