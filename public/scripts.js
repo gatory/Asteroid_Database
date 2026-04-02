@@ -1117,7 +1117,7 @@ window.onload = function() {
     document.getElementById("resetButton").addEventListener("click", resetDemotables);
 
     document.getElementById("insertMaintenanceRecordTable").addEventListener("submit", insertMaintenanceRecordTable);
-    document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
+    // document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 
     document.getElementById("updateRocketTable").addEventListener("submit", updateRocketRow);
 
