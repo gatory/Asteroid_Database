@@ -740,8 +740,11 @@ function updateProjectionOrder(event) {
 async function fetchProjectedMaintenanceRecordFromDb(event) {
     event.preventDefault();
 
+    const messElem = document.getElementById('projectionMaintenanceRecordResultMsg');
+
     if (orderedProjectionAttributes.length === 0) {
-        document.getElementById('projectionMaintenanceRecordResultMsg').textContent = "Please select at least one attribute to project.";
+        messElem.textContent = "Please select at least one attribute to project.";
+        messElem.style.color = 'red';
         return;
     }
     
@@ -762,10 +765,11 @@ async function fetchProjectedMaintenanceRecordFromDb(event) {
 
     if (data.success) {
         messageElement.textContent = `Projection successful!`;
-        
+        messageElement.style.color = 'green';
         displayProjectedMaintenanceRecord(event, data.data);
     } else {
         messageElement.textContent = `Error projecting Maintenance Record!`;
+        messageElement.style.color = 'red';
     }
 }
 
