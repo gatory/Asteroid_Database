@@ -717,10 +717,12 @@ async function deleteDebris(event) {
     const messageElement = document.getElementById('deleteDebrisResultMsg');
 
     if (data.success) {
-        messageElement.textContent = `Debris ${debrisID} deleted successfully!`;
+        messageElement.textContent = data.message;
+        messageElement.style.color = 'green';
         fetchTableData();
     } else {
-        messageElement.textContent = `Error deleting Debris ${debrisID}!`;
+        messageElement.textContent = data.message;
+        messageElement.style.color = 'red';
     }
 }
 

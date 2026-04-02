@@ -196,11 +196,11 @@ router.delete("/delete-debris-table", async (req, res) => {
     const { id } = req.body;
     const deleteResult = await appService.deleteDebris(id);
 
-    if (deleteResult) {
-        res.status(200).json({ success: true });
+    if (deleteResult.success) {
+        res.status(200).json({ success: true, message: deleteResult.message });
         return;
     } else {
-        res.status(500).json({ success: false });
+        res.status(500).json({ success: false, message: deleteResult.message });
         return;
     }
 });

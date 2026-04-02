@@ -417,10 +417,20 @@ async function deleteDebris(debrisID) {
         const result = await connection.execute(
            `DELETE FROM Debris WHERE ID=:debrisID`, [debrisID], { autoCommit: true }
         );
+        
+        if (result.rowsAffected === 0) {
+            return { success: false, message: "The Debris ID you've entered has not been registered. Please try again!"};
+        }
 
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
+        return {success: true, message: `Debris ID ${debrisID} successfully deleted!`};
+    }).catch((err) => {
+        // Invalid Number Error
+        if (err.errorNum === 1722) {
+            return { success: false, message: "Invalid ID input. ID must be a number. Please try again!"};
+        }
+
+        // General Error
+        return { success: false, message: "An unexpected error has occurred."};
     })
 }
 
