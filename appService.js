@@ -373,10 +373,24 @@ async function selectFromActiveSatellite(predicate) {
     })
 }
 
+// added initial check for attribute name since we can only bind literal data value and not column names,
+// so we have to construct the query string with the attribute name directly
 async function getProjectedMaintenanceRecord(query) {
+    const allowedColumns = ['technicianName', 'repairType', 'repairDate', 'activeSatelliteID', 'recordNumber'];
+    
+    if (!query) return null;
+
+    const columnsToProject = query.split(',').map(col => col.trim()).filter(Boolean);
+    for (const col of columnsToProject) {
+        if (!allowedColumns.includes(col)) {
+            console.error(`Invalid projection column detected: ${col}`);
+            return null;
+        }
+    }
+
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `SELECT ${query} FROM MaintenanceRecord`
+            `SELECT ${columnsToProject.join(', ')} FROM MaintenanceRecord`
         );
         const headers = result.metaData.map(col => col.name);
         return [headers, ...result.rows];
