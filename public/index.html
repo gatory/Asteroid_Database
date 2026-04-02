@@ -420,7 +420,7 @@
         <div id="deleteDebrisResultMsg"></div>
     </section>
 
-    <section id="featureMaintenanceRecord">
+    <section id="featureInsertMaintainenceRecord">
         <!-- Show 'MaintenanceRecord'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
         <h2>Maintenance Record</h2>
@@ -439,6 +439,27 @@
             </tbody>
         </table>
 
+        <!-- (Insert) -->
+        <h2> Register Maintenance Record </h2>
+
+        <form id="insertMaintenanceRecordTable">
+            <label for="maintenanceRecordTechnicianNameInput">Technician Name:</label>
+            <input type="text" id="insertMaintenanceRecordTechnicianName" name="maintenanceRecordTechnicianNameInput" placeholder="Enter Technician Name" required> <br><br>
+            <label for="maintenanceRecordRepairTypeInput">Repair Type:</label>
+            <input type="text" id="insertMaintenanceRecordRepairType" name="maintenanceRecordRepairTypeInput" placeholder="Enter Repair Type" required> <br><br>
+            <label for="maintenanceRecordRepairDateInput">Repair Date:</label>
+            <input type="text" id="insertMaintenanceRecordRepairDate" name="maintenanceRecordRepairDateInput" placeholder="Enter Repair Date (YYY-MM-DD)" required> <br><br>
+            <label for="maintenanceRecordActiveSatelliteIDInput">Active Satellite ID:</label>
+            <input type="text" id="insertMaintenanceRecordActiveSatelliteID" name="maintenanceRecordActiveSatelliteIDInput" placeholder="Enter Active Satellite ID" required> <br><br>
+            <label for="maintenanceRecordNumberInput">Record Number:</label>
+            <input type="text" id="insertMaintenanceRecordNumber" name="maintenanceRecordNumberInput" placeholder="Enter Record Number" required> <br><br>
+            <button type="submit">Insert</button> <br>
+        </form>
+
+        <div id="insertMaintenanceRecordTableMsg"></div>
+    </section>
+
+    <section id="featureMaintenanceRecord">
         <!-- (Projection) -->
         <h2> Projection on Maintenance Record Table </h2>
 

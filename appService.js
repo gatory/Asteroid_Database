@@ -297,6 +297,21 @@ async function insertLaunchPadTable(location, agency, name, date) {
     });
 }
 
+// Has already used bindings initially to prevent SQL injections
+async function insertMaintenanceRecordTable(technicianName, repairType, repairDate, activeSatelliteID, recordNumber) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `INSERT INTO MaintenanceRecord (technicianName, repairType, repairDate, activeSatelliteID, recordNumber) VALUES (:technicianName, :repairType, TO_DATE(:repairDate, 'YYYY-MM-DD'), :activeSatelliteID, :recordNumber)`,
+            [technicianName, repairType, repairDate, activeSatelliteID, recordNumber],
+            { autoCommit: true }
+        );
+
+        return result.rowsAffected && result.rowsAffected > 0;
+    }).catch(() => {
+        return false;
+    });
+}
+
 // added initial check for attribute name since we can only bind literal data value and not column names,
 // so we have to construct the query string with the attribute name directly
 async function updateRocket(rocketID, attributeName, newValue) {
@@ -510,6 +525,8 @@ module.exports = {
     fetchAnalyzeFromDb,
     fetchMonitorActiveSatelliteFromDb,
     fetchMonitorDebrisFromDb,
+
+    insertMaintenanceRecordTable,
 
     insertLaunchPadTable, 
 

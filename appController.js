@@ -143,6 +143,18 @@ router.post("/insert-launch-pad-table", async (req, res) => {
     }
 });
 
+router.post("/insert-maintenance-record-table", async (req, res) => {
+    const { technicianName, repairType, repairDate, activeSatelliteID, recordNumber } = req.body;
+    const insertResult = await appService.insertMaintenanceRecordTable(technicianName, repairType, repairDate, activeSatelliteID, recordNumber);
+    if (insertResult) {
+        res.json({ success: true });
+        return;
+    } else {
+        res.status(500).json({ success: false });
+        return;
+    }
+});
+
 router.post("/update-rocket-table", async (req, res) => {
     const { id, attributeName, newValue } = req.body
     const updateResult = await appService.updateRocket(id, attributeName, newValue);
