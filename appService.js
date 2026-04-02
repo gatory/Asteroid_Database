@@ -362,10 +362,11 @@ async function deleteDebris(debrisID) {
 }
 
 
-async function selectFromActiveSatellite(predicate) {
+async function selectFromActiveSatellite(predicate, binds = {}) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `SELECT * FROM ActiveSatellite WHERE ${predicate}`
+            `SELECT * FROM ActiveSatellite WHERE ${predicate}`,
+            binds
         )
         return result.rows;
     }).catch(() => {
