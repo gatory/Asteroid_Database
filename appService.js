@@ -282,6 +282,7 @@ async function fetchMonitorDebrisFromDb() {
     });
 }
 
+// Has already used bindings initially to prevent SQL injections
 async function insertLaunchPadTable(location, agency, name, date) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
@@ -296,7 +297,12 @@ async function insertLaunchPadTable(location, agency, name, date) {
     });
 }
 
+// added initial check for attribute name since we can only bind literal data value and not column names,
+// so we have to construct the query string with the attribute name directly
 async function updateRocket(rocketID, attributeName, newValue) {
+    const allowedAttributes = ['weight', 'name', 'launchDate', 'launchPadLocation'];
+    if (!allowedAttributes.includes(attributeName)) return false;
+
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
            `UPDATE Rocket SET ${attributeName}=:newValue where ID=:rocketID`, [newValue, rocketID], { autoCommit: true }
@@ -308,27 +314,32 @@ async function updateRocket(rocketID, attributeName, newValue) {
     })
 }
 
-
+// for this one, instead of positional binds, we use name bindings which require the value being
+// passed in to be an object type
 async function updateRocketRow(rocketID, attributes) {
+    const allowedAttributes = ['weight', 'name', 'launchDate', 'launchPadLocation'];
     let update = 'UPDATE Rocket SET ';
-    let values = [];
+    let values = {};
     let attrs = [];
 
     for (const [key, value] of Object.entries(attributes)) {
-        if (value !== null) {
+        if (value !== null && allowedAttributes.includes(key)) {
             attrs.push(`${key}=:${key}`);
-            values.push(value);
+            values[key] = value;
         }
     }
+
+    // If no valid attributes were provided to update, we can exit early.
+    if (attrs.length === 0) return false;
 
     update += attrs.join(", ");
     update += ` where ID=:rocketID`
 
-    values.push(rocketID);
+    values.rocketID = rocketID;
 
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            update, values, { autoCommit: true }
+            update, values, { autoCommit: true } // 'values' is now an object, matching the named binds
            );
 
         return result.rowsAffected && result.rowsAffected > 0;
@@ -337,6 +348,7 @@ async function updateRocketRow(rocketID, attributes) {
     })
 }
 
+// Has already used bindings initially to prevent SQL injections
 async function deleteDebris(debrisID) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
