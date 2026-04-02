@@ -424,7 +424,9 @@ async function aggregateDebrisField(type) {
 
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `SELECT TO_CHAR(discoveryDate, 'YYYY-MM-DD') AS discoveryDate, ${type.toUpperCase()}(radius) FROM DebrisField GROUP BY (discoveryDate)`
+            `SELECT TO_CHAR(discoveryDate, 'YYYY-MM-DD') AS discoveryDate, ${type.toUpperCase()}(radius) 
+             FROM DebrisField 
+             GROUP BY (discoveryDate)`
         );
 
         return result.rows;
