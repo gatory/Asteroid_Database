@@ -114,10 +114,12 @@ async function insertMaintenanceRecordTable(event) {
     const messageElement = document.getElementById('insertMaintenanceRecordTableMsg');
 
     if (responseData.success) {
-        messageElement.textContent = "New Maintenance Record registered successfully!";
+        messageElement.textContent = responseData.message;
+        messageElement.style.color = "green";
         fetchTableData();
     } else {
-        messageElement.textContent = "Error registering Maintenance Record!";
+        messageElement.textContent = responseData.message;
+        messageElement.style.color = "red";
     }
 }
 

@@ -146,11 +146,11 @@ router.post("/insert-launch-pad-table", async (req, res) => {
 router.post("/insert-maintenance-record-table", async (req, res) => {
     const { technicianName, repairType, repairDate, activeSatelliteID, recordNumber } = req.body;
     const insertResult = await appService.insertMaintenanceRecordTable(technicianName, repairType, repairDate, activeSatelliteID, recordNumber);
-    if (insertResult) {
-        res.json({ success: true });
+    if (insertResult.success) {
+        res.json({ success: true, message: "New Maintenance Record registered successfully!" });
         return;
     } else {
-        res.status(500).json({ success: false });
+        res.status(500).json({ success: false, message: insertResult.message });
         return;
     }
 });
