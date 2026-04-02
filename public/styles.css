@@ -46,8 +46,45 @@ section {
     padding: 20px 5%;
 }
 
-h2 {
+h2, h3 {
     text-align: center;
+    margin: 10px 0;
+}
+
+/* COLLAPSIBLE STYLES */
+details {
+    background-color: #fdfdfd;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+summary {
+    list-style: none;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.2s;
+    border-radius: 5px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary:hover {
+    background-color: #f0f0f0;
+}
+
+summary h2, summary h3 {
+    display: inline-block;
+    width: 100%;
+}
+
+details[open] summary {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
 }
 
 label {
