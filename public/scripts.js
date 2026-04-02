@@ -1069,9 +1069,11 @@ async function fetchRocketsByAgency(event) {
 
     if (data.success) {
         messageElement.textContent = `All rockets launched by ${agency}:`;
+        messageElement.style.color = "green";
         displayRocketsByAgency(data.data, agency);
     } else {
-        messageElement.textContent = `Error: Could not find rockets for agency ${agency}`;
+        messageElement.textContent = `Error: Could not find rockets for agency ${agency}.`;
+        messageElement.textContent = "red";
         tableDiv.innerHTML = '';
     }
 }
@@ -1081,7 +1083,7 @@ function displayRocketsByAgency(data, agency) {
     tableDiv.innerHTML = '';
 
     if (data.length === 0) {
-        tableDiv.innerHTML = `<p>No rockets found by ${agency}.</p>`
+        tableDiv.innerHTML = `<p>No rockets found by ${agency}. Please ensure agency is typed exactly as it would appear in the table, without extra symbols or spaces!</p>`
         return;
     }
 
