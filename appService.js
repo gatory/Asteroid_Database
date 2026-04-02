@@ -353,7 +353,12 @@ async function updateRocketRow(rocketID, attributes) {
 
     for (const [key, value] of Object.entries(attributes)) {
         if (value !== null && allowedAttributes.includes(key)) {
-            attrs.push(`${key}=:${key}`);
+            if (key === 'launchDate') {
+                attrs.push(`${key}=TO_DATE(:${key}, 'YYYY-MM-DD')`);
+            } else {
+                attrs.push(`${key}=:${key}`);
+            }
+
             values[key] = value;
         }
     }
