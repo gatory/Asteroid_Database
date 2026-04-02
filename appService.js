@@ -426,14 +426,37 @@ async function deleteDebris(debrisID) {
 
 
 async function selectFromActiveSatellite(predicate, binds = {}) {
+    if (!predicate || predicate.trim() === "") {
+        return { success: false, message: "No conditions were added. Please select at least one condition." }
+    }
+
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
             `SELECT * FROM ActiveSatellite WHERE ${predicate}`,
             binds
         )
-        return result.rows;
-    }).catch(() => {
-        return false;
+
+        if (result.rows.length > 0) {
+            return { success: true, data: result.rows, message: `Success! Found ${result.rows.length} satellite(s)!`};
+        } else {
+            return { success: false, data: result.rows, message: `No satellites found matching your query.`}
+        }
+    }).catch((err) => {
+        // Invalid Query
+        if (err.errorNum === 920) {
+            return { success: false, message: "Invalid query. Please ensure each condition is seperated with an AND or a OR operator."};
+        }
+
+        if (err.errorNum === 936) {
+            return { success: false, message: "Invalid query. Please ensure your query starts with a condition instead of an AND or a OR operator."};
+        }
+
+        if (err.errorNum === 933) {
+            return { success: false, message: "Invalid query. Please ensure your query conditions are separated by an AND or a OR operator, and that it ends with a condition instead of an AND or a OR operator."};
+        }
+
+        // General Error
+        return { success: false, message: "An unexpected error has occurred."};
     })
 }
 

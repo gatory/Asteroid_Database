@@ -183,11 +183,11 @@ router.post("/select-from-active-satellite-table", async (req, res) => {
 
     const selectionResult = await appService.selectFromActiveSatellite(predicate, binds);
 
-    if (selectionResult) {
-        res.status(200).json({ success: true, data: selectionResult });
+    if (selectionResult.success) {
+        res.status(200).json({ success: true, data: selectionResult, message: selectionResult.message });
         return;
      } else {
-        res.status(500).json({ success: false })
+        res.status(500).json({ success: false, data: selectionResult, message: selectionResult.message })
         return;
      }
 });

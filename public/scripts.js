@@ -180,18 +180,6 @@ async function fetchAndDisplayRocketTable() {
         user.forEach((field, index) => {
             const cell = row.insertCell(index);
             cell.textContent = field;
-
-            // if(index == 0) {
-            //     rocketID = field
-            // } 
-            
-            // else if (index >= 0) {
-            //     cell.contentEditable = true;
-            //     const oldvalue = field;
-            //      setChangeListener(cell, async function(event) {
-            //         await updateRocket(event, rocketID, attributes[index], cell, oldvalue);
-            //     });
-            // }
         });
     });
 }
@@ -629,10 +617,6 @@ async function selectFromActiveSatellite(event) {
     const predicateText = predicateElement.textContent;
     const predicate = predicateElement.dataset.sql;
 
-    if (!predicateText) {
-        return;
-    }
-
     const res = await fetch('/select-from-active-satellite-table', {
         method: 'POST',
         headers: {
@@ -645,13 +629,8 @@ async function selectFromActiveSatellite(event) {
     });
 
     const data = await res.json();
-    const messageElement = document.getElementById('selectionMessage');
-    
-    if (data.success) {
-       displaySelectionResult(data.data, predicateText);
-    } else {
-        messageElement.textContent = `Could not select Active Satellite`;
-    }
+
+    displaySelectionResult(data.data, predicateText);
 }
 
 function displaySelectionResult(data, predicate) {
@@ -661,7 +640,18 @@ function displaySelectionResult(data, predicate) {
         tableDiv.innerHTML = '';
     }
 
-    tableDiv.textContent = `All active satellites that have ${predicate}`
+    const messageElement = document.createElement('p');
+
+    messageElement.textContent = data.message;
+    
+    if (!data.success) {
+        messageElement.style.color = "red";
+    } else {
+        messageElement.style.color = "green";
+        
+    }
+
+    tableDiv.appendChild(messageElement);
 
     const table = document.createElement('table');
     table.setAttribute('border', 1);
@@ -692,7 +682,7 @@ function displaySelectionResult(data, predicate) {
     tHead.appendChild(tr);
     table.appendChild(tHead);
 
-    const tableContent = data;
+    const tableContent = data.data;
 
     const tbody = document.createElement('tbody');
 
