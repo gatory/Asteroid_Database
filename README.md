@@ -11,8 +11,8 @@ Tables to Endpoint Map:
 3.  Delete Endpoint = Debris Table
 4.  Selection Endpoint = Active Satellite Table
 5.  Projection Endpoint = Maintenance Record Table
-6.  Join Endpoint = WIP
-7.  Aggregation with Group By Endpoint = Debris Field Table
+6.  Join Endpoint = Launchpad + Rocket
+7.  Aggregation with Group By Endpoint = Debris Field Relative Size
 8.  Aggregation with Having Endpoint = Monitor Debris Table
 9.  Nested Aggregation with Group By Endpoint = Orbital Space 
 10. Division Endpoint = Scientist Table
