@@ -55,7 +55,7 @@
     Data will be fetched and inserted here dynamically using JavaScript. -->
     <section id="featureActiveSatellite">
         <h2>Currently Active Satellite</h2>
-        <table id="activeSatelliteTable"">
+        <table id="activeSatelliteTable">
             <thead>
                 <tr>
                     <!--Table head, need to be adjusted accordingly to align with your own.-->
@@ -501,41 +501,6 @@
         <div id="largeOrbitalSpacesResultMsg"></div>
     </section>
 
-    <section id="featureDebrisField">
-        <!-- Show 'DebrisFieldRelativeSize'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Debris Field Relative Size</h2>
-        <table id="debrisFieldRelativeSizeTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Radius</th>
-                    <th>Density</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-
-        <form id="aggregate-debris-field">
-            <label>Choose an option to aggreate by</label>
-            
-            <br>
-
-            <select id="aggregation-selection">
-                <option value="MIN">Min</option>
-                <option value="MAX">Max</option>
-                <option value="AVG">Average</option>
-            </select>
-
-            <br><br>
-
-            <button type="submit">Aggreate Debris Field Radius</button>
-        </form>
-        
-        <div id="debrisFieldAggreationResult"></div>
-    </section>
-
     <section id="featureScientists">
         <!-- Show 'Scientist'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
@@ -584,8 +549,66 @@
         <div id="wellMonitoredDebrisResultMsg"></div>
         <div id="showAllWellMonitoredTable"></div>
     </section>
+
+    <section id="featureDebrisField">
+        <!-- Show 'DebrisField'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Debris Field</h2>
+        <table id="debrisFieldTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Name</th>
+                    <th>Radius</th>
+                    <th>Discovery Date</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+      
+        <br><br>
+
+        <form id="aggregate-debris-field">
+            <label>Choose an option to aggreate by</label>
+            
+            <br>
+
+            <select id="aggregation-selection">
+                <option value="MIN">Min</option>
+                <option value="MAX">Max</option>
+                <option value="AVG">Average</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Aggreate Debris Field Radius</button>
+        </form>
+      
+        <br>
+
+        <div id="debrisFieldAggreationResult"></div>
+        <div id="debrisFieldAggreationTable"></div>
+    </section>
     
     <section id="featureExtra">
+        <!-- Show 'DebrisFieldRelativeSize'. 
+        Data will be fetched and inserted here dynamically using JavaScript. -->
+        <h2>Debris Field Relative Size</h2>
+        <table id="debrisFieldRelativeSizeTable">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>Radius</th>
+                    <th>Density</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <br>
+
         <!-- Show 'OrganizationFunding'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
         <h2>Organization Funding</h2>
@@ -620,25 +643,7 @@
         </table>
 
         <br>
-
-        <!-- Show 'DebrisField'. 
-        Data will be fetched and inserted here dynamically using JavaScript. -->
-        <h2>Debris Field</h2>
-        <table id="debrisFieldTable">
-            <thead>
-                <tr>
-                    <!--Table head, need to be adjusted accordingly to align with your own.-->
-                    <th>Name</th>
-                    <th>Radius</th>
-                    <th>Discovery Date</th>
-                </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-
-        <br>
-
+      
         <!-- Show 'GroundSensors'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
         <h2>Ground Sensors</h2>
