@@ -298,16 +298,22 @@ function getColumn(column) {
     });
 }
 
+let selectionBinds = {};
+let bindCounter = 1;
+
 function addOr(event) {
     event.preventDefault();
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
-    if (text == null) {
+    if (text == null || text === "") {
         predicate.textContent = "OR"
+        predicate.dataset.sql = "OR"
     } else {
         predicate.textContent = text + " OR"
+        predicate.dataset.sql = sqlText + " OR"
     }
 }
 
@@ -315,11 +321,14 @@ function addAnd(event) {
     event.preventDefault();
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
-    if (text == null) {
+    if (text == null || text === "") {
         predicate.textContent = "AND"
+        predicate.dataset.sql = "AND"
     } else {
         predicate.textContent = text + " AND"
+        predicate.dataset.sql = sqlText + " AND"
     }
 }
 
@@ -327,11 +336,15 @@ function clear(event) {
     event.preventDefault();
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
-    if (text == null) {
+    if (text == null || text === "") {
        return
     } else {
         predicate.textContent = "";
+        predicate.dataset.sql = "";
+        selectionBinds = {};
+        bindCounter = 1;
     }
 }
 
@@ -340,16 +353,22 @@ function addID(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-id-op").value;
     const value = document.getElementById("selection-id-values").value
 
-    const clause = `ID ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `ID ${operator} :${bindKey}`;
+    const displayClause = `ID ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -358,16 +377,22 @@ function addComposition(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-composition-op").value;
     const value = document.getElementById("selection-composition-values").value
 
-    const clause = `composition ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `composition ${operator} :${bindKey}`;
+    const displayClause = `composition ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -376,16 +401,22 @@ function addSatelliteSize(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-satellite-size-op").value;
     const value = document.getElementById("selection-satellite-size-values").value
 
-    const clause = `satellite_size ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `satellite_size ${operator} :${bindKey}`;
+    const displayClause = `satellite_size ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -394,16 +425,22 @@ function addWeight(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-weight-op").value;
     const value = document.getElementById("selection-weight-values").value
 
-    const clause = `weight ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `weight ${operator} :${bindKey}`;
+    const displayClause = `weight ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -412,16 +449,22 @@ function addFuelLevel(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-fuel-level-op").value;
     const value = document.getElementById("selection-fuel-level-values").value
 
-    const clause = `fuelLevel ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `fuelLevel ${operator} :${bindKey}`;
+    const displayClause = `fuelLevel ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -430,16 +473,22 @@ function addOperationalStatus(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-operational-status-op").value;
     const value = document.getElementById("selection-operational-status-values").value
 
-    const clause = `operationalStatus ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `operationalStatus ${operator} :${bindKey}`;
+    const displayClause = `operationalStatus ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -448,16 +497,22 @@ function addPurpose(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-purpose-op").value;
     const value = document.getElementById("selection-purpose-values").value
 
-    const clause = `purpose ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `purpose ${operator} :${bindKey}`;
+    const displayClause = `purpose ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -466,16 +521,22 @@ function addCost(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-cost-op").value;
     const value = document.getElementById("selection-cost-values").value
 
-    const clause = `cost ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `cost ${operator} :${bindKey}`;
+    const displayClause = `cost ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -484,16 +545,22 @@ function addRocketID(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-rocket-id-op").value;
     const value = document.getElementById("selection-rocket-id-values").value
 
-    const clause = `rocketID ${operator} ${value}`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `rocketID ${operator} :${bindKey}`;
+    const displayClause = `rocketID ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -502,16 +569,22 @@ function addOrganizationName(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-org-name-op").value;
     const value = document.getElementById("selection-org-name-values").value
 
-    const clause = `organizationName ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `organizationName ${operator} :${bindKey}`;
+    const displayClause = `organizationName ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
@@ -520,25 +593,33 @@ function addOrbitalSpaceID(event) {
 
     const predicate = document.getElementById("selection-predicate");
     let text = predicate.textContent;
+    let sqlText = predicate.dataset.sql || "";
 
     const operator = document.getElementById("selection-orbital-space-id-op").value;
     const value = document.getElementById("selection-orbital-space-id-values").value
 
-    const clause = `orbitalSpaceID ${operator} '${value}'`;
+    const bindKey = `val${bindCounter++}`;
+    selectionBinds[bindKey] = value;
+    const clause = `orbitalSpaceID ${operator} :${bindKey}`;
+    const displayClause = `orbitalSpaceID ${operator} '${value}'`;
 
-    if (text == null) {
-        predicate.textContent = clause;
+    if (text == null || text === "") {
+        predicate.textContent = displayClause;
+        predicate.dataset.sql = clause;
     } else {
-        predicate.textContent = text + " " + clause;
+        predicate.textContent = text + " " + displayClause;
+        predicate.dataset.sql = sqlText + " " + clause;
     }
 }
 
 async function selectFromActiveSatellite(event) {
     event.preventDefault();
 
-    const predicate = document.getElementById("selection-predicate").textContent;
+    const predicateElement = document.getElementById("selection-predicate");
+    const predicateText = predicateElement.textContent;
+    const predicate = predicateElement.dataset.sql;
 
-    if (predicate == null) {
+    if (!predicateText) {
         return;
     }
 
@@ -548,7 +629,8 @@ async function selectFromActiveSatellite(event) {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            predicate: predicate
+            predicate: predicate,
+            binds: selectionBinds
         })
     });
 
@@ -556,7 +638,7 @@ async function selectFromActiveSatellite(event) {
     const messageElement = document.getElementById('selectionMessage');
     
     if (data.success) {
-       displaySelectionResult(data.data, predicate);
+       displaySelectionResult(data.data, predicateText);
     } else {
         messageElement.textContent = `Could not select Active Satellite`;
     }
