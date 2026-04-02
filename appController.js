@@ -155,20 +155,6 @@ router.post("/insert-maintenance-record-table", async (req, res) => {
     }
 });
 
-router.post("/update-rocket-table", async (req, res) => {
-    const { id, attributeName, newValue } = req.body
-    const updateResult = await appService.updateRocket(id, attributeName, newValue);
-    
-
-    if (updateResult) {
-        res.status(200).json({ success: true});
-        return;
-    } else {
-        res.status(500).json({ success: false })
-        return;
-    }
-});
-
 router.post("/update-rocket-table-row", async (req, res) => {
     const {rocketID, name, weight, launchDate, launchPadLocation } = req.body
    
@@ -182,11 +168,11 @@ router.post("/update-rocket-table-row", async (req, res) => {
          }
     );
     
-    if (updateResult) {
-        res.status(200).json({ success: true });
+    if (updateResult.success) {
+        res.status(200).json({ success: true, message: "Rocket updated successfully!"});
         return;
     } else {
-        res.status(500).json({ success: false })
+        res.status(500).json({ success: false, message: updateResult.message })
         return;
     }
 });
@@ -197,11 +183,11 @@ router.post("/select-from-active-satellite-table", async (req, res) => {
 
     const selectionResult = await appService.selectFromActiveSatellite(predicate, binds);
 
-    if (selectionResult) {
-        res.status(200).json({ success: true, data: selectionResult });
+    if (selectionResult.success) {
+        res.status(200).json({ success: true, data: selectionResult, message: selectionResult.message });
         return;
      } else {
-        res.status(500).json({ success: false })
+        res.status(500).json({ success: false, data: selectionResult, message: selectionResult.message })
         return;
      }
 });
@@ -210,11 +196,11 @@ router.delete("/delete-debris-table", async (req, res) => {
     const { id } = req.body;
     const deleteResult = await appService.deleteDebris(id);
 
-    if (deleteResult) {
-        res.status(200).json({ success: true });
+    if (deleteResult.success) {
+        res.status(200).json({ success: true, message: deleteResult.message });
         return;
     } else {
-        res.status(500).json({ success: false });
+        res.status(500).json({ success: false, message: deleteResult.message });
         return;
     }
 });
@@ -287,11 +273,11 @@ router.post("/join-rockets-by-agency", async (req, res) => {
 
     const joinResult = await appService.joinRocketsByAgency(agency);
 
-    if (joinResult) {
-        res.status(200).json({success: true, data: joinResult });
+    if (joinResult.success) {
+        res.status(200).json({ success: true, data: joinResult.data, message: joinResult.message });
         return;
     } else {
-        res.status(500).json({success: false});
+        res.status(500).json({ success: false, message: joinResult.message });
         return;
     }
 });

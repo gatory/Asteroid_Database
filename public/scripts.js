@@ -180,53 +180,12 @@ async function fetchAndDisplayRocketTable() {
         user.forEach((field, index) => {
             const cell = row.insertCell(index);
             cell.textContent = field;
-
-            if(index == 0) {
-                rocketID = field
-            } else if (index >= 0) {
-                cell.contentEditable = true;
-                const oldvalue = field;
-                 setChangeListener(cell, async function(event) {
-                    await updateRocket(event, rocketID, attributes[index], cell, oldvalue);
-                });
-            }
         });
     });
 }
 
 function setChangeListener (cell, listener) {
     cell.addEventListener("blur", listener);
-}
-
-async function updateRocket(event, id, attributeName, cell, oldvalue) {
-    event.preventDefault();
-
-    if (cell.textContent === oldvalue) {
-        return;
-    }
-   
-    const response = await fetch('/update-rocket-table', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            id: id,
-            attributeName: attributeName,
-            newValue: cell.textContent,
-        })
-    });
-
-    const data = await response.json();
-    const messageElement = document.getElementById('updateRocketResultMsg');
-
-    if (data.success) {
-        messageElement.textContent = `${attributeName} updated successfully!`;
-        fetchTableData();
-    } else {
-        messageElement.textContent = `Error updating ${attributeName}!`;
-        cell.textContent = oldvalue;
-    }
 }
 
 async function updateRocketRow(event) {
@@ -256,10 +215,12 @@ async function updateRocketRow(event) {
     const messageElement = document.getElementById('updateRocketResultMsg');
 
     if (data.success) {
-        messageElement.textContent = `Rocket ${rocketID} updated successfully!`;
+        messageElement.textContent = data.message;
+        messageElement.style.color = "green";
         fetchTableData();
     } else {
-        messageElement.textContent = `Error updating Rocket ${rocketID}!`;
+        messageElement.textContent = data.message;
+        messageElement.style.color = "red";
     }
 }
 
@@ -656,10 +617,6 @@ async function selectFromActiveSatellite(event) {
     const predicateText = predicateElement.textContent;
     const predicate = predicateElement.dataset.sql;
 
-    if (!predicateText) {
-        return;
-    }
-
     const res = await fetch('/select-from-active-satellite-table', {
         method: 'POST',
         headers: {
@@ -672,13 +629,8 @@ async function selectFromActiveSatellite(event) {
     });
 
     const data = await res.json();
-    const messageElement = document.getElementById('selectionMessage');
-    
-    if (data.success) {
-       displaySelectionResult(data.data, predicateText);
-    } else {
-        messageElement.textContent = `Could not select Active Satellite`;
-    }
+
+    displaySelectionResult(data.data, predicateText);
 }
 
 function displaySelectionResult(data, predicate) {
@@ -688,7 +640,18 @@ function displaySelectionResult(data, predicate) {
         tableDiv.innerHTML = '';
     }
 
-    tableDiv.textContent = `All active satellites that have ${predicate}`
+    const messageElement = document.createElement('p');
+
+    messageElement.textContent = data.message;
+    
+    if (!data.success) {
+        messageElement.style.color = "red";
+    } else {
+        messageElement.style.color = "green";
+        
+    }
+
+    tableDiv.appendChild(messageElement);
 
     const table = document.createElement('table');
     table.setAttribute('border', 1);
@@ -719,7 +682,7 @@ function displaySelectionResult(data, predicate) {
     tHead.appendChild(tr);
     table.appendChild(tHead);
 
-    const tableContent = data;
+    const tableContent = data.data;
 
     const tbody = document.createElement('tbody');
 
@@ -754,10 +717,12 @@ async function deleteDebris(event) {
     const messageElement = document.getElementById('deleteDebrisResultMsg');
 
     if (data.success) {
-        messageElement.textContent = `Debris ${debrisID} deleted successfully!`;
+        messageElement.textContent = data.message;
+        messageElement.style.color = 'green';
         fetchTableData();
     } else {
-        messageElement.textContent = `Error deleting Debris ${debrisID}!`;
+        messageElement.textContent = data.message;
+        messageElement.style.color = 'red';
     }
 }
 
@@ -775,8 +740,11 @@ function updateProjectionOrder(event) {
 async function fetchProjectedMaintenanceRecordFromDb(event) {
     event.preventDefault();
 
+    const messElem = document.getElementById('projectionMaintenanceRecordResultMsg');
+
     if (orderedProjectionAttributes.length === 0) {
-        document.getElementById('projectionMaintenanceRecordResultMsg').textContent = "Please select at least one attribute to project.";
+        messElem.textContent = "Please select at least one attribute to project.";
+        messElem.style.color = 'red';
         return;
     }
     
@@ -797,10 +765,11 @@ async function fetchProjectedMaintenanceRecordFromDb(event) {
 
     if (data.success) {
         messageElement.textContent = `Projection successful!`;
-        
+        messageElement.style.color = 'green';
         displayProjectedMaintenanceRecord(event, data.data);
     } else {
         messageElement.textContent = `Error projecting Maintenance Record!`;
+        messageElement.style.color = 'red';
     }
 }
 
@@ -1101,14 +1070,16 @@ async function fetchRocketsByAgency(event) {
         body: JSON.stringify({ agency: agency })
     });
 
-    const data = await response.json();
+    const joinResult = await response.json();
     const messageElement = document.getElementById('joinRocketLaunchPadMsg');
 
-    if (data.success) {
-        messageElement.textContent = `All rockets launched by ${agency}:`;
-        displayRocketsByAgency(data.data, agency);
+    if (joinResult.success) {
+        messageElement.textContent = joinResult.message;
+        messageElement.style.color = "green";
+        displayRocketsByAgency(joinResult.data, agency);
     } else {
-        messageElement.textContent = `Error: Could not find rockets for agency ${agency}`;
+        messageElement.textContent = joinResult.message;
+        messageElement.style.color = "red";
         tableDiv.innerHTML = '';
     }
 }
@@ -1118,7 +1089,7 @@ function displayRocketsByAgency(data, agency) {
     tableDiv.innerHTML = '';
 
     if (data.length === 0) {
-        tableDiv.innerHTML = `<p>No rockets found by ${agency}.</p>`
+        tableDiv.innerHTML = `<p>No rockets found by ${agency}. Please ensure agency is typed exactly as it would appear in the table, without extra symbols or spaces!</p>`
         return;
     }
 
@@ -1163,7 +1134,6 @@ window.onload = function() {
     document.getElementById("resetButton").addEventListener("click", resetDemotables);
 
     document.getElementById("insertMaintenanceRecordTable").addEventListener("submit", insertMaintenanceRecordTable);
-    // document.getElementById("insertLaunchPadTable").addEventListener("submit", insertLaunchPadTable);
 
     document.getElementById("updateRocketTable").addEventListener("submit", updateRocketRow);
 

@@ -315,7 +315,7 @@ async function insertMaintenanceRecordTable(technicianName, repairType, repairDa
 
         // Unregistered Active Satellite ID Error
         if (err.errorNum === 2291) {
-            return { success: false, message: "The Active Satellite ID you've entered has not registered. Please try again!"};
+            return { success: false, message: "The Active Satellite ID you've entered has not been registered. Please try again!"};
         }
 
         // Date Formatting Errors
@@ -343,23 +343,6 @@ async function insertMaintenanceRecordTable(technicianName, repairType, repairDa
     });
 }
 
-// added initial check for attribute name since we can only bind literal data value and not column names,
-// so we have to construct the query string with the attribute name directly
-async function updateRocket(rocketID, attributeName, newValue) {
-    const allowedAttributes = ['weight', 'name', 'launchDate', 'launchPadLocation'];
-    if (!allowedAttributes.includes(attributeName)) return false;
-
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-           `UPDATE Rocket SET ${attributeName}=:newValue where ID=:rocketID`, [newValue, rocketID], { autoCommit: true }
-        );
-
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
-    })
-}
-
 // for this one, instead of positional binds, we use name bindings which require the value being
 // passed in to be an object type
 async function updateRocketRow(rocketID, attributes) {
@@ -370,13 +353,18 @@ async function updateRocketRow(rocketID, attributes) {
 
     for (const [key, value] of Object.entries(attributes)) {
         if (value !== null && allowedAttributes.includes(key)) {
-            attrs.push(`${key}=:${key}`);
+            if (key === 'launchDate') {
+                attrs.push(`${key}=TO_DATE(:${key}, 'YYYY-MM-DD')`);
+            } else {
+                attrs.push(`${key}=:${key}`);
+            }
+
             values[key] = value;
         }
     }
 
     // If no valid attributes were provided to update, we can exit early.
-    if (attrs.length === 0) return false;
+    if (attrs.length === 0) return {success: false, message: "No Rocket ID provided. Please try again!"};
 
     update += attrs.join(", ");
     update += ` where ID=:rocketID`
@@ -388,9 +376,38 @@ async function updateRocketRow(rocketID, attributes) {
             update, values, { autoCommit: true } // 'values' is now an object, matching the named binds
            );
 
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
+           if (rocketID === "") {
+            return { success: false, message: `No Rocket ID provided. Please try again!`};
+           }
+
+           if (result.rowsAffected === 0) {
+            return { success: false, message: `Rocket ID ${rocketID} not found. Please try again!`};
+           }
+
+        return { success: true };
+    }).catch((err) => {
+        // Unregistered Active Satellite ID Error
+        if (err.errorNum === 2291) {
+            return { success: false, message: "The Name and/or Launch Pad Location you've entered has not been registered. Please try again!"};
+        }
+
+        // Date Formatting Errors
+        if (err.errorNum === 1861 || err.errorNum === 1843 || err.errorNum === 1847 || err.errorNum === 1830 || err.errorNum === 1839) {
+            return { success: false, message: "The date you've entered is not properly formatted (YYY-MM-DD). Please try again!"};
+        }
+
+        // Character Limit Error
+        if (err.errorNum === 12899) {
+            return { success: false, message: "One of the fields inputs have exceeded the character limit. Please try again!"};
+        }
+
+        // Invalid Number Error
+        if (err.errorNum === 1722) {
+            return { success: false, message: "Invalid ID input. ID must be a number. Please try again!"};
+        }
+
+        // General Error
+        return { success: false, message: "An unexpected error has occurred."};
     })
 }
 
@@ -401,22 +418,59 @@ async function deleteDebris(debrisID) {
            `DELETE FROM Debris WHERE ID=:debrisID`, [debrisID], { autoCommit: true }
         );
 
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
+        if (debrisID === '') {
+            return { success: false, message: "Missing field input. Please try again!"};
+        }
+        
+        if (result.rowsAffected === 0) {
+            return { success: false, message: "The Debris ID you've entered has not been registered. Please try again!"};
+        }
+
+        return {success: true, message: `Debris ID ${debrisID} successfully deleted!`};
+    }).catch((err) => {
+        // Invalid Number Error
+        if (err.errorNum === 1722) {
+            return { success: false, message: "Invalid ID input. ID must be a number. Please try again!"};
+        }
+
+        // General Error
+        return { success: false, message: "An unexpected error has occurred."};
     })
 }
 
 
 async function selectFromActiveSatellite(predicate, binds = {}) {
+    if (!predicate || predicate.trim() === "") {
+        return { success: false, message: "No conditions were added. Please select at least one condition." }
+    }
+
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
             `SELECT * FROM ActiveSatellite WHERE ${predicate}`,
             binds
         )
-        return result.rows;
-    }).catch(() => {
-        return false;
+
+        if (result.rows.length > 0) {
+            return { success: true, data: result.rows, message: `Success! Found ${result.rows.length} satellite(s)!`};
+        } else {
+            return { success: false, data: result.rows, message: `No satellites found matching your query.`}
+        }
+    }).catch((err) => {
+        // Invalid Query
+        if (err.errorNum === 920) {
+            return { success: false, message: "Invalid query. Please ensure each condition is seperated with an AND or a OR operator."};
+        }
+
+        if (err.errorNum === 936) {
+            return { success: false, message: "Invalid query. Please ensure your query starts with a condition instead of an AND or a OR operator."};
+        }
+
+        if (err.errorNum === 933) {
+            return { success: false, message: "Invalid query. Please ensure your query conditions are separated by an AND or a OR operator, and that it ends with a condition instead of an AND or a OR operator."};
+        }
+
+        // General Error
+        return { success: false, message: "An unexpected error has occurred."};
     })
 }
 
@@ -530,12 +584,26 @@ async function joinRocketsByAgency(agency) {
             WHERE r.launchPadLocation = l.location
             AND l.agency = :agency
             `,
-            [agency]
+            [agency.trim()]
         );
 
-        return result.rows;
-    }).catch(() => {
-        return false;
+        if (agency === '') {
+            return { success: false, message: "Missing field input. Please try again!"};
+        }
+
+        if (result.rows.length === 0) {
+            return { success: false, message: "The Agency you've entered has not been registered. Please try again!"};
+        }
+
+        return { success: true, data: result.rows, message: `All rockets launched by ${agency}:` };
+    }).catch((err) => {
+        // Character Limit Error
+        if (err.errorNum === 12899) {
+            return { success: false, message: "The input field have exceeded the character limit. Please try again!"};
+        }
+
+        // General Error
+        return { success: false, message: "An unexpected error has occurred."};
     })
 }
 
@@ -562,8 +630,6 @@ module.exports = {
     insertMaintenanceRecordTable,
 
     insertLaunchPadTable, 
-
-    updateRocket,
 
     updateRocketRow,
 

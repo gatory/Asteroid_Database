@@ -41,7 +41,7 @@
         <!-- Display the current status of the database connection. 
          !!HERE TO HELP U DEBUGGING, NOT REQUIRED IN YOUR OWN PROJECT!!
          -->
-        <div id="conectionStatus">
+        <div id="connectionStatus">
             <!-- An in-line placeholder to display connection status. -->
             <span id="dbStatus"></span>
             <!-- A loading GIF, will be hided once get the status. -->
@@ -269,8 +269,9 @@
             </div>
         </form>
 
+        <br>
+
         <div id="selectionResult"></div>
-        <div id="selectionMessage"></div>
     </section>
     
     <section id="featureLaunchPad">
@@ -298,7 +299,7 @@
 
         <form id="joinRocketLaunchPadTable">
             <label for="rocketLaunchPadAgencyInput">Agency:</label>
-            <input type="text" id="joinRocketLaunchPadAgency" name="rocketLaunchPadAgencyInput" placeholder="Enter Agency" required>
+            <input type="text" id="joinRocketLaunchPadAgency" name="rocketLaunchPadAgencyInput" placeholder="Enter Agency">
             
             <br><br>
             
@@ -318,7 +319,6 @@
         <!-- Show 'Rocket'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
         <h2>Rocket</h2>
-        <div><p>Double click cells to edit them or choose a row to update</p></div>
         <table id="rocketTable">
             <thead>
                 <tr>
@@ -341,7 +341,7 @@
 
         <form id="updateRocketTable">
             <label for="rocketIDInput">Rocket ID:</label>
-            <input type="text" id="update-rocketID" name="rocketIDInput" placeholder="Enter Rocket ID" required><br><br>
+            <input type="text" id="update-rocketID" name="rocketIDInput" placeholder="Enter Rocket ID"><br><br>
 
             <div class="checkboxInput">
                 <input type="checkbox" name="weight" onclick="dynInput(this);"/>
@@ -366,6 +366,9 @@
             <p id="insertinputslaunchPadLocation"></p>
             <button type="submit">Update</button> <br>
         </form>
+
+        <br>
+
         <div id="updateRocketResultMsg"></div>
     </section>
 
@@ -400,9 +403,11 @@
 
         <form id="deleteDebrisForm">
             <label for="deleteDebrisInput">Debris ID:</label>
-            <input type="text" id="deleteDebrisId" name="deleteDebrisInput" placeholder="Enter Debris ID" required> <br><br>
+            <input type="text" id="deleteDebrisId" name="deleteDebrisInput" placeholder="Enter Debris ID"><br><br>
             <button type="submit">Delete</button> <br>
         </form>
+
+        <br>
 
         <div id="deleteDebrisResultMsg"></div>
     </section>
@@ -469,7 +474,12 @@
             <button type="submit">Project</button> <br>
         </form>
 
+        <br>
+
         <div id="projectionMaintenanceRecordResultMsg"></div>
+
+        <br>
+
         <div id="projectionMaintenanceRecordResult"></div>
     </section>
 
@@ -491,14 +501,15 @@
             </tbody>
         </table>
 
-        <br><br>
+        <br>
 
         <form id="find-large-orbital-spaces">
             <button type="submit">Find Altitudes with Large Orbital Spaces</button>
         </form>
 
+        <br>
+
         <div id="largeOrbitalSpacesTable"></div>
-        <div id="largeOrbitalSpacesResultMsg"></div>
     </section>
 
     <section id="featureScientists">
@@ -519,11 +530,16 @@
             </tbody>
         </table>
 
-        <br><br>
+        <br>
 
         <button id="showAllSuperScientistsButton">Show Super Scientists</button>
 
+        <br><br>
+
         <div id="superScientistsResultMsg"></div>
+
+        <br>
+
         <div id="showAllSuperScientistsTable"></div>
     </section>
 
@@ -543,10 +559,16 @@
             </tbody>
         </table>
 
-        <br><br>
+        <br>
 
         <button id="showAllWellMonitoredDebrisButton">Show All Well-Monitored Debris</button>
+
+        <br><br>
+
         <div id="wellMonitoredDebrisResultMsg"></div>
+
+        <br>
+
         <div id="showAllWellMonitoredTable"></div>
     </section>
 
@@ -567,7 +589,7 @@
             </tbody>
         </table>
       
-        <br><br>
+        <br>
 
         <form id="aggregate-debris-field">
             <label>Choose an option to aggreate by</label>
@@ -588,6 +610,9 @@
         <br>
 
         <div id="debrisFieldAggreationResult"></div>
+
+        <br>
+
         <div id="debrisFieldAggreationTable"></div>
     </section>
     
