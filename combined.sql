@@ -196,13 +196,33 @@ INSERT INTO DebrisFieldRelativeSize VALUES (20, 0.2);
 INSERT INTO DebrisFieldRelativeSize VALUES (30, 0.3);
 INSERT INTO DebrisFieldRelativeSize VALUES (40, 0.4);
 INSERT INTO DebrisFieldRelativeSize VALUES (50, 0.5);
+INSERT INTO DebrisFieldRelativeSize VALUES (1000, 0.1);
+INSERT INTO DebrisFieldRelativeSize VALUES (2000, 0.2);
+INSERT INTO DebrisFieldRelativeSize VALUES (3000, 0.3);
+INSERT INTO DebrisFieldRelativeSize VALUES (4000, 0.4);
+INSERT INTO DebrisFieldRelativeSize VALUES (5000, 0.5);
+INSERT INTO DebrisFieldRelativeSize VALUES (1000000, 0.1);
+INSERT INTO DebrisFieldRelativeSize VALUES (2000000, 0.2);
+INSERT INTO DebrisFieldRelativeSize VALUES (3000000, 0.3);
+INSERT INTO DebrisFieldRelativeSize VALUES (4000000, 0.4);
+INSERT INTO DebrisFieldRelativeSize VALUES (5000000, 0.5);
 
 -- 6. DebrisField
-INSERT INTO DebrisField VALUES ('Field 1', 10, TO_DATE('2020-01-01', 'YYYY-MM-DD'));
-INSERT INTO DebrisField VALUES ('Field 2', 20, TO_DATE('2021-01-01', 'YYYY-MM-DD'));
-INSERT INTO DebrisField VALUES ('Field 3', 30, TO_DATE('2022-01-01', 'YYYY-MM-DD'));
-INSERT INTO DebrisField VALUES ('Field 4', 40, TO_DATE('2023-01-01', 'YYYY-MM-DD'));
-INSERT INTO DebrisField VALUES ('Field 5', 50, TO_DATE('2024-01-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 1', 10, TO_DATE('2026-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 2', 20, TO_DATE('2026-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 3', 30, TO_DATE('2026-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 4', 40, TO_DATE('2026-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 5', 50, TO_DATE('2026-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 6', 1000, TO_DATE('2025-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 7', 2000, TO_DATE('2025-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 8', 3000, TO_DATE('2025-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 9', 4000, TO_DATE('2025-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 10', 5000, TO_DATE('2025-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 11', 1000000, TO_DATE('2024-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 12', 2000000, TO_DATE('2024-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 13', 3000000, TO_DATE('2024-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 14', 4000000, TO_DATE('2024-04-01', 'YYYY-MM-DD'));
+INSERT INTO DebrisField VALUES ('Field 15', 5000000, TO_DATE('2024-04-01', 'YYYY-MM-DD'));
 
 -- 7. Scientist
 INSERT INTO Scientist VALUES (1, 'User 1', 25, 'Bachelors');
