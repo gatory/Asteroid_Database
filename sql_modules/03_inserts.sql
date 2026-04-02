@@ -66,18 +66,18 @@ INSERT INTO DebrisField VALUES ('Field 14', 4000000, TO_DATE('2024-04-01', 'YYYY
 INSERT INTO DebrisField VALUES ('Field 15', 5000000, TO_DATE('2024-04-01', 'YYYY-MM-DD'));
 
 -- 7. Scientist
-INSERT INTO Scientist VALUES (1, 'User 1', 25, 'Bachelors');
-INSERT INTO Scientist VALUES (2, 'User 2', 30, 'Masters');
-INSERT INTO Scientist VALUES (3, 'User 3', 35, 'PhD');
-INSERT INTO Scientist VALUES (4, 'User 4', 40, 'Bachelors');
-INSERT INTO Scientist VALUES (5, 'User 5', 45, 'Masters');
+INSERT INTO Scientist VALUES (1, 'Andrew', 25, 'Bachelors');
+INSERT INTO Scientist VALUES (2, 'Brenda', 30, 'Masters');
+INSERT INTO Scientist VALUES (3, 'Kuan', 35, 'PhD');
+INSERT INTO Scientist VALUES (4, 'Diana', 40, 'Bachelors');
+INSERT INTO Scientist VALUES (5, 'Eric', 45, 'Masters');
 
 -- 8. GroundSensors
-INSERT INTO GroundSensors VALUES ('Loc 1', 'Type 1', 100, 'v1');
-INSERT INTO GroundSensors VALUES ('Loc 2', 'Type 2', 200, 'v2');
-INSERT INTO GroundSensors VALUES ('Loc 3', 'Type 3', 300, 'v3');
-INSERT INTO GroundSensors VALUES ('Loc 4', 'Type 4', 400, 'v4');
-INSERT INTO GroundSensors VALUES ('Loc 5', 'Type 5', 500, 'v5');
+INSERT INTO GroundSensors VALUES ('Alpha', 'Type 1', 100, 'v1');
+INSERT INTO GroundSensors VALUES ('Bravo', 'Type 2', 200, 'v2');
+INSERT INTO GroundSensors VALUES ('Charlie', 'Type 3', 300, 'v3');
+INSERT INTO GroundSensors VALUES ('Delta', 'Type 4', 400, 'v4');
+INSERT INTO GroundSensors VALUES ('Edward', 'Type 5', 500, 'v5');
 
 -- 9. RocketTeam
 INSERT INTO RocketTeam VALUES ('Saturn V', 1800);
@@ -130,33 +130,44 @@ INSERT INTO MaintenanceRecord VALUES ('Staff 4', 'Repair 4', TO_DATE('2025-09-01
 INSERT INTO MaintenanceRecord VALUES ('Staff 5', 'Repair 5', TO_DATE('2025-10-01', 'YYYY-MM-DD'), 500, 1);
 
 -- 14. Analyze
-INSERT INTO Analyze VALUES (1, 'Loc 1');
-INSERT INTO Analyze VALUES (2, 'Loc 2');
-INSERT INTO Analyze VALUES (3, 'Loc 3');
-INSERT INTO Analyze VALUES (4, 'Loc 4');
-INSERT INTO Analyze VALUES (5, 'Loc 5');
-INSERT INTO Analyze VALUES (1, 'Loc 2');
-INSERT INTO Analyze VALUES (1, 'Loc 3');
-INSERT INTO Analyze VALUES (1, 'Loc 4');
-INSERT INTO Analyze VALUES (1, 'Loc 5');
-INSERT INTO Analyze VALUES (2, 'Loc 1');
-INSERT INTO Analyze VALUES (2, 'Loc 3');
-INSERT INTO Analyze VALUES (2, 'Loc 4');
-INSERT INTO Analyze VALUES (2, 'Loc 5');
+INSERT INTO Analyze VALUES (1, 'Alpha');
+INSERT INTO Analyze VALUES (1, 'Bravo');
+INSERT INTO Analyze VALUES (1, 'Charlie');
+INSERT INTO Analyze VALUES (1, 'Delta');
+INSERT INTO Analyze VALUES (1, 'Edward');
+
+INSERT INTO Analyze VALUES (2, 'Alpha');
+INSERT INTO Analyze VALUES (2, 'Bravo');
+INSERT INTO Analyze VALUES (2, 'Charlie');
+
+INSERT INTO Analyze VALUES (3, 'Alpha');
+INSERT INTO Analyze VALUES (3, 'Bravo');
+INSERT INTO Analyze VALUES (3, 'Charlie');
+INSERT INTO Analyze VALUES (3, 'Delta');
+INSERT INTO Analyze VALUES (3, 'Edward');
+
+INSERT INTO Analyze VALUES (4, 'Delta');
+INSERT INTO Analyze VALUES (4, 'Edward');
+
+INSERT INTO Analyze VALUES (5, 'Alpha');
+INSERT INTO Analyze VALUES (5, 'Bravo');
+INSERT INTO Analyze VALUES (5, 'Charlie');
+INSERT INTO Analyze VALUES (5, 'Delta');
+INSERT INTO Analyze VALUES (5, 'Edward');
 
 
 -- 15. MonitorActiveSatellite
-INSERT INTO MonitorActiveSatellite VALUES ('Loc 1', 100);
-INSERT INTO MonitorActiveSatellite VALUES ('Loc 2', 200);
-INSERT INTO MonitorActiveSatellite VALUES ('Loc 3', 300);
-INSERT INTO MonitorActiveSatellite VALUES ('Loc 4', 400);
-INSERT INTO MonitorActiveSatellite VALUES ('Loc 5', 500);
+INSERT INTO MonitorActiveSatellite VALUES ('Alpha', 100);
+INSERT INTO MonitorActiveSatellite VALUES ('Bravo', 200);
+INSERT INTO MonitorActiveSatellite VALUES ('Charlie', 300);
+INSERT INTO MonitorActiveSatellite VALUES ('Delta', 400);
+INSERT INTO MonitorActiveSatellite VALUES ('Edward', 500);
 
 -- 16. MonitorDebris
-INSERT INTO MonitorDebris VALUES ('Loc 1', 1000);
-INSERT INTO MonitorDebris VALUES ('Loc 2', 1000);
-INSERT INTO MonitorDebris VALUES ('Loc 3', 1000);
-INSERT INTO MonitorDebris VALUES ('Loc 2', 2000);
-INSERT INTO MonitorDebris VALUES ('Loc 3', 3000);
-INSERT INTO MonitorDebris VALUES ('Loc 4', 4000);
-INSERT INTO MonitorDebris VALUES ('Loc 5', 5000);
+INSERT INTO MonitorDebris VALUES ('Alpha', 1000);
+INSERT INTO MonitorDebris VALUES ('Bravo', 1000);
+INSERT INTO MonitorDebris VALUES ('Charlie', 1000);
+INSERT INTO MonitorDebris VALUES ('Delta', 2000);
+INSERT INTO MonitorDebris VALUES ('Edward', 3000);
+INSERT INTO MonitorDebris VALUES ('Edward', 4000);
+INSERT INTO MonitorDebris VALUES ('Edward', 5000);
